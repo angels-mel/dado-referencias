@@ -1,102 +1,102 @@
 {
-  "_info": "Fuentes del dado. Cada fuente puede tener 'vimeo' (usuario o canal), 'youtube' (@handle o ID de canal UC...) o 'web' (la tarea buscará ahí sus enlaces a Vimeo/YouTube). 'tipo' es el tipo por defecto de sus piezas. 'bloquear' son canales que nunca se usarán (formato plataforma:canal).",
+  "_info": "Dice sources. Each source can have 'vimeo' (user or channel), 'youtube' (@handle or UC... channel ID) or 'web' (the nightly task looks there for its Vimeo/YouTube links). 'tipo' is the default type of its videos. 'bloquear' lists channels that will never be used (platform:channel).",
   "sources": [
     {
       "name": "Vimeo Staff Picks",
       "vimeo": "channels/staffpicks",
-      "tipo": "Varios"
+      "tipo": "Mixed"
     },
     {
       "name": "Smuggler",
       "web": "https://smugglersite.com",
-      "tipo": "Anuncio"
+      "tipo": "Ad"
     },
     {
       "name": "Somesuch",
       "web": "https://somesuch.co",
-      "tipo": "Anuncio"
+      "tipo": "Ad"
     },
     {
       "name": "Iconoclast",
       "web": "https://iconoclast.tv",
-      "tipo": "Anuncio",
+      "tipo": "Ad",
       "youtube": "@iconoclastproductions"
     },
     {
       "name": "Park Pictures",
       "web": "https://parkpictures.com",
-      "tipo": "Anuncio"
+      "tipo": "Ad"
     },
     {
       "name": "Academy Films",
       "web": "https://academyfilms.com",
-      "tipo": "Anuncio"
+      "tipo": "Ad"
     },
     {
       "name": "Blink",
       "web": "https://blinkprods.com",
-      "tipo": "Anuncio"
+      "tipo": "Ad"
     },
     {
       "name": "Anonymous Content",
       "web": "https://anonymouscontent.com",
-      "tipo": "Anuncio"
+      "tipo": "Ad"
     },
     {
       "name": "Object & Animal",
       "web": "https://objectandanimal.com",
-      "tipo": "Videoclip",
+      "tipo": "Music video",
       "vimeo": "user84900556"
     },
     {
       "name": "Pulse Films",
       "web": "https://pulsefilms.com",
-      "tipo": "Videoclip",
+      "tipo": "Music video",
       "youtube": "@pulsefilms"
     },
     {
       "name": "Partizan",
       "web": "https://partizan.com",
-      "tipo": "Anuncio",
+      "tipo": "Ad",
       "vimeo": "partizanproduction"
     },
     {
       "name": "Prettybird",
       "web": "https://prettybird.co",
-      "tipo": "Videoclip"
+      "tipo": "Music video"
     },
     {
       "name": "Stink Films",
       "web": "https://stinkfilms.com",
-      "tipo": "Anuncio",
+      "tipo": "Ad",
       "youtube": "@stinkfilms"
     },
     {
       "name": "Riff Raff Films",
       "web": "https://riffrafffilms.tv",
-      "tipo": "Anuncio",
+      "tipo": "Ad",
       "vimeo": "riffrafffilms"
     },
     {
       "name": "MJZ",
       "web": "https://mjz.com",
-      "tipo": "Anuncio"
+      "tipo": "Ad"
     },
     {
       "name": "Biscuit Filmworks",
       "web": "https://biscuitfilmworks.com",
-      "tipo": "Anuncio",
+      "tipo": "Ad",
       "youtube": "@biscuitfilmworks"
     },
     {
       "name": "Landia",
       "web": "https://landia.com",
-      "tipo": "Anuncio"
+      "tipo": "Ad"
     },
     {
       "name": "Campaign Brief",
       "vimeo": "campaignbrief",
-      "tipo": "Anuncio"
+      "tipo": "Ad"
     },
     {
       "name": "Motionographer",
@@ -105,18 +105,18 @@
     },
     {
       "name": "Directors Notes",
-      "tipo": "Varios",
+      "tipo": "Mixed",
       "youtube": "@directorsnotes"
     },
     {
       "name": "Musicollector",
       "vimeo": "channels/musicollector",
-      "tipo": "Videoclip"
+      "tipo": "Music video"
     },
     {
       "name": "Videoclip Italia",
       "vimeo": "channels/videoclipit",
-      "tipo": "Videoclip"
+      "tipo": "Music video"
     },
     {
       "name": "Wine After Coffee",
@@ -132,7 +132,7 @@
     {
       "name": "Short of the Week",
       "youtube": "@shortoftheweek",
-      "tipo": "Corto"
+      "tipo": "Short film"
     }
   ],
   "excluir_palabras": [

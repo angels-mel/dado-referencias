@@ -27,11 +27,11 @@ def excluded(title, words):
 def guess_tipo(title, default):
     t = title.lower()
     if re.search(r"music video|official video|videoclip|\(official|ft\.|feat\.", t):
-        return "Videoclip"
+        return "Music video"
     if re.search(r"fashion|ss\d\d|fw\d\d|aw\d\d|collection|campaign film", t):
         return "Fashion film"
     if re.search(r"short film|cortometraje|documentary|documental", t):
-        return "Corto"
+        return "Short film"
     return default
 
 BAD_VIMEO = {"user", "upgrade", "join", "log_in", "api", "about", "terms", "progressive_redirect",
@@ -110,7 +110,7 @@ def read_youtube(ref, src, words, check=False):
                     "thumb": thumb.get("url") if thumb is not None else f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
                     "views": int(stats.get("views", 0)) if stats is not None else None,
                     "date": (e.findtext("a:published", default="", namespaces=NS) or "")[:10],
-                    "source": src["name"], "tipo": guess_tipo(title, src.get("tipo", "Varios"))})
+                    "source": src["name"], "tipo": guess_tipo(title, src.get("tipo", "Mixed"))})
     return out
 
 def read_vimeo(ref, src, words, check=False):
@@ -140,7 +140,7 @@ def read_vimeo(ref, src, words, check=False):
                     "url": "https://vimeo.com/" + vid,
                     "thumb": thumb.get("url") if thumb is not None else "",
                     "views": None, "date": date,
-                    "source": src["name"], "tipo": guess_tipo(title, src.get("tipo", "Varios"))})
+                    "source": src["name"], "tipo": guess_tipo(title, src.get("tipo", "Mixed"))})
     return out
 
 def main():

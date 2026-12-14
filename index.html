@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Factorial · Dado de referencias</title>
+<title>Factorial · Reference dice</title>
 <style>
   :root { --bg:#fff; --panel:#f7f7f8; --line:#e4e4e7; --text:#18181b; --muted:#71717a; --accent:#e51943; --r:10px; --btn:#fff; color-scheme: light dark; }
   @media (prefers-color-scheme: dark) { :root { --bg:#191919; --panel:#252525; --line:#373737; --text:#ececec; --muted:#9b9b9b; --btn:#252525; } }
@@ -38,17 +38,17 @@
 <div class="wrap">
   <div class="top">
     <div>
-      <h1>🎲 Dado de referencias</h1>
-      <p class="sub">Un vídeo al azar de productoras premiadas y Vimeo Staff Picks. Si te gusta, copia el enlace y guárdalo en Guardados, aquí abajo.</p>
+      <h1>🎲 Reference dice</h1>
+      <p class="sub">A random video from award-winning production companies, Vimeo Staff Picks and curated channels. If you like it, copy the link and add it to Saved, below.</p>
     </div>
     <div class="stats" id="stats"></div>
   </div>
 
   <div class="player" id="player">
-    <div class="empty" id="empty">Cargando catálogo…</div>
+    <div class="empty" id="empty">Loading catalogue…</div>
     <div class="fallback" id="fallback">
-      <div style="font-weight:600">Este vídeo no se puede reproducir aquí</div>
-      <a class="btn btn-secondary" id="fallbackLink" target="_blank" rel="noopener">↗ Verlo en la web original</a>
+      <div style="font-weight:600">This video can’t be played here</div>
+      <a class="btn btn-secondary" id="fallbackLink" target="_blank" rel="noopener">↗ Watch it on the original site</a>
     </div>
   </div>
 
@@ -58,16 +58,18 @@
       <div class="meta" id="meta"></div>
     </div>
     <div class="btns">
-      <button class="btn btn-primary" id="roll">🎲 Otro</button>
-      <button class="btn btn-secondary" id="copy">Copiar enlace</button>
-      <a class="btn btn-secondary" id="open" target="_blank" rel="noopener">↗ Ver en la web</a>
-      <button class="btn btn-ghost" id="reset" title="Vuelve a incluir los vídeos que ya has visto">Reiniciar vistos</button>
+      <button class="btn btn-primary" id="roll">🎲 Roll again</button>
+      <button class="btn btn-secondary" id="copy">Copy link</button>
+      <a class="btn btn-secondary" id="open" target="_blank" rel="noopener">↗ Open original</a>
+      <button class="btn btn-ghost" id="reset" title="Include the videos you have already seen again">Reset seen</button>
     </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
+const TIPO_EN = { "Anuncio": "Ad", "Videoclip": "Music video", "Corto": "Short film", "Varios": "Mixed" };
+const tipoEN = t => TIPO_EN[t] || t;
 let VIDEOS = [], current = null, ytPlayer = null, ytReady = false, pendingYt = null;
 const SEEN_KEY = "dado-vistos";
 
@@ -79,7 +81,7 @@ function toast(msg) { const t = document.getElementById("toast"); t.textContent 
 
 function updateStats() {
   const visto = VIDEOS.filter(v => seen.has(v.id)).length;
-  document.getElementById("stats").textContent = `${VIDEOS.length} vídeos en el catálogo · has visto ${visto}`;
+  document.getElementById("stats").textContent = `${VIDEOS.length} videos in the catalogue · you have seen ${visto}`;
 }
 
 // Elige primero una fuente al azar y luego un vídeo de esa fuente,
@@ -87,7 +89,7 @@ function updateStats() {
 function pick() {
   let pool = VIDEOS.filter(v => !seen.has(v.id) && (!current || v.id !== current.id));
   if (!pool.length) {
-    toast("Has visto todo el catálogo: empezamos de nuevo");
+    toast("You have seen the whole catalogue: starting again");
     seen = new Set(); saveSeen(seen);
     pool = VIDEOS.filter(v => !current || v.id !== current.id);
   }
@@ -122,11 +124,11 @@ function play(v) {
   document.getElementById("title").textContent = v.title;
   const meta = document.getElementById("meta");
   meta.innerHTML = "";
-  [v.source, v.tipo, v.platform === "youtube" ? "YouTube" : "Vimeo", v.date].filter(Boolean).forEach((txt, i) => {
+  [v.source, tipoEN(v.tipo), v.platform === "youtube" ? "YouTube" : "Vimeo", v.date].filter(Boolean).forEach((txt, i) => {
     const s = document.createElement("span"); s.className = i < 2 ? "tag" : ""; s.textContent = txt; meta.appendChild(s);
   });
   document.getElementById("open").href = v.url;
-  document.getElementById("open").textContent = "↗ Ver en " + (v.platform === "youtube" ? "YouTube" : "Vimeo");
+  document.getElementById("open").textContent = "↗ Open on " + (v.platform === "youtube" ? "YouTube" : "Vimeo");
 
   if (v.platform === "youtube") {
     if (ytReady && ytPlayer) { document.getElementById("ytplayer").style.visibility = "visible"; ytPlayer.cueVideoById(v.vid); }
@@ -171,19 +173,19 @@ async function copyLink() {
     const ta = document.createElement("textarea"); ta.value = current.url; document.body.appendChild(ta); ta.select();
     try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove();
   }
-  toast(ok ? "Enlace copiado: pégalo en el formulario" : "No se pudo copiar");
+  toast(ok ? "Link copied: paste it into Saved" : "Couldn’t copy the link");
 }
 
 document.getElementById("roll").onclick = () => VIDEOS.length && play(pick());
 document.getElementById("copy").onclick = copyLink;
-document.getElementById("reset").onclick = () => { seen = new Set(); saveSeen(seen); updateStats(); toast("Vistos reiniciados"); };
+document.getElementById("reset").onclick = () => { seen = new Set(); saveSeen(seen); updateStats(); toast("Seen videos reset"); };
 
 fetch("videos.json?t=" + Date.now()).then(r => r.json()).then(list => {
   VIDEOS = list.filter(v => v && v.vid);
-  if (!VIDEOS.length) { document.getElementById("empty").textContent = "El catálogo todavía está vacío: la tarea automática aún no se ha ejecutado."; return; }
+  if (!VIDEOS.length) { document.getElementById("empty").textContent = "The catalogue is still empty: the nightly update hasn’t run yet."; return; }
   updateStats();
   play(pick());
-}).catch(() => { document.getElementById("empty").textContent = "No se pudo cargar el catálogo (videos.json)."; });
+}).catch(() => { document.getElementById("empty").textContent = "Couldn’t load the catalogue (videos.json)."; });
 
 const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
 </script>
