@@ -1,10 +1,10 @@
 {
- "actualizado": "2026-12-14T16:13+00:00",
- "total_videos": 188,
+ "actualizado": "2026-12-14T16:55+00:00",
+ "total_videos": 198,
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
-   "nuevos": 0,
+   "nuevos": 10,
    "total": 10,
    "canales": [
     "vimeo: channels/staffpicks"
@@ -31,33 +31,30 @@
   },
   {
    "fuente": "Iconoclast",
-   "nuevos": 8,
-   "total": 8,
+   "nuevos": 1,
+   "total": 1,
    "canales": [
-    "vimeo: iconoclast",
     "youtube: @iconoclastproductions"
    ],
    "errores": []
   },
   {
    "fuente": "Park Pictures",
-   "nuevos": 5,
-   "total": 13,
+   "nuevos": 8,
+   "total": 8,
    "canales": [
-    "vimeo: user14359213",
-    "youtube: @park"
+    "vimeo: user14359213"
    ],
    "errores": []
   },
   {
    "fuente": "Academy Films",
-   "nuevos": 25,
-   "total": 25,
-   "canales": [
-    "vimeo: academy",
-    "youtube: @academy"
-   ],
-   "errores": []
+   "nuevos": 0,
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Blink",
@@ -70,50 +67,41 @@
   },
   {
    "fuente": "Anonymous Content",
-   "nuevos": 1,
-   "total": 1,
-   "canales": [
-    "youtube: @anonymous"
-   ],
-   "errores": []
-  },
-  {
-   "fuente": "Object & Animal",
    "nuevos": 0,
    "total": 0,
    "canales": [],
    "errores": [
-    "web: <urlopen error [Errno -2] Name or service not known>",
     "no se encontró canal de Vimeo ni de YouTube"
    ]
   },
   {
-   "fuente": "Pulse Films",
-   "nuevos": 15,
-   "total": 15,
+   "fuente": "Object & Animal",
+   "nuevos": 10,
+   "total": 10,
    "canales": [
-    "youtube: @pulsefilms"
+    "vimeo: user84900556"
    ],
-   "errores": []
+   "errores": [
+    "web: <urlopen error [Errno -2] Name or service not known>"
+   ]
   },
   {
-   "fuente": "CANADA",
+   "fuente": "Pulse Films",
    "nuevos": 0,
    "total": 0,
    "canales": [],
    "errores": [
-    "web: HTTP Error 429: Too Many Requests",
     "no se encontró canal de Vimeo ni de YouTube"
    ]
   },
   {
    "fuente": "Partizan",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "nuevos": 10,
+   "total": 10,
+   "canales": [
+    "vimeo: partizanproduction"
+   ],
+   "errores": []
   },
   {
    "fuente": "Prettybird",
@@ -126,22 +114,21 @@
   },
   {
    "fuente": "Stink Films",
-   "nuevos": 14,
-   "total": 14,
-   "canales": [
-    "vimeo: stink",
-    "youtube: @stinkfilms"
-   ],
-   "errores": []
+   "nuevos": 0,
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Riff Raff Films",
-   "nuevos": 6,
-   "total": 6,
-   "canales": [
-    "vimeo: riffrafffilms"
-   ],
-   "errores": []
+   "nuevos": 0,
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "MJZ",
@@ -154,53 +141,95 @@
   },
   {
    "fuente": "Biscuit Filmworks",
-   "nuevos": 3,
-   "total": 3,
-   "canales": [
-    "youtube: @biscuitfilmworks"
-   ],
-   "errores": []
-  },
-  {
-   "fuente": "Primo",
-   "nuevos": 12,
-   "total": 12,
-   "canales": [
-    "vimeo: primo",
-    "youtube: @primofilms"
-   ],
+   "nuevos": 0,
+   "total": 0,
+   "canales": [],
    "errores": [
-    "web: <urlopen error [Errno -2] Name or service not known>"
+    "no se encontró canal de Vimeo ni de YouTube"
    ]
   },
   {
    "fuente": "Landia",
    "nuevos": 15,
-   "total": 25,
+   "total": 15,
    "canales": [
     "youtube: @landiatv"
    ],
    "errores": []
   },
   {
-   "fuente": "Agosto",
-   "nuevos": 11,
-   "total": 11,
+   "fuente": "Campaign Brief",
+   "nuevos": 10,
+   "total": 10,
    "canales": [
-    "vimeo: agosto",
-    "youtube: @agosto"
+    "vimeo: campaignbrief"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Motionographer",
+   "nuevos": 8,
+   "total": 8,
+   "canales": [
+    "vimeo: channels/motionographer"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Directors Notes",
+   "nuevos": 14,
+   "total": 14,
+   "canales": [
+    "youtube: @directorsnotes"
    ],
    "errores": [
-    "web: <urlopen error timed out>"
+    "vimeo channels/directorsnotes: HTTP Error 404: Not Found"
    ]
   },
   {
-   "fuente": "Rebolución",
-   "nuevos": 11,
-   "total": 11,
+   "fuente": "Musicollector",
+   "nuevos": 10,
+   "total": 10,
    "canales": [
-    "vimeo: rebolucion",
-    "youtube: @rebolucion"
+    "vimeo: channels/musicollector"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Videoclip Italia",
+   "nuevos": 10,
+   "total": 10,
+   "canales": [
+    "vimeo: channels/videoclipit"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Wine After Coffee",
+   "nuevos": 9,
+   "total": 9,
+   "canales": [
+    "vimeo: channels/wineaftercoffee"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "NOWNESS",
+   "nuevos": 25,
+   "total": 25,
+   "canales": [
+    "vimeo: nowness",
+    "youtube: @NOWNESS"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Short of the Week",
+   "nuevos": 24,
+   "total": 24,
+   "canales": [
+    "vimeo: shortoftheweek",
+    "youtube: @shortoftheweek"
    ],
    "errores": []
   }
