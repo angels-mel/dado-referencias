@@ -167,19 +167,23 @@ VID_RE = re.compile(r"(?:youtube(?:-nocookie)?\.com/(?:watch\?v=|embed/|shorts/)
 def read_rss(url, src, words, check=False):
     """Lee el RSS de una web (blog, revista) y saca el primer vídeo de YouTube o Vimeo de cada artículo."""
     xml = get(url)
-    root = ET.fromstring(xml)
+    # Lectura tolerante: muchas webs publican feeds con pequeños errores, así que no usamos un lector estricto
+    items = re.findall(r"<item[\s>].*?</item>", xml, re.S)
+    if not items:
+        raise RuntimeError("la dirección no devuelve un feed con artículos")
     out = []
-    for it in root.iter("item"):
-        title = re.sub(r"<[^>]+>", "", it.findtext("title", default="")).strip()
-        blob = ET.tostring(it, encoding="unicode")
-        blob = blob.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", '"')
+    for raw in items:
+        blob = raw.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", '"').replace("&#8217;", "’").replace("&#8211;", "–")
+        mt = re.search(r"<title>(.*?)</title>", blob, re.S)
+        title = re.sub(r"<!\[CDATA\[|\]\]>|<[^>]+>", "", mt.group(1) if mt else "").strip()
+        mp = re.search(r"<pubDate>(.*?)</pubDate>", blob, re.S)
+        it_date = mp.group(1).strip() if mp else ""
         m = VID_RE.search(blob)
         if not m or excluded(title, words):
             continue
         yt, vm1, vm2 = m.groups()
-        date = it.findtext("pubDate", default="")
         try:
-            date = datetime.strptime(date[:25].strip(), "%a, %d %b %Y %H:%M:%S").strftime("%Y-%m-%d")
+            date = datetime.strptime(it_date[:25].strip(), "%a, %d %b %Y %H:%M:%S").strftime("%Y-%m-%d")
         except Exception:
             date = ""
         if yt:

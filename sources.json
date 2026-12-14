@@ -148,15 +148,6 @@
       "tipo": "Documentary"
     },
     {
-      "name": "NYT Op-Docs",
-      "youtube": "@nytimes",
-      "requiere": [
-        "op-docs",
-        "op-doc"
-      ],
-      "tipo": "Documentary"
-    },
-    {
       "name": "Field of Vision",
       "vimeo": "fieldofvision",
       "tipo": "Documentary"
@@ -179,16 +170,6 @@
     {
       "name": "Campaign Brief (web)",
       "rss": "https://campaignbrief.com/feed/",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Ads of the World",
-      "rss": "https://www.adsoftheworld.com/rss",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Best Ads on TV",
-      "rss": "https://bestadsontv.com/rss.xml",
       "tipo": "Ad"
     },
     {
