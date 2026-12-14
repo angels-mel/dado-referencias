@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-14T18:56+00:00",
- "total_videos": 324,
- "retirados_no_reproducibles": 11,
+ "actualizado": "2026-12-14T19:27+00:00",
+ "total_videos": 253,
+ "retirados_no_reproducibles": 0,
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
@@ -15,11 +15,11 @@
   {
    "fuente": "Smuggler",
    "nuevos": 0,
-   "total": 2,
-   "canales": [
-    "youtube: @smugglerfilms"
-   ],
-   "errores": []
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Somesuch",
@@ -31,17 +31,8 @@
    "errores": []
   },
   {
-   "fuente": "Iconoclast",
-   "nuevos": 0,
-   "total": 1,
-   "canales": [
-    "youtube: @iconoclastproductions"
-   ],
-   "errores": []
-  },
-  {
    "fuente": "Park Pictures",
-   "nuevos": 8,
+   "nuevos": 0,
    "total": 0,
    "canales": [
     "vimeo: user14359213"
@@ -60,11 +51,11 @@
   {
    "fuente": "Blink",
    "nuevos": 0,
-   "total": 11,
-   "canales": [
-    "youtube: @blinkproductions"
-   ],
-   "errores": []
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Anonymous Content",
@@ -89,38 +80,29 @@
   {
    "fuente": "Pulse Films",
    "nuevos": 0,
-   "total": 15,
-   "canales": [
-    "youtube: @pulsefilms"
-   ],
-   "errores": []
-  },
-  {
-   "fuente": "Partizan",
-   "nuevos": 0,
-   "total": 10,
-   "canales": [
-    "vimeo: partizanproduction"
-   ],
-   "errores": []
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Prettybird",
    "nuevos": 0,
-   "total": 4,
-   "canales": [
-    "youtube: @prettybird"
-   ],
-   "errores": []
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Stink Films",
    "nuevos": 0,
-   "total": 4,
-   "canales": [
-    "youtube: @stinkfilms"
-   ],
-   "errores": []
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Riff Raff Films",
@@ -134,20 +116,11 @@
   {
    "fuente": "MJZ",
    "nuevos": 0,
-   "total": 15,
-   "canales": [
-    "youtube: @mjz"
-   ],
-   "errores": []
-  },
-  {
-   "fuente": "Biscuit Filmworks",
-   "nuevos": 0,
-   "total": 3,
-   "canales": [
-    "youtube: @biscuitfilmworks"
-   ],
-   "errores": []
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Landia",
@@ -179,10 +152,9 @@
   {
    "fuente": "Directors Notes",
    "nuevos": 0,
-   "total": 15,
+   "total": 9,
    "canales": [
-    "vimeo: directorsnotes",
-    "youtube: @directorsnotes"
+    "vimeo: directorsnotes"
    ],
    "errores": []
   },
@@ -225,7 +197,7 @@
   },
   {
    "fuente": "Short of the Week",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 23,
    "canales": [
     "vimeo: shortoftheweek",
@@ -235,7 +207,7 @@
   },
   {
    "fuente": "Aeon Video",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 24,
    "canales": [
     "vimeo: channels/893369",
@@ -282,7 +254,7 @@
   },
   {
    "fuente": "Directors Notes (web)",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 37,
    "canales": [
     "rss: https://directorsnotes.com/feed/"
