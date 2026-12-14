@@ -51,7 +51,8 @@
     {
       "name": "Pulse Films",
       "web": "https://pulsefilms.com",
-      "tipo": "Videoclip"
+      "tipo": "Videoclip",
+      "youtube": "@pulsefilms"
     },
     {
       "name": "Partizan",
@@ -67,12 +68,14 @@
     {
       "name": "Stink Films",
       "web": "https://stinkfilms.com",
-      "tipo": "Anuncio"
+      "tipo": "Anuncio",
+      "youtube": "@stinkfilms"
     },
     {
       "name": "Riff Raff Films",
       "web": "https://riffrafffilms.tv",
-      "tipo": "Anuncio"
+      "tipo": "Anuncio",
+      "vimeo": "riffrafffilms"
     },
     {
       "name": "MJZ",
@@ -82,7 +85,8 @@
     {
       "name": "Biscuit Filmworks",
       "web": "https://biscuitfilmworks.com",
-      "tipo": "Anuncio"
+      "tipo": "Anuncio",
+      "youtube": "@biscuitfilmworks"
     },
     {
       "name": "Landia",
@@ -101,8 +105,8 @@
     },
     {
       "name": "Directors Notes",
-      "vimeo": "channels/directorsnotes",
-      "tipo": "Varios"
+      "tipo": "Varios",
+      "youtube": "@directorsnotes"
     },
     {
       "name": "Musicollector",
