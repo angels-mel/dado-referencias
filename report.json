@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T18:01+00:00",
+ "actualizado": "2026-12-14T18:31+00:00",
  "total_videos": 324,
  "retirados_no_reproducibles": 11,
  "fuentes": [
@@ -41,7 +41,7 @@
   },
   {
    "fuente": "Park Pictures",
-   "nuevos": 0,
+   "nuevos": 8,
    "total": 8,
    "canales": [
     "vimeo: user14359213"
@@ -225,7 +225,7 @@
   },
   {
    "fuente": "Short of the Week",
-   "nuevos": 0,
+   "nuevos": 1,
    "total": 24,
    "canales": [
     "vimeo: shortoftheweek",
@@ -235,7 +235,7 @@
   },
   {
    "fuente": "Aeon Video",
-   "nuevos": 25,
+   "nuevos": 1,
    "total": 25,
    "canales": [
     "vimeo: channels/893369",
@@ -253,17 +253,8 @@
    "errores": []
   },
   {
-   "fuente": "NYT Op-Docs",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [
-    "youtube: @nytimes"
-   ],
-   "errores": []
-  },
-  {
    "fuente": "Field of Vision",
-   "nuevos": 24,
+   "nuevos": 0,
    "total": 24,
    "canales": [
     "vimeo: fieldofvision",
@@ -273,7 +264,7 @@
   },
   {
    "fuente": "Vimeo Documentary Film channel",
-   "nuevos": 10,
+   "nuevos": 0,
    "total": 10,
    "canales": [
     "vimeo: channels/documentaryfilm"
@@ -282,7 +273,7 @@
   },
   {
    "fuente": "Sundance Film Festival Shorts",
-   "nuevos": 8,
+   "nuevos": 0,
    "total": 10,
    "canales": [
     "vimeo: channels/sundanceshorts"
@@ -295,7 +286,7 @@
    "total": 0,
    "canales": [],
    "errores": [
-    "rss https://theinspirationroom.com/daily/feed/: syntax error: line 1, column 0",
+    "rss https://theinspirationroom.com/daily/feed/: la dirección no devuelve un feed con artículos",
     "no se encontró canal de Vimeo ni de YouTube"
    ]
   },
@@ -309,37 +300,18 @@
    "errores": []
   },
   {
-   "fuente": "Ads of the World",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "rss https://www.adsoftheworld.com/rss: HTTP Error 404: Not Found",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
-  },
-  {
-   "fuente": "Best Ads on TV",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "rss https://bestadsontv.com/rss.xml: HTTP Error 403: Forbidden",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
-  },
-  {
    "fuente": "Adeevee",
    "nuevos": 0,
    "total": 0,
-   "canales": [
-    "rss: https://www.adeevee.com/feed/"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "rss https://www.adeevee.com/feed/: la dirección no devuelve un feed con artículos",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Directors Notes (web)",
-   "nuevos": 30,
+   "nuevos": 1,
    "total": 38,
    "canales": [
     "rss: https://directorsnotes.com/feed/"
@@ -348,7 +320,7 @@
   },
   {
    "fuente": "Short of the Week (web)",
-   "nuevos": 3,
+   "nuevos": 0,
    "total": 4,
    "canales": [
     "rss: https://www.shortoftheweek.com/feed/"
@@ -359,11 +331,10 @@
    "fuente": "Motionographer (web)",
    "nuevos": 0,
    "total": 0,
-   "canales": [],
-   "errores": [
-    "rss https://motionographer.com/feed/: not well-formed (invalid token): line 35, column 147",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "rss: https://motionographer.com/feed/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Booooooom TV",
