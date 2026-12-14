@@ -205,6 +205,10 @@ def main():
         catalog = {v["id"]: v for v in json.load(open("videos.json", encoding="utf-8"))}
     except Exception:
         catalog = {}
+    try:
+        dead = set(json.load(open("descartados.json", encoding="utf-8")))
+    except Exception:
+        dead = set()
     report = []
     for src in cfg["sources"]:
         entry = {"fuente": src["name"], "nuevos": 0, "total": 0, "canales": [], "errores": []}
@@ -254,6 +258,7 @@ def main():
         # Solo si hoy se ha encontrado algún canal: un fallo temporal no borra lo que ya había
         for vid_id in [] if not valid else [k for k, v in catalog.items() if v.get("source") == src["name"] and v.get("channel") not in valid]:
             del catalog[vid_id]
+        found = [v for v in found if v["id"] not in dead]
         for v in found:
             if v["id"] not in catalog:
                 entry["nuevos"] += 1
@@ -265,16 +270,23 @@ def main():
     # Quita vídeos borrados, privados o que no se pueden incrustar (comprobación oEmbed, sin clave)
     removed = 0
     for vid_id, v in list(catalog.items()):
+        if vid_id in dead:
+            del catalog[vid_id]
+            continue
         ok = embeddable(v)
         if ok is False:
             del catalog[vid_id]
+            dead.add(vid_id)
             removed += 1
         time.sleep(0.2)
     print(f"{removed} vídeos retirados por no poder reproducirse")
+    for entry in report:
+        entry["total"] = sum(1 for v in catalog.values() if v.get("source") == entry["fuente"])
     names = {x["name"] for x in cfg["sources"]}
     catalog = {k: v for k, v in catalog.items() if v.get("source") in names}
     videos = sorted(catalog.values(), key=lambda v: v.get("date") or "", reverse=True)
     json.dump(videos, open("videos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(sorted(dead), open("descartados.json", "w", encoding="utf-8"), indent=0)
     json.dump({"actualizado": datetime.now(timezone.utc).isoformat(timespec="minutes"),
                "total_videos": len(videos), "retirados_no_reproducibles": removed, "fuentes": report},
               open("report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
