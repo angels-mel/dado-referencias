@@ -1,6 +1,7 @@
 {
- "actualizado": "2026-12-14T17:28+00:00",
- "total_videos": 235,
+ "actualizado": "2026-12-14T18:01+00:00",
+ "total_videos": 324,
+ "retirados_no_reproducibles": 11,
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
@@ -87,7 +88,7 @@
   },
   {
    "fuente": "Pulse Films",
-   "nuevos": 15,
+   "nuevos": 0,
    "total": 15,
    "canales": [
     "youtube: @pulsefilms"
@@ -114,7 +115,7 @@
   },
   {
    "fuente": "Stink Films",
-   "nuevos": 4,
+   "nuevos": 0,
    "total": 4,
    "canales": [
     "youtube: @stinkfilms"
@@ -123,7 +124,7 @@
   },
   {
    "fuente": "Riff Raff Films",
-   "nuevos": 6,
+   "nuevos": 0,
    "total": 6,
    "canales": [
     "vimeo: riffrafffilms"
@@ -141,7 +142,7 @@
   },
   {
    "fuente": "Biscuit Filmworks",
-   "nuevos": 3,
+   "nuevos": 0,
    "total": 3,
    "canales": [
     "youtube: @biscuitfilmworks"
@@ -177,7 +178,7 @@
   },
   {
    "fuente": "Directors Notes",
-   "nuevos": 9,
+   "nuevos": 0,
    "total": 23,
    "canales": [
     "vimeo: directorsnotes",
@@ -229,6 +230,147 @@
    "canales": [
     "vimeo: shortoftheweek",
     "youtube: @shortoftheweek"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Aeon Video",
+   "nuevos": 25,
+   "total": 25,
+   "canales": [
+    "vimeo: channels/893369",
+    "youtube: @aeonvideo"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "The New Yorker Documentary",
+   "nuevos": 0,
+   "total": 0,
+   "canales": [
+    "youtube: @NewYorker"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "NYT Op-Docs",
+   "nuevos": 0,
+   "total": 0,
+   "canales": [
+    "youtube: @nytimes"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Field of Vision",
+   "nuevos": 24,
+   "total": 24,
+   "canales": [
+    "vimeo: fieldofvision",
+    "youtube: @fieldofvisionfilms"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Vimeo Documentary Film channel",
+   "nuevos": 10,
+   "total": 10,
+   "canales": [
+    "vimeo: channels/documentaryfilm"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Sundance Film Festival Shorts",
+   "nuevos": 8,
+   "total": 10,
+   "canales": [
+    "vimeo: channels/sundanceshorts"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "The Inspiration Room",
+   "nuevos": 0,
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "rss https://theinspirationroom.com/daily/feed/: syntax error: line 1, column 0",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
+  },
+  {
+   "fuente": "Campaign Brief (web)",
+   "nuevos": 0,
+   "total": 0,
+   "canales": [
+    "rss: https://campaignbrief.com/feed/"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Ads of the World",
+   "nuevos": 0,
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "rss https://www.adsoftheworld.com/rss: HTTP Error 404: Not Found",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
+  },
+  {
+   "fuente": "Best Ads on TV",
+   "nuevos": 0,
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "rss https://bestadsontv.com/rss.xml: HTTP Error 403: Forbidden",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
+  },
+  {
+   "fuente": "Adeevee",
+   "nuevos": 0,
+   "total": 0,
+   "canales": [
+    "rss: https://www.adeevee.com/feed/"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Directors Notes (web)",
+   "nuevos": 30,
+   "total": 38,
+   "canales": [
+    "rss: https://directorsnotes.com/feed/"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Short of the Week (web)",
+   "nuevos": 3,
+   "total": 4,
+   "canales": [
+    "rss: https://www.shortoftheweek.com/feed/"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Motionographer (web)",
+   "nuevos": 0,
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "rss https://motionographer.com/feed/: not well-formed (invalid token): line 35, column 147",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
+  },
+  {
+   "fuente": "Booooooom TV",
+   "nuevos": 0,
+   "total": 0,
+   "canales": [
+    "rss: https://tv.booooooom.com/feed/"
    ],
    "errores": []
   }
