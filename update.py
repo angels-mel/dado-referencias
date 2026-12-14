@@ -1,17 +1,24 @@
 """Actualiza videos.json leyendo los feeds RSS de las fuentes de sources.json.
 Sin claves ni APIs: solo feeds públicos de YouTube y Vimeo.
 Genera también report.json con cuántos vídeos aporta cada fuente."""
-import json, re, time, urllib.request, xml.etree.ElementTree as ET
+import json, re, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0 (dado-referencias; +https://github.com)", "Accept-Language": "en"}
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "media": "http://search.yahoo.com/mrss/"}
 
-def get(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=25) as r:
-        return r.read().decode("utf-8", "replace")
+def get(url, tries=3):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as ex:
+            if ex.code == 429 and i < tries - 1:
+                time.sleep(10 * (i + 1))
+                continue
+            raise
 
 def excluded(title, words):
     t = title.lower()
@@ -27,17 +34,47 @@ def guess_tipo(title, default):
         return "Corto"
     return default
 
+BAD_VIMEO = {"user", "upgrade", "join", "log_in", "api", "about", "terms", "progressive_redirect",
+             "external", "player", "embed", "video", "videos", "help", "features", "blog", "ondemand",
+             "watch", "channels", "groups", "showcase", "album", "categories", "privacy", "cookie_policy"}
+
 def discover(web):
-    """Busca en la web de la productora sus enlaces a Vimeo y YouTube."""
-    html = get(web)
+    """Busca en la web de la productora sus enlaces a su perfil de Vimeo y YouTube."""
+    html = ""
+    for url in (web, web.replace("://", "://www.", 1) if "://www." not in web else web.replace("://www.", "://", 1)):
+        try:
+            html = get(url)
+            break
+        except Exception as ex:
+            last = ex
+    if not html:
+        raise last
     vimeo = youtube = None
-    m = re.search(r"vimeo\.com/(?!video/|channels/staffpicks)([A-Za-z][\w\-]{2,})", html)
-    if m and m.group(1).lower() not in {"user", "upgrade", "join", "log_in", "api", "about", "terms"}:
-        vimeo = m.group(1)
+    for m in re.finditer(r"(?<![\w.])vimeo\.com/([A-Za-z][\w\-]{2,})(?![\w\-]*/\d)", html):
+        if m.group(1).lower() not in BAD_VIMEO:
+            vimeo = m.group(1)
+            break
     m = re.search(r"youtube\.com/(@[\w.\-]+|channel/UC[\w\-]{22}|c/[\w.\-]+|user/[\w.\-]+)", html)
     if m:
         youtube = m.group(1)
     return vimeo, youtube
+
+def slug_guesses(name):
+    base = re.sub(r"[^a-z0-9]", "", name.lower().replace("&", "and").replace("ó", "o"))
+    short = re.sub(r"(films|filmworks|pictures|content)$", "", base) or base
+    out = []
+    for b in (base, short):
+        for suf in ("", "films", "tv", "productions", "prod"):
+            if b + suf not in out:
+                out.append(b + suf)
+    return out[:6]
+
+def name_ok(feed_title, name):
+    """Comprueba que el feed es de la productora (evita cuentas con el mismo nombre)."""
+    t = feed_title.lower()
+    key = re.sub(r"[^a-z0-9 ]", "", name.lower().replace("ó", "o")).split()
+    key = [k for k in key if len(k) > 2 and k not in {"films", "the", "pictures", "filmworks"}] or key
+    return all(k in t for k in key[:1])
 
 def youtube_channel_id(ref):
     if ref.startswith("UC") and len(ref) == 24:
@@ -49,13 +86,16 @@ def youtube_channel_id(ref):
         re.search(r'"(?:channelId|externalId)":"(UC[\w\-]{22})"', html)
     return m.group(1) if m else None
 
-def read_youtube(ref, src, words):
+def read_youtube(ref, src, words, check=False):
     cid = youtube_channel_id(ref)
     if not cid:
         raise RuntimeError("no se encontró el ID del canal de YouTube " + ref)
     # UULF = vídeos del canal sin Shorts
     xml = get("https://www.youtube.com/feeds/videos.xml?playlist_id=UULF" + cid[2:])
     root = ET.fromstring(xml)
+    title_feed = root.findtext("a:title", default="", namespaces=NS) + " " + (root.findtext("a:author/a:name", default="", namespaces=NS) or "")
+    if check and not name_ok(title_feed, src["name"]):
+        raise RuntimeError("el canal no parece de " + src["name"] + ": " + title_feed.strip())
     out = []
     for e in root.findall("a:entry", NS):
         vid = e.findtext("yt:videoId", namespaces=NS)
@@ -72,9 +112,13 @@ def read_youtube(ref, src, words):
                     "source": src["name"], "tipo": guess_tipo(title, src.get("tipo", "Varios"))})
     return out
 
-def read_vimeo(ref, src, words):
+def read_vimeo(ref, src, words, check=False):
     xml = get(f"https://vimeo.com/{ref}/videos/rss")
     root = ET.fromstring(xml)
+    ch = root.find("channel")
+    title_feed = ch.findtext("title", default="") if ch is not None else ""
+    if check and not name_ok(title_feed, src["name"]):
+        raise RuntimeError("el canal no parece de " + src["name"] + ": " + title_feed.strip())
     out = []
     for it in root.iter("item"):
         title = it.findtext("title", default="")
@@ -109,23 +153,35 @@ def main():
     for src in cfg["sources"]:
         entry = {"fuente": src["name"], "nuevos": 0, "total": 0, "canales": [], "errores": []}
         vimeo, youtube = src.get("vimeo"), src.get("youtube")
+        disc_v = disc_y = None
         if src.get("web") and not (vimeo and youtube):
             try:
-                dv, dy = discover(src["web"])
-                vimeo, youtube = vimeo or dv, youtube or dy
+                disc_v, disc_y = discover(src["web"])
             except Exception as ex:
                 entry["errores"].append(f"web: {ex}")
         found = []
-        for kind, ref, fn in (("vimeo", vimeo, read_vimeo), ("youtube", youtube, read_youtube)):
-            if not ref:
-                continue
-            entry["canales"].append(f"{kind}: {ref}")
-            try:
-                found += fn(ref, src, words)
-            except Exception as ex:
-                entry["errores"].append(f"{kind} {ref}: {ex}")
-            time.sleep(1)
-        if not vimeo and not youtube:
+        for kind, fn, explicit, disc in (("vimeo", read_vimeo, vimeo, disc_v), ("youtube", read_youtube, youtube, disc_y)):
+            # Orden de prueba: canal indicado a mano, el encontrado en su web y, si no, nombres probables.
+            cands = []
+            if explicit:
+                cands.append((explicit, False))
+            if disc:
+                cands.append((disc, True))
+            if not explicit:
+                for g in slug_guesses(src["name"]):
+                    cands.append((g if kind == "vimeo" else "@" + g, True))
+            for ref, check in cands:
+                try:
+                    items = fn(ref, src, words, check)
+                    found += items
+                    entry["canales"].append(f"{kind}: {ref}")
+                    break
+                except Exception as ex:
+                    if not check:
+                        entry["errores"].append(f"{kind} {ref}: {ex}")
+                finally:
+                    time.sleep(1.5)
+        if not entry["canales"]:
             entry["errores"].append("no se encontró canal de Vimeo ni de YouTube")
         for v in found:
             if v["id"] not in catalog:

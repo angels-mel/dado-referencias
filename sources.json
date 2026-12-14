@@ -12,7 +12,7 @@
     { "name": "Object & Animal", "web": "https://objectandanimal.com", "tipo": "Videoclip" },
     { "name": "Pulse Films", "web": "https://pulsefilms.com", "tipo": "Videoclip" },
     { "name": "CANADA", "web": "https://www.canadacanada.com", "tipo": "Videoclip" },
-    { "name": "Partizan", "vimeo": "wearepartizan", "web": "https://partizan.com", "tipo": "Anuncio" },
+    { "name": "Partizan", "web": "https://partizan.com", "tipo": "Anuncio" },
     { "name": "Prettybird", "web": "https://prettybird.co", "tipo": "Videoclip" },
     { "name": "Stink Films", "web": "https://stinkfilms.com", "tipo": "Anuncio" },
     { "name": "Riff Raff Films", "web": "https://riffrafffilms.tv", "tipo": "Anuncio" },
