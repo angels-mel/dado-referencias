@@ -230,7 +230,8 @@ def main():
                 cands.append((explicit, False))
             if disc:
                 cands.append((disc, True))
-            if not explicit and kind != "rss" and not src.get("rss"):
+            # En YouTube no se adivinan nombres: cualquiera puede tener @mjz o @stinkfilms
+            if not explicit and kind == "vimeo" and not src.get("rss"):
                 for g in slug_guesses(src["name"]):
                     cands.append((g if kind == "vimeo" else "@" + g, True))
             for ref, check in cands:

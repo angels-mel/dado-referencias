@@ -45,14 +45,7 @@
     {
       "name": "Pulse Films",
       "web": "https://pulsefilms.com",
-      "tipo": "Music video",
-      "youtube": "@pulsefilms"
-    },
-    {
-      "name": "Partizan",
-      "web": "https://partizan.com",
-      "tipo": "Ad",
-      "vimeo": "partizanproduction"
+      "tipo": "Music video"
     },
     {
       "name": "Prettybird",
@@ -62,8 +55,7 @@
     {
       "name": "Stink Films",
       "web": "https://stinkfilms.com",
-      "tipo": "Ad",
-      "youtube": "@stinkfilms"
+      "tipo": "Ad"
     },
     {
       "name": "Riff Raff Films",
@@ -79,7 +71,8 @@
     {
       "name": "Landia",
       "web": "https://landia.com",
-      "tipo": "Ad"
+      "tipo": "Ad",
+      "youtube": "@landiatv"
     },
     {
       "name": "Campaign Brief",
@@ -125,7 +118,8 @@
     {
       "name": "Aeon Video",
       "vimeo": "channels/893369",
-      "tipo": "Documentary"
+      "tipo": "Documentary",
+      "youtube": "@aeonvideo"
     },
     {
       "name": "The New Yorker Documentary",
@@ -138,7 +132,8 @@
     {
       "name": "Field of Vision",
       "vimeo": "fieldofvision",
-      "tipo": "Documentary"
+      "tipo": "Documentary",
+      "youtube": "@fieldofvisionfilms"
     },
     {
       "name": "Vimeo Documentary Film channel",
@@ -208,6 +203,12 @@
     "youtube:@iconoclastproductions",
     "youtube:@directorsnotes",
     "youtube:@biscuitfilmworks",
-    "youtube:@blinkproductions"
+    "youtube:@blinkproductions",
+    "youtube:@mjz",
+    "youtube:@prettybird",
+    "youtube:@pulsefilms",
+    "youtube:@smugglerfilms",
+    "youtube:@stinkfilms",
+    "vimeo:partizanproduction"
   ]
 }
