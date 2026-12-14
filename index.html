@@ -10,10 +10,11 @@
   * { box-sizing: border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); font-size:13px; }
   .wrap { max-width:1400px; margin:0 auto; padding:8px 4px 8px; }
-  .top { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+  .top { margin-bottom:10px; }
+  .top .sub { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   h1 { font-size:16px; margin:0 0 2px; }
   .sub { color:var(--muted); font-size:12px; margin:0; }
-  .stats { color:var(--muted); font-size:11px; text-align:right; }
+  .stats { color:var(--muted); font-size:11px; margin-top:4px; height:14px; }
   .player { position:relative; width:100%; aspect-ratio:16/9; background:#0b0b0c; border-radius:var(--r); overflow:hidden; }
   .player iframe, .player #ytplayer { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .fallback { position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:#fff; text-align:center; padding:20px; background-size:cover; background-position:center; }
@@ -21,11 +22,13 @@
   .fallback > * { position:relative; }
   .fallback.show { display:flex; }
   .empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#a1a1aa; padding:20px; text-align:center; }
-  .info { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-top:10px; flex-wrap:wrap; }
-  .title { font-size:15px; font-weight:600; margin:0 0 4px; }
-  .meta { color:var(--muted); font-size:12px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .info { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:16px; margin-top:10px; min-height:56px; }
+  .info > div:first-child { min-width:0; }
+  .title { font-size:15px; font-weight:600; margin:0 0 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .meta { color:var(--muted); font-size:12px; display:flex; gap:6px; flex-wrap:nowrap; overflow:hidden; white-space:nowrap; align-items:center; }
   .tag { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:2px 8px; font-size:11px; color:var(--text); }
-  .btns { display:flex; gap:6px; flex-wrap:wrap; }
+  .btns { display:flex; gap:6px; flex-wrap:nowrap; }
+  .btn { white-space:nowrap; }
   .btn { border:none; border-radius:8px; padding:9px 14px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
   .btn-primary { background:var(--accent); color:#fff; font-size:14px; padding:10px 18px; }
   .btn-secondary { background:var(--btn); color:var(--text); border:1px solid var(--line); }
@@ -117,11 +120,30 @@ function showFallback(v) {
   f.classList.add("show");
 }
 
-function play(v) {
+let skips = 0;
+function skip(v) {
+  seen.add(v.id); saveSeen(seen);
+  if (++skips > 10) { showFallback(v); return; }
+  toast("Skipped a video that can’t be played here");
+  play(pick(), true);
+}
+
+async function play(v, auto) {
+  if (!auto) skips = 0;
+  if (v.platform === "vimeo") {
+    // Vimeo: comprobamos antes si el vídeo existe y se puede incrustar
+    try {
+      const r = await fetch("https://vimeo.com/api/oembed.json?url=" + encodeURIComponent("https://vimeo.com/" + v.vid));
+      if (!r.ok) { current = v; return skip(v); }
+      const d = await r.json().catch(() => ({}));
+      if (d.domain_status_code && d.domain_status_code !== 200) { current = v; return skip(v); }
+    } catch (e) { /* si la comprobación falla, intentamos reproducirlo igualmente */ }
+  }
   current = v;
   seen.add(v.id); saveSeen(seen); updateStats();
   clearPlayer();
   document.getElementById("title").textContent = v.title;
+  document.getElementById("title").title = v.title;
   const meta = document.getElementById("meta");
   meta.innerHTML = "";
   [v.source, tipoEN(v.tipo), v.platform === "youtube" ? "YouTube" : "Vimeo", v.date].filter(Boolean).forEach((txt, i) => {
@@ -161,7 +183,7 @@ function onYouTubeIframeAPIReady() {
     playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
     events: {
       onReady: () => { ytReady = true; document.getElementById("ytplayer").style.visibility = "hidden"; if (pendingYt) { const v = pendingYt; pendingYt = null; play(v); } },
-      onError: () => { if (current && current.platform === "youtube") { document.getElementById("ytplayer").style.visibility = "hidden"; showFallback(current); } }
+      onError: () => { if (current && current.platform === "youtube") { document.getElementById("ytplayer").style.visibility = "hidden"; skip(current); } }
     }
   });
 }

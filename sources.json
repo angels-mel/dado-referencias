@@ -17,12 +17,6 @@
       "tipo": "Ad"
     },
     {
-      "name": "Iconoclast",
-      "web": "https://iconoclast.tv",
-      "tipo": "Ad",
-      "youtube": "@iconoclastproductions"
-    },
-    {
       "name": "Park Pictures",
       "web": "https://parkpictures.com",
       "tipo": "Ad"
@@ -83,12 +77,6 @@
       "tipo": "Ad"
     },
     {
-      "name": "Biscuit Filmworks",
-      "web": "https://biscuitfilmworks.com",
-      "tipo": "Ad",
-      "youtube": "@biscuitfilmworks"
-    },
-    {
       "name": "Landia",
       "web": "https://landia.com",
       "tipo": "Ad"
@@ -106,7 +94,7 @@
     {
       "name": "Directors Notes",
       "tipo": "Mixed",
-      "youtube": "@directorsnotes"
+      "vimeo": "directorsnotes"
     },
     {
       "name": "Musicollector",
@@ -196,7 +184,18 @@
     "bts",
     "teaser trailer",
     "unboxing",
-    "tutorial"
+    "tutorial",
+    "in conversation",
+    "conversation with",
+    "discusses",
+    "talks about",
+    "breaks down",
+    "explains",
+    "director's commentary",
+    "commentary",
+    "on set with",
+    "festival recap",
+    "q & a"
   ],
   "bloquear": [
     "vimeo:iconoclast",
@@ -205,6 +204,10 @@
     "vimeo:agosto",
     "youtube:@agosto",
     "vimeo:rebolucion",
-    "youtube:@rebolucion"
+    "youtube:@rebolucion",
+    "youtube:@iconoclastproductions",
+    "youtube:@directorsnotes",
+    "youtube:@biscuitfilmworks",
+    "youtube:@blinkproductions"
   ]
 }

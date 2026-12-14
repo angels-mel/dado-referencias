@@ -253,6 +253,9 @@ def main():
                     time.sleep(1.5)
         if not entry["canales"]:
             entry["errores"].append("no se encontró canal de Vimeo ni de YouTube")
+        # Quita siempre los vídeos de canales bloqueados, aunque hoy no se encuentre otro canal
+        for vid_id in [k for k, v in catalog.items() if (v.get("channel") or "").lower() in blocked]:
+            del catalog[vid_id]
         # Quita del catálogo los vídeos de esta fuente que venían de canales ya descartados
         valid = {c.replace(": ", ":") for c in entry["canales"]}
         # Solo si hoy se ha encontrado algún canal: un fallo temporal no borra lo que ya había
