@@ -69,12 +69,13 @@ def slug_guesses(name):
                 out.append(b + suf)
     return out[:6]
 
+def _norm(t):
+    t = t.lower().replace("&", " and ").replace("ó", "o").replace("é", "e").replace("á", "a")
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", t)).strip()
+
 def name_ok(feed_title, name):
-    """Comprueba que el feed es de la productora (evita cuentas con el mismo nombre)."""
-    t = feed_title.lower()
-    key = re.sub(r"[^a-z0-9 ]", "", name.lower().replace("ó", "o")).split()
-    key = [k for k in key if len(k) > 2 and k not in {"films", "the", "pictures", "filmworks"}] or key
-    return all(k in t for k in key[:1])
+    """El título del canal tiene que contener el nombre completo de la productora."""
+    return _norm(name) in _norm(feed_title)
 
 def youtube_channel_id(ref):
     if ref.startswith("UC") and len(ref) == 24:
@@ -145,6 +146,7 @@ def read_vimeo(ref, src, words, check=False):
 def main():
     cfg = json.load(open("sources.json", encoding="utf-8"))
     words = [w.lower() for w in cfg.get("excluir_palabras", [])]
+    blocked = {b.lower() for b in cfg.get("bloquear", [])}
     try:
         catalog = {v["id"]: v for v in json.load(open("videos.json", encoding="utf-8"))}
     except Exception:
@@ -171,8 +173,12 @@ def main():
                 for g in slug_guesses(src["name"]):
                     cands.append((g if kind == "vimeo" else "@" + g, True))
             for ref, check in cands:
+                if f"{kind}:{ref}".lower() in blocked:
+                    continue
                 try:
                     items = fn(ref, src, words, check)
+                    for it in items:
+                        it["channel"] = f"{kind}:{ref}"
                     found += items
                     entry["canales"].append(f"{kind}: {ref}")
                     break
@@ -183,6 +189,11 @@ def main():
                     time.sleep(1.5)
         if not entry["canales"]:
             entry["errores"].append("no se encontró canal de Vimeo ni de YouTube")
+        # Quita del catálogo los vídeos de esta fuente que venían de canales ya descartados
+        valid = {c.replace(": ", ":") for c in entry["canales"]}
+        # Solo si hoy se ha encontrado algún canal: un fallo temporal no borra lo que ya había
+        for vid_id in [] if not valid else [k for k, v in catalog.items() if v.get("source") == src["name"] and v.get("channel") not in valid]:
+            del catalog[vid_id]
         for v in found:
             if v["id"] not in catalog:
                 entry["nuevos"] += 1
@@ -191,6 +202,8 @@ def main():
             catalog[v["id"]] = v
         entry["total"] = sum(1 for v in catalog.values() if v["source"] == src["name"])
         report.append(entry)
+    names = {x["name"] for x in cfg["sources"]}
+    catalog = {k: v for k, v in catalog.items() if v.get("source") in names}
     videos = sorted(catalog.values(), key=lambda v: v.get("date") or "", reverse=True)
     json.dump(videos, open("videos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"actualizado": datetime.now(timezone.utc).isoformat(timespec="minutes"),

@@ -1,27 +1,168 @@
 {
-  "_info": "Fuentes del dado. Cada fuente puede tener 'vimeo' (usuario o canal), 'youtube' (@handle o ID de canal UC...) o 'web' (la tarea buscará ahí sus enlaces a Vimeo/YouTube). 'tipo' es el tipo por defecto de sus piezas.",
+  "_info": "Fuentes del dado. Cada fuente puede tener 'vimeo' (usuario o canal), 'youtube' (@handle o ID de canal UC...) o 'web' (la tarea buscará ahí sus enlaces a Vimeo/YouTube). 'tipo' es el tipo por defecto de sus piezas. 'bloquear' son canales que nunca se usarán (formato plataforma:canal).",
   "sources": [
-    { "name": "Vimeo Staff Picks", "vimeo": "channels/staffpicks", "tipo": "Varios" },
-    { "name": "Smuggler", "web": "https://smugglersite.com", "tipo": "Anuncio" },
-    { "name": "Somesuch", "web": "https://somesuch.co", "tipo": "Anuncio" },
-    { "name": "Iconoclast", "web": "https://iconoclast.tv", "tipo": "Anuncio" },
-    { "name": "Park Pictures", "web": "https://parkpictures.com", "tipo": "Anuncio" },
-    { "name": "Academy Films", "web": "https://academyfilms.com", "tipo": "Anuncio" },
-    { "name": "Blink", "web": "https://blinkprods.com", "tipo": "Anuncio" },
-    { "name": "Anonymous Content", "web": "https://anonymouscontent.com", "tipo": "Anuncio" },
-    { "name": "Object & Animal", "web": "https://objectandanimal.com", "tipo": "Videoclip" },
-    { "name": "Pulse Films", "web": "https://pulsefilms.com", "tipo": "Videoclip" },
-    { "name": "CANADA", "web": "https://www.canadacanada.com", "tipo": "Videoclip" },
-    { "name": "Partizan", "web": "https://partizan.com", "tipo": "Anuncio" },
-    { "name": "Prettybird", "web": "https://prettybird.co", "tipo": "Videoclip" },
-    { "name": "Stink Films", "web": "https://stinkfilms.com", "tipo": "Anuncio" },
-    { "name": "Riff Raff Films", "web": "https://riffrafffilms.tv", "tipo": "Anuncio" },
-    { "name": "MJZ", "web": "https://mjz.com", "tipo": "Anuncio" },
-    { "name": "Biscuit Filmworks", "web": "https://biscuitfilmworks.com", "tipo": "Anuncio" },
-    { "name": "Primo", "web": "https://primo.tv", "tipo": "Anuncio" },
-    { "name": "Landia", "web": "https://landia.com", "tipo": "Anuncio" },
-    { "name": "Agosto", "web": "https://agosto.es", "tipo": "Anuncio" },
-    { "name": "Rebolución", "web": "https://rebolucion.com", "tipo": "Anuncio" }
+    {
+      "name": "Vimeo Staff Picks",
+      "vimeo": "channels/staffpicks",
+      "tipo": "Varios"
+    },
+    {
+      "name": "Smuggler",
+      "web": "https://smugglersite.com",
+      "tipo": "Anuncio"
+    },
+    {
+      "name": "Somesuch",
+      "web": "https://somesuch.co",
+      "tipo": "Anuncio"
+    },
+    {
+      "name": "Iconoclast",
+      "web": "https://iconoclast.tv",
+      "tipo": "Anuncio",
+      "youtube": "@iconoclastproductions"
+    },
+    {
+      "name": "Park Pictures",
+      "web": "https://parkpictures.com",
+      "tipo": "Anuncio"
+    },
+    {
+      "name": "Academy Films",
+      "web": "https://academyfilms.com",
+      "tipo": "Anuncio"
+    },
+    {
+      "name": "Blink",
+      "web": "https://blinkprods.com",
+      "tipo": "Anuncio"
+    },
+    {
+      "name": "Anonymous Content",
+      "web": "https://anonymouscontent.com",
+      "tipo": "Anuncio"
+    },
+    {
+      "name": "Object & Animal",
+      "web": "https://objectandanimal.com",
+      "tipo": "Videoclip",
+      "vimeo": "user84900556"
+    },
+    {
+      "name": "Pulse Films",
+      "web": "https://pulsefilms.com",
+      "tipo": "Videoclip"
+    },
+    {
+      "name": "Partizan",
+      "web": "https://partizan.com",
+      "tipo": "Anuncio",
+      "vimeo": "partizanproduction"
+    },
+    {
+      "name": "Prettybird",
+      "web": "https://prettybird.co",
+      "tipo": "Videoclip"
+    },
+    {
+      "name": "Stink Films",
+      "web": "https://stinkfilms.com",
+      "tipo": "Anuncio"
+    },
+    {
+      "name": "Riff Raff Films",
+      "web": "https://riffrafffilms.tv",
+      "tipo": "Anuncio"
+    },
+    {
+      "name": "MJZ",
+      "web": "https://mjz.com",
+      "tipo": "Anuncio"
+    },
+    {
+      "name": "Biscuit Filmworks",
+      "web": "https://biscuitfilmworks.com",
+      "tipo": "Anuncio"
+    },
+    {
+      "name": "Landia",
+      "web": "https://landia.com",
+      "tipo": "Anuncio"
+    },
+    {
+      "name": "Campaign Brief",
+      "vimeo": "campaignbrief",
+      "tipo": "Anuncio"
+    },
+    {
+      "name": "Motionographer",
+      "vimeo": "channels/motionographer",
+      "tipo": "Motion"
+    },
+    {
+      "name": "Directors Notes",
+      "vimeo": "channels/directorsnotes",
+      "tipo": "Varios"
+    },
+    {
+      "name": "Musicollector",
+      "vimeo": "channels/musicollector",
+      "tipo": "Videoclip"
+    },
+    {
+      "name": "Videoclip Italia",
+      "vimeo": "channels/videoclipit",
+      "tipo": "Videoclip"
+    },
+    {
+      "name": "Wine After Coffee",
+      "vimeo": "channels/wineaftercoffee",
+      "tipo": "Motion"
+    },
+    {
+      "name": "NOWNESS",
+      "vimeo": "nowness",
+      "youtube": "@NOWNESS",
+      "tipo": "Fashion film"
+    },
+    {
+      "name": "Short of the Week",
+      "youtube": "@shortoftheweek",
+      "tipo": "Corto"
+    }
   ],
-  "excluir_palabras": ["interview", "entrevista", "podcast", "panel", "talk", "webinar", "livestream", "live stream", "en directo", "q&a", "showreel", "reel", "masterclass", "keynote", "awards show", "ceremony", "gala", "making of", "behind the scenes", "bts", "teaser trailer", "unboxing", "tutorial"]
+  "excluir_palabras": [
+    "interview",
+    "entrevista",
+    "podcast",
+    "panel",
+    "talk",
+    "webinar",
+    "livestream",
+    "live stream",
+    "en directo",
+    "q&a",
+    "showreel",
+    "reel",
+    "masterclass",
+    "keynote",
+    "awards show",
+    "ceremony",
+    "gala",
+    "making of",
+    "behind the scenes",
+    "bts",
+    "teaser trailer",
+    "unboxing",
+    "tutorial"
+  ],
+  "bloquear": [
+    "vimeo:iconoclast",
+    "vimeo:primo",
+    "youtube:@primofilms",
+    "vimeo:agosto",
+    "youtube:@agosto",
+    "vimeo:rebolucion",
+    "youtube:@rebolucion"
+  ]
 }
