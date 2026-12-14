@@ -1,10 +1,10 @@
 {
- "actualizado": "2026-12-14T16:55+00:00",
- "total_videos": 198,
+ "actualizado": "2026-12-14T17:28+00:00",
+ "total_videos": 235,
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
-   "nuevos": 10,
+   "nuevos": 0,
    "total": 10,
    "canales": [
     "vimeo: channels/staffpicks"
@@ -13,7 +13,7 @@
   },
   {
    "fuente": "Smuggler",
-   "nuevos": 2,
+   "nuevos": 0,
    "total": 2,
    "canales": [
     "youtube: @smugglerfilms"
@@ -22,7 +22,7 @@
   },
   {
    "fuente": "Somesuch",
-   "nuevos": 2,
+   "nuevos": 0,
    "total": 2,
    "canales": [
     "vimeo: somesuch"
@@ -31,7 +31,7 @@
   },
   {
    "fuente": "Iconoclast",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 1,
    "canales": [
     "youtube: @iconoclastproductions"
@@ -40,7 +40,7 @@
   },
   {
    "fuente": "Park Pictures",
-   "nuevos": 8,
+   "nuevos": 0,
    "total": 8,
    "canales": [
     "vimeo: user14359213"
@@ -58,7 +58,7 @@
   },
   {
    "fuente": "Blink",
-   "nuevos": 11,
+   "nuevos": 0,
    "total": 11,
    "canales": [
     "youtube: @blinkproductions"
@@ -76,7 +76,7 @@
   },
   {
    "fuente": "Object & Animal",
-   "nuevos": 10,
+   "nuevos": 0,
    "total": 10,
    "canales": [
     "vimeo: user84900556"
@@ -87,16 +87,16 @@
   },
   {
    "fuente": "Pulse Films",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "nuevos": 15,
+   "total": 15,
+   "canales": [
+    "youtube: @pulsefilms"
+   ],
+   "errores": []
   },
   {
    "fuente": "Partizan",
-   "nuevos": 10,
+   "nuevos": 0,
    "total": 10,
    "canales": [
     "vimeo: partizanproduction"
@@ -105,7 +105,7 @@
   },
   {
    "fuente": "Prettybird",
-   "nuevos": 4,
+   "nuevos": 0,
    "total": 4,
    "canales": [
     "youtube: @prettybird"
@@ -114,25 +114,25 @@
   },
   {
    "fuente": "Stink Films",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "nuevos": 4,
+   "total": 4,
+   "canales": [
+    "youtube: @stinkfilms"
+   ],
+   "errores": []
   },
   {
    "fuente": "Riff Raff Films",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "nuevos": 6,
+   "total": 6,
+   "canales": [
+    "vimeo: riffrafffilms"
+   ],
+   "errores": []
   },
   {
    "fuente": "MJZ",
-   "nuevos": 15,
+   "nuevos": 0,
    "total": 15,
    "canales": [
     "youtube: @mjz"
@@ -141,16 +141,16 @@
   },
   {
    "fuente": "Biscuit Filmworks",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "nuevos": 3,
+   "total": 3,
+   "canales": [
+    "youtube: @biscuitfilmworks"
+   ],
+   "errores": []
   },
   {
    "fuente": "Landia",
-   "nuevos": 15,
+   "nuevos": 0,
    "total": 15,
    "canales": [
     "youtube: @landiatv"
@@ -159,7 +159,7 @@
   },
   {
    "fuente": "Campaign Brief",
-   "nuevos": 10,
+   "nuevos": 0,
    "total": 10,
    "canales": [
     "vimeo: campaignbrief"
@@ -168,7 +168,7 @@
   },
   {
    "fuente": "Motionographer",
-   "nuevos": 8,
+   "nuevos": 0,
    "total": 8,
    "canales": [
     "vimeo: channels/motionographer"
@@ -177,18 +177,17 @@
   },
   {
    "fuente": "Directors Notes",
-   "nuevos": 14,
-   "total": 14,
+   "nuevos": 9,
+   "total": 23,
    "canales": [
+    "vimeo: directorsnotes",
     "youtube: @directorsnotes"
    ],
-   "errores": [
-    "vimeo channels/directorsnotes: HTTP Error 404: Not Found"
-   ]
+   "errores": []
   },
   {
    "fuente": "Musicollector",
-   "nuevos": 10,
+   "nuevos": 0,
    "total": 10,
    "canales": [
     "vimeo: channels/musicollector"
@@ -197,7 +196,7 @@
   },
   {
    "fuente": "Videoclip Italia",
-   "nuevos": 10,
+   "nuevos": 0,
    "total": 10,
    "canales": [
     "vimeo: channels/videoclipit"
@@ -206,7 +205,7 @@
   },
   {
    "fuente": "Wine After Coffee",
-   "nuevos": 9,
+   "nuevos": 0,
    "total": 9,
    "canales": [
     "vimeo: channels/wineaftercoffee"
@@ -215,7 +214,7 @@
   },
   {
    "fuente": "NOWNESS",
-   "nuevos": 25,
+   "nuevos": 0,
    "total": 25,
    "canales": [
     "vimeo: nowness",
@@ -225,7 +224,7 @@
   },
   {
    "fuente": "Short of the Week",
-   "nuevos": 24,
+   "nuevos": 0,
    "total": 24,
    "canales": [
     "vimeo: shortoftheweek",
