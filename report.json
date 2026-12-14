@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-14T18:31+00:00",
+ "actualizado": "2026-12-14T18:56+00:00",
  "total_videos": 324,
  "retirados_no_reproducibles": 11,
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
    "nuevos": 0,
-   "total": 10,
+   "total": 8,
    "canales": [
     "vimeo: channels/staffpicks"
    ],
@@ -42,7 +42,7 @@
   {
    "fuente": "Park Pictures",
    "nuevos": 8,
-   "total": 8,
+   "total": 0,
    "canales": [
     "vimeo: user14359213"
    ],
@@ -179,7 +179,7 @@
   {
    "fuente": "Directors Notes",
    "nuevos": 0,
-   "total": 23,
+   "total": 15,
    "canales": [
     "vimeo: directorsnotes",
     "youtube: @directorsnotes"
@@ -226,7 +226,7 @@
   {
    "fuente": "Short of the Week",
    "nuevos": 1,
-   "total": 24,
+   "total": 23,
    "canales": [
     "vimeo: shortoftheweek",
     "youtube: @shortoftheweek"
@@ -236,7 +236,7 @@
   {
    "fuente": "Aeon Video",
    "nuevos": 1,
-   "total": 25,
+   "total": 24,
    "canales": [
     "vimeo: channels/893369",
     "youtube: @aeonvideo"
@@ -274,45 +274,16 @@
   {
    "fuente": "Sundance Film Festival Shorts",
    "nuevos": 0,
-   "total": 10,
+   "total": 9,
    "canales": [
     "vimeo: channels/sundanceshorts"
    ],
    "errores": []
   },
   {
-   "fuente": "The Inspiration Room",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "rss https://theinspirationroom.com/daily/feed/: la dirección no devuelve un feed con artículos",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
-  },
-  {
-   "fuente": "Campaign Brief (web)",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [
-    "rss: https://campaignbrief.com/feed/"
-   ],
-   "errores": []
-  },
-  {
-   "fuente": "Adeevee",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "rss https://www.adeevee.com/feed/: la dirección no devuelve un feed con artículos",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
-  },
-  {
    "fuente": "Directors Notes (web)",
    "nuevos": 1,
-   "total": 38,
+   "total": 37,
    "canales": [
     "rss: https://directorsnotes.com/feed/"
    ],
@@ -324,24 +295,6 @@
    "total": 4,
    "canales": [
     "rss: https://www.shortoftheweek.com/feed/"
-   ],
-   "errores": []
-  },
-  {
-   "fuente": "Motionographer (web)",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [
-    "rss: https://motionographer.com/feed/"
-   ],
-   "errores": []
-  },
-  {
-   "fuente": "Booooooom TV",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [
-    "rss: https://tv.booooooom.com/feed/"
    ],
    "errores": []
   }
