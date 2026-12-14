@@ -1,7 +1,7 @@
 """Actualiza videos.json leyendo los feeds RSS de las fuentes de sources.json.
 Sin claves ni APIs: solo feeds públicos de YouTube y Vimeo.
 Genera también report.json con cuántos vídeos aporta cada fuente."""
-import json, re, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
+import json, re, time, urllib.request, urllib.error, urllib.parse, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0 (dado-referencias; +https://github.com)", "Accept-Language": "en"}
@@ -143,6 +143,56 @@ def read_vimeo(ref, src, words, check=False):
                     "source": src["name"], "tipo": guess_tipo(title, src.get("tipo", "Mixed"))})
     return out
 
+def embeddable(v):
+    """True si se puede incrustar, False si no existe o está bloqueado, None si no se sabe."""
+    if v.get("platform") == "vimeo":
+        url = "https://vimeo.com/api/oembed.json?url=" + urllib.parse.quote("https://vimeo.com/" + v["vid"], safe="")
+    else:
+        url = "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote("https://www.youtube.com/watch?v=" + v["vid"], safe="")
+    try:
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=20) as r:
+            if r.status != 200:
+                return None
+            data = json.loads(r.read().decode("utf-8", "replace") or "{}")
+            code = data.get("domain_status_code")
+            return not (code and code != 200)
+    except urllib.error.HTTPError as ex:
+        return False if ex.code in (401, 403, 404) else None
+    except Exception:
+        return None
+
+VID_RE = re.compile(r"(?:youtube(?:-nocookie)?\.com/(?:watch\?v=|embed/|shorts/)|youtu\.be/)([\w\-]{11})|player\.vimeo\.com/video/(\d{5,})|vimeo\.com/(\d{5,})")
+
+def read_rss(url, src, words, check=False):
+    """Lee el RSS de una web (blog, revista) y saca el primer vídeo de YouTube o Vimeo de cada artículo."""
+    xml = get(url)
+    root = ET.fromstring(xml)
+    out = []
+    for it in root.iter("item"):
+        title = re.sub(r"<[^>]+>", "", it.findtext("title", default="")).strip()
+        blob = ET.tostring(it, encoding="unicode")
+        blob = blob.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", '"')
+        m = VID_RE.search(blob)
+        if not m or excluded(title, words):
+            continue
+        yt, vm1, vm2 = m.groups()
+        date = it.findtext("pubDate", default="")
+        try:
+            date = datetime.strptime(date[:25].strip(), "%a, %d %b %Y %H:%M:%S").strftime("%Y-%m-%d")
+        except Exception:
+            date = ""
+        if yt:
+            out.append({"id": "yt:" + yt, "platform": "youtube", "vid": yt, "title": title,
+                        "url": "https://www.youtube.com/watch?v=" + yt, "thumb": f"https://i.ytimg.com/vi/{yt}/hqdefault.jpg",
+                        "views": None, "date": date, "source": src["name"], "tipo": guess_tipo(title, src.get("tipo", "Mixed"))})
+        else:
+            vid = vm1 or vm2
+            out.append({"id": "vm:" + vid, "platform": "vimeo", "vid": vid, "title": title,
+                        "url": "https://vimeo.com/" + vid, "thumb": "", "views": None, "date": date,
+                        "source": src["name"], "tipo": guess_tipo(title, src.get("tipo", "Mixed"))})
+    return out
+
 def main():
     cfg = json.load(open("sources.json", encoding="utf-8"))
     words = [w.lower() for w in cfg.get("excluir_palabras", [])]
@@ -162,14 +212,17 @@ def main():
             except Exception as ex:
                 entry["errores"].append(f"web: {ex}")
         found = []
-        for kind, fn, explicit, disc in (("vimeo", read_vimeo, vimeo, disc_v), ("youtube", read_youtube, youtube, disc_y)):
+        sources_to_try = [("vimeo", read_vimeo, vimeo, disc_v), ("youtube", read_youtube, youtube, disc_y)]
+        if src.get("rss"):
+            sources_to_try = [("rss", read_rss, src["rss"], None)] + ([s for s in sources_to_try if s[2]])
+        for kind, fn, explicit, disc in sources_to_try:
             # Orden de prueba: canal indicado a mano, el encontrado en su web y, si no, nombres probables.
             cands = []
             if explicit:
                 cands.append((explicit, False))
             if disc:
                 cands.append((disc, True))
-            if not explicit:
+            if not explicit and kind != "rss" and not src.get("rss"):
                 for g in slug_guesses(src["name"]):
                     cands.append((g if kind == "vimeo" else "@" + g, True))
             for ref, check in cands:
@@ -177,6 +230,9 @@ def main():
                     continue
                 try:
                     items = fn(ref, src, words, check)
+                    req = [w.lower() for w in src.get("requiere", [])]
+                    if req:
+                        items = [it for it in items if any(w in it["title"].lower() for w in req)]
                     for it in items:
                         it["channel"] = f"{kind}:{ref}"
                     found += items
@@ -202,12 +258,21 @@ def main():
             catalog[v["id"]] = v
         entry["total"] = sum(1 for v in catalog.values() if v["source"] == src["name"])
         report.append(entry)
+    # Quita vídeos borrados, privados o que no se pueden incrustar (comprobación oEmbed, sin clave)
+    removed = 0
+    for vid_id, v in list(catalog.items()):
+        ok = embeddable(v)
+        if ok is False:
+            del catalog[vid_id]
+            removed += 1
+        time.sleep(0.2)
+    print(f"{removed} vídeos retirados por no poder reproducirse")
     names = {x["name"] for x in cfg["sources"]}
     catalog = {k: v for k, v in catalog.items() if v.get("source") in names}
     videos = sorted(catalog.values(), key=lambda v: v.get("date") or "", reverse=True)
     json.dump(videos, open("videos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"actualizado": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-               "total_videos": len(videos), "fuentes": report},
+               "total_videos": len(videos), "retirados_no_reproducibles": removed, "fuentes": report},
               open("report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(videos)} vídeos en el catálogo")
     for r in report:

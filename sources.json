@@ -1,5 +1,5 @@
 {
-  "_info": "Dice sources. Each source can have 'vimeo' (user or channel), 'youtube' (@handle or UC... channel ID) or 'web' (the nightly task looks there for its Vimeo/YouTube links). 'tipo' is the default type of its videos. 'bloquear' lists channels that will never be used (platform:channel).",
+  "_info": "Dice sources. Each source can have 'vimeo' (user or channel), 'youtube' (@handle or UC... channel ID) or 'web' (the nightly task looks there for its Vimeo/YouTube links). 'tipo' is the default type of its videos. 'bloquear' lists channels that will never be used (platform:channel). 'rss' is a website feed: the first YouTube/Vimeo video of each article is used. 'requiere' keeps only titles containing one of those words.",
   "sources": [
     {
       "name": "Vimeo Staff Picks",
@@ -133,6 +133,88 @@
       "name": "Short of the Week",
       "youtube": "@shortoftheweek",
       "tipo": "Short film"
+    },
+    {
+      "name": "Aeon Video",
+      "vimeo": "channels/893369",
+      "tipo": "Documentary"
+    },
+    {
+      "name": "The New Yorker Documentary",
+      "youtube": "@NewYorker",
+      "requiere": [
+        "documentary"
+      ],
+      "tipo": "Documentary"
+    },
+    {
+      "name": "NYT Op-Docs",
+      "youtube": "@nytimes",
+      "requiere": [
+        "op-docs",
+        "op-doc"
+      ],
+      "tipo": "Documentary"
+    },
+    {
+      "name": "Field of Vision",
+      "vimeo": "fieldofvision",
+      "tipo": "Documentary"
+    },
+    {
+      "name": "Vimeo Documentary Film channel",
+      "vimeo": "channels/documentaryfilm",
+      "tipo": "Documentary"
+    },
+    {
+      "name": "Sundance Film Festival Shorts",
+      "vimeo": "channels/sundanceshorts",
+      "tipo": "Short film"
+    },
+    {
+      "name": "The Inspiration Room",
+      "rss": "https://theinspirationroom.com/daily/feed/",
+      "tipo": "Ad"
+    },
+    {
+      "name": "Campaign Brief (web)",
+      "rss": "https://campaignbrief.com/feed/",
+      "tipo": "Ad"
+    },
+    {
+      "name": "Ads of the World",
+      "rss": "https://www.adsoftheworld.com/rss",
+      "tipo": "Ad"
+    },
+    {
+      "name": "Best Ads on TV",
+      "rss": "https://bestadsontv.com/rss.xml",
+      "tipo": "Ad"
+    },
+    {
+      "name": "Adeevee",
+      "rss": "https://www.adeevee.com/feed/",
+      "tipo": "Ad"
+    },
+    {
+      "name": "Directors Notes (web)",
+      "rss": "https://directorsnotes.com/feed/",
+      "tipo": "Mixed"
+    },
+    {
+      "name": "Short of the Week (web)",
+      "rss": "https://www.shortoftheweek.com/feed/",
+      "tipo": "Short film"
+    },
+    {
+      "name": "Motionographer (web)",
+      "rss": "https://motionographer.com/feed/",
+      "tipo": "Motion"
+    },
+    {
+      "name": "Booooooom TV",
+      "rss": "https://tv.booooooom.com/feed/",
+      "tipo": "Mixed"
     }
   ],
   "excluir_palabras": [
