@@ -143,6 +143,8 @@ def read_vimeo(ref, src, words, check=False):
                     "source": src["name"], "tipo": guess_tipo(title, src.get("tipo", "Mixed"))})
     return out
 
+DIAG = []
+
 def embeddable(v):
     """True si se puede incrustar, False si no existe o está bloqueado, None si no se sabe."""
     if v.get("platform") == "vimeo":
@@ -173,6 +175,12 @@ def embeddable(v):
                 # Un reproductor que funciona trae su configuración (playerConfig);
                 # la página de "Sorry, this video does not exist" no la trae
                 if "playerConfig" not in page and "config_url" not in page:
+                    # Muestra de lo que devuelve Vimeo, para ajustar la comprobación
+                    if len(DIAG) < 4 or v["vid"] == "821039440":
+                        txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))[:400]
+                        DIAG.append({"id": v["id"], "status": pr.status, "bytes": len(page),
+                                     "title": (re.search(r"<title>(.*?)</title>", page, re.S) or [None, ""])[1][:120],
+                                     "text": txt})
                     return "player"
             except urllib.error.HTTPError as ex:
                 if ex.code in (401, 403, 404):
@@ -326,7 +334,7 @@ def main():
     json.dump(sorted(dead), open("descartados.json", "w", encoding="utf-8"), indent=0)
     json.dump({"actualizado": datetime.now(timezone.utc).isoformat(timespec="minutes"),
                "total_videos": len(videos), "retirados_no_reproducibles": removed,
-               "vimeo_que_no_abren": len(player_fails), "freno_de_seguridad": brake, "fuentes": report},
+               "vimeo_que_no_abren": len(player_fails), "freno_de_seguridad": brake, "muestras_vimeo": DIAG, "fuentes": report},
               open("report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(videos)} vídeos en el catálogo")
     for r in report:
