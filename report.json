@@ -1,15 +1,13 @@
 {
- "actualizado": "2026-12-15T15:36+00:00",
- "total_videos": 448,
- "retirados_no_reproducibles": 0,
- "revision_completa_hoy": true,
+ "actualizado": "2026-12-15T16:03+00:00",
+ "total_videos": 607,
+ "retirados_no_reproducibles": 8,
+ "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 11,
   "campanas_en_lista": 647,
-  "abiertas": 200,
-  "fallos_al_abrir": {
-   "403": 80
-  }
+  "abiertas": 90,
+  "fallos_al_abrir": {}
  },
  "ultima_revision_completa": "2026-12-15",
  "vimeo_que_no_abren": 0,
@@ -164,15 +162,6 @@
    "errores": []
   },
   {
-   "fuente": "Directors Notes",
-   "nuevos": 0,
-   "total": 9,
-   "canales": [
-    "vimeo: directorsnotes"
-   ],
-   "errores": []
-  },
-  {
    "fuente": "Musicollector",
    "nuevos": 0,
    "total": 10,
@@ -267,16 +256,6 @@
    "errores": []
   },
   {
-   "fuente": "Directors Notes (web)",
-   "nuevos": 0,
-   "total": 37,
-   "canales": [],
-   "errores": [
-    "rss https://directorsnotes.com/feed/: la dirección no devuelve un feed con artículos",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
-  },
-  {
    "fuente": "Short of the Week (web)",
    "nuevos": 0,
    "total": 4,
@@ -287,8 +266,8 @@
   },
   {
    "fuente": "Ads of the World — Admin's Choice",
-   "nuevos": 118,
-   "total": 189,
+   "nuevos": 88,
+   "total": 269,
    "canales": [
     "aotw: https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection"
    ],
@@ -296,13 +275,12 @@
   },
   {
    "fuente": "Lowkey",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "lowkey https://lowkey.so/: la portada no muestra vídeos (452997 bytes; empieza: <!DOCTYPE html><!--7DnQtWF7PSIDfjNg7B3ca--><html lang=\"en\" class=\"__variable_7c7bf3 __variable_78942f __variable_4dc837\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\"/><link rel=\"preload\" href=\"/_next/static/media/)",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "nuevos": 125,
+   "total": 125,
+   "canales": [
+    "lowkey: https://lowkey.so/"
+   ],
+   "errores": []
   }
  ]
 }
