@@ -1,13 +1,11 @@
 {
- "actualizado": "2026-12-15T11:53+00:00",
- "total_videos": 369,
- "retirados_no_reproducibles": 1,
+ "actualizado": "2026-12-15T15:17+00:00",
+ "total_videos": 378,
+ "retirados_no_reproducibles": 0,
  "vimeo_que_no_abren": 0,
  "freno_de_seguridad": false,
  "muestras_vimeo": [],
- "codigos_reproductor_vimeo": {
-  "401": 108
- },
+ "codigos_reproductor_vimeo": {},
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
@@ -278,12 +276,22 @@
   },
   {
    "fuente": "Ads of the World — Admin's Choice",
-   "nuevos": 111,
-   "total": 110,
+   "nuevos": 10,
+   "total": 119,
    "canales": [
     "aotw: https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection"
    ],
    "errores": []
+  },
+  {
+   "fuente": "Lowkey",
+   "nuevos": 0,
+   "total": 0,
+   "canales": [],
+   "errores": [
+    "lowkey https://lowkey.so/: la portada no muestra vídeos (¿se cargan con JavaScript o hay bloqueo?)",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   }
  ]
 }
