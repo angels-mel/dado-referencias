@@ -85,11 +85,6 @@
       "tipo": "Motion"
     },
     {
-      "name": "Directors Notes",
-      "tipo": "Mixed",
-      "vimeo": "directorsnotes"
-    },
-    {
       "name": "Musicollector",
       "vimeo": "channels/musicollector",
       "tipo": "Music video"
@@ -144,11 +139,6 @@
       "name": "Sundance Film Festival Shorts",
       "vimeo": "channels/sundanceshorts",
       "tipo": "Short film"
-    },
-    {
-      "name": "Directors Notes (web)",
-      "rss": "https://directorsnotes.com/feed/",
-      "tipo": "Mixed"
     },
     {
       "name": "Short of the Week (web)",
@@ -219,7 +209,8 @@
     "youtube:@pulsefilms",
     "youtube:@smugglerfilms",
     "youtube:@stinkfilms",
-    "vimeo:partizanproduction"
+    "vimeo:partizanproduction",
+    "vimeo:directorsnotes"
   ],
   "bloquear_videos": [
     "vm:335360810"
