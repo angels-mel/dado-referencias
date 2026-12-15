@@ -154,6 +154,11 @@
       "name": "Short of the Week (web)",
       "rss": "https://www.shortoftheweek.com/feed/",
       "tipo": "Short film"
+    },
+    {
+      "name": "Ads of the World — Admin's Choice",
+      "aotw": "https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+      "tipo": "Ad"
     }
   ],
   "excluir_palabras": [

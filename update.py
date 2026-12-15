@@ -148,6 +148,8 @@ CODES = {}
 
 def embeddable(v):
     """True si se puede incrustar, False si no existe o está bloqueado, None si no se sabe."""
+    if v.get("platform") == "image":
+        return True
     if v.get("platform") == "vimeo":
         url = "https://vimeo.com/api/oembed.json?url=" + urllib.parse.quote("https://vimeo.com/" + v["vid"], safe="")
     else:
@@ -229,6 +231,90 @@ def read_rss(url, src, words, check=False):
                         "source": src["name"], "tipo": guess_tipo(title, src.get("tipo", "Mixed"))})
     return out
 
+# ---------- Ads of the World (colecciones) ----------
+AOTW_MAX_POR_NOCHE = 200      # campañas nuevas que se abren como máximo en cada ejecución
+AOTW_STATE = {"abiertas": 0, "catalogo": {}}
+BROWSER = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+           "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9"}
+
+def get_html(url, tries=3):
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=BROWSER), timeout=30) as r:
+                return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as ex:
+            if ex.code in (429, 500, 502, 503, 504) and i < tries - 1:
+                time.sleep(20 * (i + 1))
+                continue
+            raise
+
+def meta(html, prop):
+    m = re.search(r'<meta[^>]+(?:property|name)=["\']' + re.escape(prop) + r'["\'][^>]+content=["\']([^"\']*)', html) \
+        or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']' + re.escape(prop) + r'["\']', html)
+    return unescape(m.group(1)).strip() if m else ""
+
+def unescape(t):
+    import html as _h
+    return _h.unescape(t)
+
+def read_aotw(url, src, words, check=False):
+    """Lee una colección de adsoftheworld.com: recorre sus páginas, abre cada campaña
+    y se queda con su vídeo de YouTube/Vimeo o, si no tiene, con su imagen."""
+    base = url.split("?")[0].rstrip("/")
+    first = get_html(base)
+    pages = [int(n) for n in re.findall(r"[?&]page=(\d+)", first)]
+    last = max(pages) if pages else 1
+    links = []
+    for p in range(1, last + 1):
+        html = first if p == 1 else get_html(f"{base}?page={p}")
+        for slug in re.findall(r'href=["\'](?:https://www\.adsoftheworld\.com)?/campaigns/([\w\-]+)["\']', html):
+            if slug not in links:
+                links.append(slug)
+        if p > 1:
+            time.sleep(1.5)
+    if not links:
+        raise RuntimeError("la colección no muestra campañas (¿bloqueo de la web?)")
+    known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("page")}
+    out = []
+    for slug in links:
+        page_url = "https://www.adsoftheworld.com/campaigns/" + slug
+        if page_url in known:
+            continue
+        if AOTW_STATE["abiertas"] >= AOTW_MAX_POR_NOCHE:
+            break
+        AOTW_STATE["abiertas"] += 1
+        try:
+            html = get_html(page_url)
+        except Exception:
+            continue
+        finally:
+            time.sleep(1.5)
+        title = re.sub(r"\s*[|–-]\s*Ads of the World.*$", "", meta(html, "og:title")).strip() or slug.replace("-", " ")
+        if excluded(title, words):
+            continue
+        date = ""
+        md = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', html) or re.search(r'(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}', meta(html, "article:published_time"))
+        if md:
+            date = md.group(1)
+        m = VID_RE.search(html)
+        common = {"title": title, "views": None, "date": date, "source": src["name"], "page": page_url}
+        if m:
+            yt, vm1, vm2 = m.groups()
+            if yt:
+                out.append({**common, "id": "yt:" + yt, "platform": "youtube", "vid": yt,
+                            "url": "https://www.youtube.com/watch?v=" + yt, "thumb": f"https://i.ytimg.com/vi/{yt}/hqdefault.jpg",
+                            "tipo": guess_tipo(title, "Ad")})
+            else:
+                vid = vm1 or vm2
+                out.append({**common, "id": "vm:" + vid, "platform": "vimeo", "vid": vid,
+                            "url": "https://vimeo.com/" + vid, "thumb": "", "tipo": guess_tipo(title, "Ad")})
+        elif src.get("imagenes", True):
+            img = meta(html, "og:image")
+            if img:
+                out.append({**common, "id": "img:" + slug, "platform": "image", "vid": slug,
+                            "url": page_url, "thumb": img, "img": img, "tipo": "Print"})
+    return out
+
 def main():
     cfg = json.load(open("sources.json", encoding="utf-8"))
     words = [w.lower() for w in cfg.get("excluir_palabras", [])]
@@ -237,6 +323,7 @@ def main():
         catalog = {v["id"]: v for v in json.load(open("videos.json", encoding="utf-8"))}
     except Exception:
         catalog = {}
+    AOTW_STATE["catalogo"] = catalog
     try:
         dead = set(json.load(open("descartados.json", encoding="utf-8")))
     except Exception:
@@ -257,6 +344,8 @@ def main():
         sources_to_try = [("vimeo", read_vimeo, vimeo, disc_v), ("youtube", read_youtube, youtube, disc_y)]
         if src.get("rss"):
             sources_to_try = [("rss", read_rss, src["rss"], None)] + ([s for s in sources_to_try if s[2]])
+        if src.get("aotw"):
+            sources_to_try = [("aotw", read_aotw, src["aotw"], None)]
         for kind, fn, explicit, disc in sources_to_try:
             # Orden de prueba: canal indicado a mano, el encontrado en su web y, si no, nombres probables.
             cands = []
@@ -265,7 +354,7 @@ def main():
             if disc:
                 cands.append((disc, True))
             # En YouTube no se adivinan nombres: cualquiera puede tener @mjz o @stinkfilms
-            if not explicit and kind == "vimeo" and not src.get("rss"):
+            if not explicit and kind == "vimeo" and not src.get("rss") and not src.get("aotw"):
                 for g in slug_guesses(src["name"]):
                     cands.append((g if kind == "vimeo" else "@" + g, True))
             for ref, check in cands:

@@ -17,6 +17,7 @@
   .stats { color:var(--muted); font-size:11px; margin-top:4px; height:14px; }
   .player { position:relative; width:100%; aspect-ratio:16/9; background:var(--bg); border-radius:var(--r); overflow:hidden; }
   .player iframe, .player #ytplayer { position:absolute; inset:0; width:100%; height:100%; border:0; background:transparent; color-scheme:normal; }
+  .player img.still { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
   .fallback { position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:#fff; text-align:center; padding:20px; background-size:cover; background-position:center; }
   .fallback::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,.55); }
   .fallback > * { position:relative; }
@@ -109,6 +110,8 @@ function clearPlayer() {
   document.getElementById("empty").style.display = "none";
   const old = document.querySelector("#player iframe:not(#ytplayer)");
   if (old) old.remove();
+  const still = document.querySelector("#player img.still");
+  if (still) still.remove();
   if (ytPlayer && ytPlayer.stopVideo) { try { ytPlayer.stopVideo(); } catch (e) {} }
   const yt = document.getElementById("ytplayer");
   if (yt) yt.style.visibility = "hidden";
@@ -117,7 +120,7 @@ function clearPlayer() {
 function showFallback(v) {
   const f = document.getElementById("fallback");
   f.style.backgroundImage = v.thumb ? `url("${v.thumb}")` : "none";
-  document.getElementById("fallbackLink").href = v.url;
+  document.getElementById("fallbackLink").href = v.page || v.url;
   f.classList.add("show");
 }
 
@@ -149,13 +152,20 @@ async function play(v, auto) {
   document.getElementById("title").title = v.title;
   const meta = document.getElementById("meta");
   meta.innerHTML = "";
-  [v.source, tipoEN(v.tipo), v.platform === "youtube" ? "YouTube" : "Vimeo", v.date].filter(Boolean).forEach((txt, i) => {
+  [v.source, tipoEN(v.tipo), PLAT[v.platform] || "Vimeo", v.date].filter(Boolean).forEach((txt, i) => {
     const s = document.createElement("span"); s.className = i < 2 ? "tag" : ""; s.textContent = txt; meta.appendChild(s);
   });
-  document.getElementById("open").href = v.url;
-  document.getElementById("open").textContent = "↗ Open on " + (v.platform === "youtube" ? "YouTube" : "Vimeo");
+  document.getElementById("open").href = v.page || v.url;
+  document.getElementById("open").textContent = "↗ Open on " + (v.page ? "Ads of the World" : (PLAT[v.platform] || "Vimeo"));
 
-  if (v.platform === "youtube") {
+  if (v.platform === "image") {
+    // Campañas de gráfica (Ads of the World): se muestra la imagen
+    const img = document.createElement("img");
+    img.className = "still"; img.alt = v.title; img.referrerPolicy = "no-referrer";
+    img.onerror = () => { if (current === v) skip(v); };
+    img.src = v.img || v.thumb;
+    document.getElementById("player").appendChild(img);
+  } else if (v.platform === "youtube") {
     if (ytReady && ytPlayer) { document.getElementById("ytplayer").style.visibility = "visible"; ytPlayer.cueVideoById(v.vid); }
     else { pendingYt = v; }
   } else {
@@ -199,11 +209,13 @@ function onYouTubeIframeAPIReady() {
   });
 }
 
+const PLAT = { youtube: "YouTube", vimeo: "Vimeo", image: "Image" };
+
 async function copyLink() {
   if (!current) return;
   let ok = false;
-  try { await navigator.clipboard.writeText(current.url); ok = true; } catch (e) {
-    const ta = document.createElement("textarea"); ta.value = current.url; document.body.appendChild(ta); ta.select();
+  try { await navigator.clipboard.writeText(current.page || current.url); ok = true; } catch (e) {
+    const ta = document.createElement("textarea"); ta.value = current.page || current.url; document.body.appendChild(ta); ta.select();
     try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove();
   }
   toast(ok ? "Link copied: paste it into Saved" : "Couldn’t copy the link");
