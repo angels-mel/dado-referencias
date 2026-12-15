@@ -8,15 +8,15 @@ UA = {"User-Agent": "Mozilla/5.0 (dado-referencias; +https://github.com)", "Acce
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "media": "http://search.yahoo.com/mrss/"}
 
-def get(url, tries=3):
+def get(url, tries=4):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=25) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as ex:
-            if ex.code == 429 and i < tries - 1:
-                time.sleep(10 * (i + 1))
+            if ex.code in (429, 500, 502, 503, 504) and i < tries - 1:
+                time.sleep(15 * (i + 1))
                 continue
             raise
 
@@ -209,6 +209,8 @@ def main():
         dead = set(json.load(open("descartados.json", encoding="utf-8")))
     except Exception:
         dead = set()
+    # Vídeos sueltos descartados a mano en sources.json ("vm:123456", "yt:abcDEF")
+    dead |= set(cfg.get("bloquear_videos", []))
     report = []
     for src in cfg["sources"]:
         entry = {"fuente": src["name"], "nuevos": 0, "total": 0, "canales": [], "errores": []}
@@ -257,11 +259,7 @@ def main():
         # Quita siempre los vídeos de canales bloqueados, aunque hoy no se encuentre otro canal
         for vid_id in [k for k, v in catalog.items() if (v.get("channel") or "").lower() in blocked]:
             del catalog[vid_id]
-        # Quita del catálogo los vídeos de esta fuente que venían de canales ya descartados
-        valid = {c.replace(": ", ":") for c in entry["canales"]}
-        # Solo si hoy se ha encontrado algún canal: un fallo temporal no borra lo que ya había
-        for vid_id in [] if not valid else [k for k, v in catalog.items() if v.get("source") == src["name"] and v.get("channel") not in valid]:
-            del catalog[vid_id]
+        # Un canal que hoy falla (p. ej. YouTube 503) no borra sus vídeos: solo se quitan los bloqueados
         found = [v for v in found if v["id"] not in dead]
         for v in found:
             if v["id"] not in catalog:

@@ -210,5 +210,8 @@
     "youtube:@smugglerfilms",
     "youtube:@stinkfilms",
     "vimeo:partizanproduction"
+  ],
+  "bloquear_videos": [
+    "vm:335360810"
   ]
 }
