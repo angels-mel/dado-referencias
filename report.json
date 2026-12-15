@@ -1,13 +1,12 @@
 {
- "actualizado": "2026-12-15T11:32+00:00",
- "total_videos": 259,
+ "actualizado": "2026-12-15T11:53+00:00",
+ "total_videos": 369,
  "retirados_no_reproducibles": 1,
- "vimeo_que_no_abren": 1,
+ "vimeo_que_no_abren": 0,
  "freno_de_seguridad": false,
  "muestras_vimeo": [],
  "codigos_reproductor_vimeo": {
-  "401": 106,
-  "404": 1
+  "401": 108
  },
  "fuentes": [
   {
@@ -274,6 +273,15 @@
    "total": 4,
    "canales": [
     "rss: https://www.shortoftheweek.com/feed/"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Ads of the World — Admin's Choice",
+   "nuevos": 111,
+   "total": 110,
+   "canales": [
+    "aotw: https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection"
    ],
    "errores": []
   }
