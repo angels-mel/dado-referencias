@@ -70,6 +70,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="https://player.vimeo.com/api/player.js"></script>
 <script>
 const TIPO_EN = { "Anuncio": "Ad", "Videoclip": "Music video", "Corto": "Short film", "Varios": "Mixed" };
 const tipoEN = t => TIPO_EN[t] || t;
@@ -137,6 +138,8 @@ async function play(v, auto) {
       if (!r.ok) { current = v; return skip(v); }
       const d = await r.json().catch(() => ({}));
       if (d.domain_status_code && d.domain_status_code !== 200) { current = v; return skip(v); }
+      const m = /[?&]h=([0-9a-f]+)/.exec(d.html || "");
+      if (m) v.h = m[1];
     } catch (e) { /* si la comprobación falla, intentamos reproducirlo igualmente */ }
   }
   current = v;
@@ -157,12 +160,20 @@ async function play(v, auto) {
     else { pendingYt = v; }
   } else {
     const f = document.createElement("iframe");
-    f.src = `https://player.vimeo.com/video/${v.vid}?dnt=1&title=0&byline=0&portrait=0`;
+    f.src = `https://player.vimeo.com/video/${v.vid}?dnt=1&title=0&byline=0&portrait=0` + (v.h ? `&h=${v.h}` : "");
     f.allow = "autoplay; fullscreen; picture-in-picture";
     f.allowFullscreen = true;
     document.getElementById("player").appendChild(f);
     // Si Vimeo bloquea la inserción, su reproductor avisa con un mensaje "error"
     window.__vimeoCurrent = v;
+    // Si el reproductor no llega a arrancar (p. ej. "This video does not exist"), saltamos al siguiente
+    if (window.Vimeo && Vimeo.Player) {
+      let ok = false;
+      const p = new Vimeo.Player(f);
+      p.ready().then(() => { ok = true; }).catch(() => { if (current === v) skip(v); });
+      p.on("error", () => { if (current === v && !ok) skip(v); });
+      setTimeout(() => { if (!ok && current === v) skip(v); }, 8000);
+    }
   }
 }
 

@@ -156,7 +156,24 @@ def embeddable(v):
                 return None
             data = json.loads(r.read().decode("utf-8", "replace") or "{}")
             code = data.get("domain_status_code")
-            return not (code and code != 200)
+            if code and code != 200:
+                return False
+        if v.get("platform") == "vimeo":
+            # Vídeos ocultos ("unlisted"): el reproductor necesita su clave h=..., que viene en el oEmbed
+            m = re.search(r"[?&]h=([0-9a-f]+)", data.get("html", ""))
+            if m:
+                v["h"] = m.group(1)
+            # Comprobación final: abrimos el reproductor como lo haría la página.
+            # Si responde 404/403 es el "Sorry, this video does not exist".
+            purl = f"https://player.vimeo.com/video/{v['vid']}" + (f"?h={v['h']}" if v.get("h") else "")
+            preq = urllib.request.Request(purl, headers={**UA, "Referer": "https://angels-mel.github.io/"})
+            try:
+                with urllib.request.urlopen(preq, timeout=20):
+                    pass
+            except urllib.error.HTTPError as ex:
+                if ex.code in (401, 403, 404):
+                    return "player"   # se decide al final, por si Vimeo bloquea a GitHub entero
+        return True
     except urllib.error.HTTPError as ex:
         return False if ex.code in (401, 403, 404) else None
     except Exception:
@@ -271,6 +288,7 @@ def main():
         report.append(entry)
     # Quita vídeos borrados, privados o que no se pueden incrustar (comprobación oEmbed, sin clave)
     removed = 0
+    player_fails = []
     for vid_id, v in list(catalog.items()):
         if vid_id in dead:
             del catalog[vid_id]
@@ -280,7 +298,18 @@ def main():
             del catalog[vid_id]
             dead.add(vid_id)
             removed += 1
+        elif ok == "player":
+            player_fails.append(vid_id)
         time.sleep(0.2)
+    # Freno de seguridad: si fallan muchos a la vez, es Vimeo bloqueando a GitHub, no vídeos rotos
+    vimeo_total = sum(1 for v in catalog.values() if v.get("platform") == "vimeo")
+    if len(player_fails) <= max(5, vimeo_total // 10):
+        for vid_id in player_fails:
+            catalog.pop(vid_id, None)
+            dead.add(vid_id)
+            removed += 1
+    else:
+        print(f"{len(player_fails)} vídeos de Vimeo no abrieron: parece un bloqueo temporal, no se retira ninguno")
     print(f"{removed} vídeos retirados por no poder reproducirse")
     for entry in report:
         entry["total"] = sum(1 for v in catalog.values() if v.get("source") == entry["fuente"])
