@@ -1,10 +1,14 @@
 {
- "actualizado": "2026-12-15T10:09+00:00",
- "total_videos": 260,
- "retirados_no_reproducibles": 0,
- "vimeo_que_no_abren": 107,
- "freno_de_seguridad": true,
+ "actualizado": "2026-12-15T11:32+00:00",
+ "total_videos": 259,
+ "retirados_no_reproducibles": 1,
+ "vimeo_que_no_abren": 1,
+ "freno_de_seguridad": false,
  "muestras_vimeo": [],
+ "codigos_reproductor_vimeo": {
+  "401": 106,
+  "404": 1
+ },
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
@@ -173,7 +177,7 @@
   {
    "fuente": "Videoclip Italia",
    "nuevos": 0,
-   "total": 10,
+   "total": 9,
    "canales": [
     "vimeo: channels/videoclipit"
    ],
