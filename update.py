@@ -211,7 +211,7 @@ def read_rss(url, src, words, check=False):
     return out
 
 # ---------- Ads of the World (colecciones) ----------
-AOTW_MAX_POR_NOCHE = 200      # campañas nuevas que se abren como máximo en cada ejecución
+AOTW_MAX_POR_NOCHE = 90      # campañas nuevas que se abren como máximo en cada ejecución
 AOTW_STATE = {"abiertas": 0, "catalogo": {}, "fallos": {}, "campanas_en_lista": 0}
 BROWSER = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9"}
@@ -269,14 +269,19 @@ def read_aotw(url, src, words, check=False):
         if AOTW_STATE["abiertas"] >= AOTW_MAX_POR_NOCHE:
             break
         AOTW_STATE["abiertas"] += 1
+        if AOTW_STATE.get("bloqueos_seguidos", 0) >= 5:
+            break   # la web nos está frenando: lo que falte se intenta la noche siguiente
         try:
             html = get_html(page_url)
+            AOTW_STATE["bloqueos_seguidos"] = 0
         except Exception as ex:
             k = str(getattr(ex, "code", type(ex).__name__))
             AOTW_STATE["fallos"][k] = AOTW_STATE["fallos"].get(k, 0) + 1
+            if k in ("403", "429"):
+                AOTW_STATE["bloqueos_seguidos"] = AOTW_STATE.get("bloqueos_seguidos", 0) + 1
             continue
         finally:
-            time.sleep(1.5)
+            time.sleep(4)
         raw_title = meta(html, "og:title") or (re.search(r"<title>(.*?)</title>", html, re.S) or [None, ""])[1]
         title = re.split(r"\s*[•|]\s*Ads of the World", unescape(raw_title))[0].strip() or slug.replace("-", " ")
         if title.lower().startswith(("login", "sign in", "register")):
@@ -350,8 +355,9 @@ def read_lowkey(url, src, words, check=False):
             if a not in skip and p not in paths:
                 paths.append(p)
     if not paths:
-        sample = re.sub(r"\s+", " ", home[:300])
-        raise RuntimeError(f"la portada no muestra vídeos ({len(home)} bytes; empieza: {sample})")
+        i = home.find("image.mux.com")
+        around = re.sub(r"\s+", " ", home[max(0, i - 1500): i + 500]) if i >= 0 else "sin image.mux.com"
+        raise RuntimeError(f"la portada no muestra vídeos ({len(home)} bytes). Alrededor de la primera miniatura: {around}")
     known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("page") and v.get("leida") == 2}
     out = []
     for p in paths:
