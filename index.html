@@ -19,6 +19,7 @@
   .player iframe, .player #ytplayer { position:absolute; inset:0; width:100%; height:100%; border:0; background:transparent; color-scheme:normal; }
   .player iframe.xpost { left:50%; width:min(550px,100%); transform:translateX(-50%); }
   .player mux-player { position:absolute; inset:0; width:100%; height:100%; --media-object-fit:contain; background:var(--bg); }
+  .player video.mp4 { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--bg); }
   .player img.still { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
   .fallback { position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:#fff; text-align:center; padding:20px; background-size:cover; background-position:center; }
   .fallback::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,.55); }
@@ -117,6 +118,8 @@ function clearPlayer() {
   if (still) still.remove();
   const mp = document.querySelector("#player mux-player");
   if (mp) mp.remove();
+  const vv = document.querySelector("#player video.mp4");
+  if (vv) { vv.pause(); vv.remove(); }
   if (ytPlayer && ytPlayer.stopVideo) { try { ytPlayer.stopVideo(); } catch (e) {} }
   const yt = document.getElementById("ytplayer");
   if (yt) yt.style.visibility = "hidden";
@@ -183,6 +186,14 @@ async function play(v, auto) {
       m.addEventListener("error", () => { if (current === v) skip(v); });
       document.getElementById("player").appendChild(m);
     }).catch(() => { if (current === v) showFallback(v); });
+  } else if (v.platform === "mp4") {
+    // Vídeos alojados en la propia web (Ads of the World)
+    const el = document.createElement("video");
+    el.className = "mp4"; el.controls = true; el.playsInline = true; el.preload = "metadata";
+    if (v.thumb) el.poster = v.thumb;
+    el.onerror = () => { if (current === v) skip(v); };
+    el.src = v.vid;
+    document.getElementById("player").appendChild(el);
   } else if (v.platform === "image") {
     // Campañas de gráfica (Ads of the World): se muestra la imagen
     const img = document.createElement("img");
@@ -234,7 +245,7 @@ function onYouTubeIframeAPIReady() {
   });
 }
 
-const PLAT = { youtube: "YouTube", vimeo: "Vimeo", image: "Image", x: "X", mux: "Lowkey" };
+const PLAT = { youtube: "YouTube", vimeo: "Vimeo", image: "Image", x: "X", mux: "Lowkey", mp4: "Video" };
 function siteName(u) { return u.includes("lowkey.so") ? "Lowkey" : u.includes("adsoftheworld") ? "Ads of the World" : "original site"; }
 let muxLoading = null;
 function loadMux() {

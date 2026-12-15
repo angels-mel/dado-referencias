@@ -148,7 +148,7 @@ CODES = {}
 
 def embeddable(v):
     """True si se puede incrustar, False si no existe o está bloqueado, None si no se sabe."""
-    if v.get("platform") in ("image", "x", "mux"):
+    if v.get("platform") in ("image", "x", "mux", "mp4"):
         return True
     if v.get("platform") == "vimeo":
         url = "https://vimeo.com/api/oembed.json?url=" + urllib.parse.quote("https://vimeo.com/" + v["vid"], safe="")
@@ -212,7 +212,7 @@ def read_rss(url, src, words, check=False):
 
 # ---------- Ads of the World (colecciones) ----------
 AOTW_MAX_POR_NOCHE = 200      # campañas nuevas que se abren como máximo en cada ejecución
-AOTW_STATE = {"abiertas": 0, "catalogo": {}}
+AOTW_STATE = {"abiertas": 0, "catalogo": {}, "fallos": {}, "campanas_en_lista": 0}
 BROWSER = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9"}
 
@@ -255,8 +255,12 @@ def read_aotw(url, src, words, check=False):
             time.sleep(1.5)
     if not links:
         raise RuntimeError("la colección no muestra campañas (¿bloqueo de la web?)")
+    AOTW_STATE["campanas_en_lista"] += len(links)
+    AOTW_STATE["paginas"] = last
     # Las ya leídas con la versión actual no se vuelven a abrir (las antiguas se releen una vez para corregir título y fecha)
-    known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("page") and v.get("leida") == 2}
+    # Ya leídas: las de la versión 3, y las de la 2 que no son imagen (las imágenes se releen por si tienen MP4 propio)
+    known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("page") and
+             (v.get("leida") == 3 or (v.get("leida") == 2 and v.get("platform") != "image"))}
     out = []
     for slug in links:
         page_url = "https://www.adsoftheworld.com/campaigns/" + slug
@@ -267,7 +271,9 @@ def read_aotw(url, src, words, check=False):
         AOTW_STATE["abiertas"] += 1
         try:
             html = get_html(page_url)
-        except Exception:
+        except Exception as ex:
+            k = str(getattr(ex, "code", type(ex).__name__))
+            AOTW_STATE["fallos"][k] = AOTW_STATE["fallos"].get(k, 0) + 1
             continue
         finally:
             time.sleep(1.5)
@@ -285,7 +291,8 @@ def read_aotw(url, src, words, check=False):
             except ValueError:
                 date = ""
         m = VID_RE.search(html)
-        common = {"title": title, "views": None, "date": date, "source": src["name"], "page": page_url, "leida": 2}
+        common = {"title": title, "views": None, "date": date, "source": src["name"], "page": page_url, "leida": 3}
+        mp4 = re.search(r"https://video\.adsoftheworld\.com/[\w\-/]+\.mp4", html)
         if m:
             yt, vm1, vm2 = m.groups()
             if yt:
@@ -296,6 +303,12 @@ def read_aotw(url, src, words, check=False):
                 vid = vm1 or vm2
                 out.append({**common, "id": "vm:" + vid, "platform": "vimeo", "vid": vid,
                             "url": "https://vimeo.com/" + vid, "thumb": "", "tipo": guess_tipo(title, "Ad")})
+        elif mp4:
+            # Vídeo alojado en la propia web de Ads of the World
+            AOTW_STATE["catalogo"].pop("img:" + slug, None)
+            img = meta(html, "og:image")
+            out.append({**common, "id": "mp4:" + slug, "platform": "mp4", "vid": mp4.group(0),
+                        "url": page_url, "thumb": img, "tipo": guess_tipo(title, "Ad")})
         elif src.get("imagenes", True):
             img = meta(html, "og:image")
             if img:
@@ -322,13 +335,23 @@ def read_lowkey(url, src, words, check=False):
     """Lee lowkey.so: abre cada página de vídeo y usa el post de X si existe;
     si no, el vídeo de su reproductor (Mux)."""
     home = get_html(url)
+    route = r'(?:https:\\?/\\?/lowkey\.so)?\\?/([a-z0-9][\w\-]*)\\?/([a-z0-9][\w\-]*)'
+    texts = [home]
+    try:
+        texts.append(get_html(url.rstrip("/") + "/sitemap.xml"))
+    except Exception:
+        pass
     paths = []
-    for a, b in re.findall(r'href=["\'](?:https://lowkey\.so)?/([a-z0-9][\w\-]*)/([a-z0-9][\w\-]*)["\']', home):
-        p = f"{a}/{b}"
-        if p not in paths:
-            paths.append(p)
+    skip = {"_next", "static", "api", "images", "fonts", "cdn-cgi"}
+    for t in texts:
+        # enlaces normales, rutas dentro de los datos de la página (\"href\":\"/marca/video\") y el sitemap (<loc>)
+        for a, b in re.findall(r'(?:href=["\']|\\?"href\\?"\s*:\s*\\?"|<loc>)' + route, t):
+            p = f"{a}/{b}"
+            if a not in skip and p not in paths:
+                paths.append(p)
     if not paths:
-        raise RuntimeError("la portada no muestra vídeos (¿se cargan con JavaScript o hay bloqueo?)")
+        sample = re.sub(r"\s+", " ", home[:300])
+        raise RuntimeError(f"la portada no muestra vídeos ({len(home)} bytes; empieza: {sample})")
     known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("page") and v.get("leida") == 2}
     out = []
     for p in paths:
@@ -385,6 +408,17 @@ def main():
     # Vídeos sueltos descartados a mano en sources.json ("vm:123456", "yt:abcDEF")
     dead |= set(cfg.get("bloquear_videos", []))
     report = []
+    new_ids = set()
+    # Revisión completa (¿siguen disponibles?) solo una vez por semana; a diario solo se revisan los nuevos
+    try:
+        last_full = json.load(open("report.json", encoding="utf-8")).get("ultima_revision_completa", "")
+    except Exception:
+        last_full = ""
+    today = datetime.now(timezone.utc).date()
+    try:
+        full_check = (today - datetime.strptime(last_full, "%Y-%m-%d").date()).days >= 7
+    except ValueError:
+        full_check = True
     for src in cfg["sources"]:
         entry = {"fuente": src["name"], "nuevos": 0, "total": 0, "canales": [], "errores": []}
         vimeo, youtube = src.get("vimeo"), src.get("youtube")
@@ -441,6 +475,7 @@ def main():
         for v in found:
             if v["id"] not in catalog:
                 entry["nuevos"] += 1
+                new_ids.add(v["id"])
             old = catalog.get(v["id"], {})
             v["added"] = old.get("added") or datetime.now(timezone.utc).strftime("%Y-%m-%d")
             catalog[v["id"]] = v
@@ -452,6 +487,8 @@ def main():
     for vid_id, v in list(catalog.items()):
         if vid_id in dead:
             del catalog[vid_id]
+            continue
+        if not full_check and vid_id not in new_ids:
             continue
         ok = embeddable(v)
         if ok is False:
@@ -482,6 +519,10 @@ def main():
     json.dump(sorted(dead), open("descartados.json", "w", encoding="utf-8"), indent=0)
     json.dump({"actualizado": datetime.now(timezone.utc).isoformat(timespec="minutes"),
                "total_videos": len(videos), "retirados_no_reproducibles": removed,
+               "revision_completa_hoy": full_check,
+               "aotw_diagnostico": {"paginas": AOTW_STATE.get("paginas"), "campanas_en_lista": AOTW_STATE["campanas_en_lista"],
+                                    "abiertas": AOTW_STATE["abiertas"], "fallos_al_abrir": AOTW_STATE["fallos"]},
+               "ultima_revision_completa": today.isoformat() if full_check else last_full,
                "vimeo_que_no_abren": len(player_fails), "freno_de_seguridad": brake, "muestras_vimeo": DIAG, "codigos_reproductor_vimeo": {str(k): n for k, n in CODES.items()}, "fuentes": report},
               open("report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(videos)} vídeos en el catálogo")
