@@ -148,7 +148,7 @@ CODES = {}
 
 def embeddable(v):
     """True si se puede incrustar, False si no existe o está bloqueado, None si no se sabe."""
-    if v.get("platform") == "image":
+    if v.get("platform") in ("image", "x", "mux"):
         return True
     if v.get("platform") == "vimeo":
         url = "https://vimeo.com/api/oembed.json?url=" + urllib.parse.quote("https://vimeo.com/" + v["vid"], safe="")
@@ -168,28 +168,7 @@ def embeddable(v):
             m = re.search(r"[?&]h=([0-9a-f]+)", data.get("html", ""))
             if m:
                 v["h"] = m.group(1)
-            # Comprobación final: abrimos el reproductor como lo haría la página.
-            # Si responde 404/403 es el "Sorry, this video does not exist".
-            purl = f"https://player.vimeo.com/video/{v['vid']}" + (f"?h={v['h']}" if v.get("h") else "")
-            preq = urllib.request.Request(purl, headers={**UA, "Referer": "https://angels-mel.github.io/"})
-            try:
-                with urllib.request.urlopen(preq, timeout=20) as pr:
-                    page = pr.read(600000).decode("utf-8", "replace")
-                # Un reproductor que funciona trae su configuración (playerConfig);
-                # la página de "Sorry, this video does not exist" no la trae
-                if "playerConfig" not in page and "config_url" not in page:
-                    # Muestra de lo que devuelve Vimeo, para ajustar la comprobación
-                    if len(DIAG) < 4 or v["vid"] == "821039440":
-                        txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))[:400]
-                        DIAG.append({"id": v["id"], "status": pr.status, "bytes": len(page),
-                                     "title": (re.search(r"<title>(.*?)</title>", page, re.S) or [None, ""])[1][:120],
-                                     "text": txt})
-                    return "player"
-            except urllib.error.HTTPError as ex:
-                CODES[ex.code] = CODES.get(ex.code, 0) + 1
-                # 404 = el vídeo no existe. 403 = Vimeo no deja entrar a GitHub: no dice nada del vídeo
-                if ex.code == 404:
-                    return "player"   # se decide al final, por si Vimeo bloquea a GitHub entero
+            # (No se abre el reproductor: Vimeo responde 401 a todo lo que viene de GitHub)
         return True
     except urllib.error.HTTPError as ex:
         return False if ex.code in (401, 403, 404) else None
@@ -268,13 +247,16 @@ def read_aotw(url, src, words, check=False):
     for p in range(1, last + 1):
         html = first if p == 1 else get_html(f"{base}?page={p}")
         for slug in re.findall(r'href=["\'](?:https://www\.adsoftheworld\.com)?/campaigns/([\w\-]+)["\']', html):
+            if slug in ("new", "submit", "edit"):
+                continue
             if slug not in links:
                 links.append(slug)
         if p > 1:
             time.sleep(1.5)
     if not links:
         raise RuntimeError("la colección no muestra campañas (¿bloqueo de la web?)")
-    known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("page")}
+    # Las ya leídas con la versión actual no se vuelven a abrir (las antiguas se releen una vez para corregir título y fecha)
+    known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("page") and v.get("leida") == 2}
     out = []
     for slug in links:
         page_url = "https://www.adsoftheworld.com/campaigns/" + slug
@@ -289,15 +271,21 @@ def read_aotw(url, src, words, check=False):
             continue
         finally:
             time.sleep(1.5)
-        title = re.sub(r"\s*[|–-]\s*Ads of the World.*$", "", meta(html, "og:title")).strip() or slug.replace("-", " ")
+        raw_title = meta(html, "og:title") or (re.search(r"<title>(.*?)</title>", html, re.S) or [None, ""])[1]
+        title = re.split(r"\s*[•|]\s*Ads of the World", unescape(raw_title))[0].strip() or slug.replace("-", " ")
+        if title.lower().startswith(("login", "sign in", "register")):
+            continue
         if excluded(title, words):
             continue
         date = ""
-        md = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', html) or re.search(r'(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}', meta(html, "article:published_time"))
+        md = re.search(r"was published (?:in [^.,<]*? )?(?:on |in )([A-Z][a-z]+)(?: (\d{1,2}))?, (\d{4})", html)
         if md:
-            date = md.group(1)
+            try:
+                date = datetime.strptime(f"{md.group(1)} {md.group(2) or '01'} {md.group(3)}", "%B %d %Y").strftime("%Y-%m-%d")
+            except ValueError:
+                date = ""
         m = VID_RE.search(html)
-        common = {"title": title, "views": None, "date": date, "source": src["name"], "page": page_url}
+        common = {"title": title, "views": None, "date": date, "source": src["name"], "page": page_url, "leida": 2}
         if m:
             yt, vm1, vm2 = m.groups()
             if yt:
@@ -315,6 +303,70 @@ def read_aotw(url, src, words, check=False):
                             "url": page_url, "thumb": img, "img": img, "tipo": "Print"})
     return out
 
+# ---------- Lowkey (vídeos de producto) ----------
+LOWKEY_MAX_POR_NOCHE = 150
+LOWKEY_STATE = {"abiertas": 0}
+
+def x_post_exists(post_id):
+    """oEmbed oficial de X: 200 si el post existe, 404 si no. None si no se puede saber."""
+    url = "https://publish.twitter.com/oembed?omit_script=1&url=" + urllib.parse.quote(f"https://twitter.com/i/status/{post_id}", safe="")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=BROWSER), timeout=20) as r:
+            return r.status == 200
+    except urllib.error.HTTPError as ex:
+        return False if ex.code in (403, 404) else None
+    except Exception:
+        return None
+
+def read_lowkey(url, src, words, check=False):
+    """Lee lowkey.so: abre cada página de vídeo y usa el post de X si existe;
+    si no, el vídeo de su reproductor (Mux)."""
+    home = get_html(url)
+    paths = []
+    for a, b in re.findall(r'href=["\'](?:https://lowkey\.so)?/([a-z0-9][\w\-]*)/([a-z0-9][\w\-]*)["\']', home):
+        p = f"{a}/{b}"
+        if p not in paths:
+            paths.append(p)
+    if not paths:
+        raise RuntimeError("la portada no muestra vídeos (¿se cargan con JavaScript o hay bloqueo?)")
+    known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("page") and v.get("leida") == 2}
+    out = []
+    for p in paths:
+        page_url = "https://lowkey.so/" + p
+        if page_url in known:
+            continue
+        if LOWKEY_STATE["abiertas"] >= LOWKEY_MAX_POR_NOCHE:
+            break
+        LOWKEY_STATE["abiertas"] += 1
+        try:
+            html = get_html(page_url)
+        except Exception:
+            continue
+        finally:
+            time.sleep(1.5)
+        mux = re.search(r"image\.mux\.com/([A-Za-z0-9]{20,})", html)
+        if not mux:
+            continue
+        raw_title = meta(html, "og:title") or (re.search(r"<title>(.*?)</title>", html, re.S) or [None, ""])[1]
+        title = re.split(r"\s*[|•—–]\s*Lowkey\b", unescape(raw_title))[0].strip() or p.split("/")[1].replace("-", " ")
+        if excluded(title, words):
+            continue
+        brand = p.split("/")[0]
+        mux_id = mux.group(1)
+        thumb = f"https://image.mux.com/{mux_id}/thumbnail.webp?time=5&width=1280"
+        common = {"title": title, "views": None, "date": "", "source": src["name"], "page": page_url, "leida": 2,
+                  "brand": brand, "thumb": thumb, "mux": mux_id, "tipo": src.get("tipo", "Product video")}
+        xm = re.search(r'https://(?:x|twitter)\.com/(\w+)/status/(\d+)', html)
+        ok = x_post_exists(xm.group(2)) if xm else False
+        if xm:
+            time.sleep(1)
+        if xm and ok is not False:
+            out.append({**common, "id": "x:" + xm.group(2), "platform": "x", "vid": xm.group(2),
+                        "url": f"https://x.com/{xm.group(1)}/status/{xm.group(2)}"})
+        else:
+            out.append({**common, "id": "mux:" + mux_id, "platform": "mux", "vid": mux_id, "url": page_url})
+    return out
+
 def main():
     cfg = json.load(open("sources.json", encoding="utf-8"))
     words = [w.lower() for w in cfg.get("excluir_palabras", [])]
@@ -323,6 +375,8 @@ def main():
         catalog = {v["id"]: v for v in json.load(open("videos.json", encoding="utf-8"))}
     except Exception:
         catalog = {}
+    for k in [k for k, v in catalog.items() if v.get("page", "").endswith("/campaigns/new") or v.get("title", "").startswith("Login")]:
+        del catalog[k]
     AOTW_STATE["catalogo"] = catalog
     try:
         dead = set(json.load(open("descartados.json", encoding="utf-8")))
@@ -346,6 +400,8 @@ def main():
             sources_to_try = [("rss", read_rss, src["rss"], None)] + ([s for s in sources_to_try if s[2]])
         if src.get("aotw"):
             sources_to_try = [("aotw", read_aotw, src["aotw"], None)]
+        if src.get("lowkey"):
+            sources_to_try = [("lowkey", read_lowkey, src["lowkey"], None)]
         for kind, fn, explicit, disc in sources_to_try:
             # Orden de prueba: canal indicado a mano, el encontrado en su web y, si no, nombres probables.
             cands = []
@@ -354,7 +410,7 @@ def main():
             if disc:
                 cands.append((disc, True))
             # En YouTube no se adivinan nombres: cualquiera puede tener @mjz o @stinkfilms
-            if not explicit and kind == "vimeo" and not src.get("rss") and not src.get("aotw"):
+            if not explicit and kind == "vimeo" and not src.get("rss") and not src.get("aotw") and not src.get("lowkey"):
                 for g in slug_guesses(src["name"]):
                     cands.append((g if kind == "vimeo" else "@" + g, True))
             for ref, check in cands:

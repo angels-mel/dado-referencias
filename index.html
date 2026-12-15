@@ -17,6 +17,8 @@
   .stats { color:var(--muted); font-size:11px; margin-top:4px; height:14px; }
   .player { position:relative; width:100%; aspect-ratio:16/9; background:var(--bg); border-radius:var(--r); overflow:hidden; }
   .player iframe, .player #ytplayer { position:absolute; inset:0; width:100%; height:100%; border:0; background:transparent; color-scheme:normal; }
+  .player iframe.xpost { left:50%; width:min(550px,100%); transform:translateX(-50%); }
+  .player mux-player { position:absolute; inset:0; width:100%; height:100%; --media-object-fit:contain; background:var(--bg); }
   .player img.still { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
   .fallback { position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:#fff; text-align:center; padding:20px; background-size:cover; background-position:center; }
   .fallback::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,.55); }
@@ -64,6 +66,7 @@
     <div class="btns">
       <button class="btn btn-primary" id="roll">🎲 Roll again</button>
       <button class="btn btn-secondary" id="copy">Copy link</button>
+      <button class="btn btn-secondary" id="copythumb" title="Paste it inside the saved page in Notion to see it in the gallery">Copy thumbnail</button>
       <a class="btn btn-secondary" id="open" target="_blank" rel="noopener">↗ Open original</a>
       <button class="btn btn-ghost" id="reset" title="Include the videos you have already seen again">Reset seen</button>
     </div>
@@ -112,6 +115,8 @@ function clearPlayer() {
   if (old) old.remove();
   const still = document.querySelector("#player img.still");
   if (still) still.remove();
+  const mp = document.querySelector("#player mux-player");
+  if (mp) mp.remove();
   if (ytPlayer && ytPlayer.stopVideo) { try { ytPlayer.stopVideo(); } catch (e) {} }
   const yt = document.getElementById("ytplayer");
   if (yt) yt.style.visibility = "hidden";
@@ -141,6 +146,7 @@ async function play(v, auto) {
       if (!r.ok) { current = v; return skip(v); }
       const d = await r.json().catch(() => ({}));
       if (d.domain_status_code && d.domain_status_code !== 200) { current = v; return skip(v); }
+      if (!v.thumb && d.thumbnail_url) v.thumb = d.thumbnail_url.replace(/_\d+x\d+/, "_1280");
       const m = /[?&]h=([0-9a-f]+)/.exec(d.html || "");
       if (m) v.h = m[1];
     } catch (e) { /* si la comprobación falla, intentamos reproducirlo igualmente */ }
@@ -156,9 +162,28 @@ async function play(v, auto) {
     const s = document.createElement("span"); s.className = i < 2 ? "tag" : ""; s.textContent = txt; meta.appendChild(s);
   });
   document.getElementById("open").href = v.page || v.url;
-  document.getElementById("open").textContent = "↗ Open on " + (v.page ? "Ads of the World" : (PLAT[v.platform] || "Vimeo"));
+  document.getElementById("open").textContent = "↗ Open on " + (v.page ? siteName(v.page) : (PLAT[v.platform] || "Vimeo"));
 
-  if (v.platform === "image") {
+  if (v.platform === "x") {
+    // Post de X incrustado (con el vídeo dentro), con el tema claro u oscuro de la persona
+    const dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+    const f = document.createElement("iframe");
+    f.className = "xpost";
+    f.src = `https://platform.twitter.com/embed/Tweet.html?id=${v.vid}&theme=${dark ? "dark" : "light"}&dnt=true`;
+    f.allow = "autoplay; fullscreen";
+    document.getElementById("player").appendChild(f);
+  } else if (v.platform === "mux") {
+    // Vídeos de Lowkey sin post en X: su propio reproductor (Mux)
+    loadMux().then(() => {
+      if (current !== v) return;
+      const m = document.createElement("mux-player");
+      m.setAttribute("playback-id", v.vid);
+      m.setAttribute("stream-type", "on-demand");
+      m.setAttribute("poster", v.thumb || "");
+      m.addEventListener("error", () => { if (current === v) skip(v); });
+      document.getElementById("player").appendChild(m);
+    }).catch(() => { if (current === v) showFallback(v); });
+  } else if (v.platform === "image") {
     // Campañas de gráfica (Ads of the World): se muestra la imagen
     const img = document.createElement("img");
     img.className = "still"; img.alt = v.title; img.referrerPolicy = "no-referrer";
@@ -209,7 +234,18 @@ function onYouTubeIframeAPIReady() {
   });
 }
 
-const PLAT = { youtube: "YouTube", vimeo: "Vimeo", image: "Image" };
+const PLAT = { youtube: "YouTube", vimeo: "Vimeo", image: "Image", x: "X", mux: "Lowkey" };
+function siteName(u) { return u.includes("lowkey.so") ? "Lowkey" : u.includes("adsoftheworld") ? "Ads of the World" : "original site"; }
+let muxLoading = null;
+function loadMux() {
+  if (window.customElements && customElements.get("mux-player")) return Promise.resolve();
+  if (!muxLoading) muxLoading = new Promise((ok, ko) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/@mux/mux-player"; s.onload = ok; s.onerror = ko;
+    document.head.appendChild(s);
+  });
+  return muxLoading;
+}
 
 async function copyLink() {
   if (!current) return;
@@ -223,6 +259,45 @@ async function copyLink() {
 
 document.getElementById("roll").onclick = () => VIDEOS.length && play(pick());
 document.getElementById("copy").onclick = copyLink;
+document.getElementById("copythumb").onclick = copyThumb;
+
+// ---- Copiar miniatura: como imagen si la web lo permite, si no su dirección ----
+function thumbCandidates(v) {
+  if (v.platform === "youtube") return [`https://i.ytimg.com/vi/${v.vid}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${v.vid}/hqdefault.jpg`];
+  if (v.platform === "image") return [v.img || v.thumb];
+  if (v.platform === "vimeo") return [v.thumb, `https://vumbnail.com/${v.vid}.jpg`].filter(Boolean);
+  return [v.thumb].filter(Boolean);
+}
+async function imageAsPng(url) {
+  const r = await fetch(url, { mode: "cors" });
+  if (!r.ok) throw new Error("http " + r.status);
+  const bmp = await createImageBitmap(await r.blob());
+  if (bmp.width <= 120) throw new Error("placeholder");   // YouTube devuelve 120x90 si no hay versión grande
+  const c = document.createElement("canvas"); c.width = bmp.width; c.height = bmp.height;
+  c.getContext("2d").drawImage(bmp, 0, 0);
+  return await new Promise(ok => c.toBlob(ok, "image/png"));
+}
+async function copyThumb() {
+  if (!current) return;
+  const urls = thumbCandidates(current);
+  if (!urls.length) { toast("This one has no thumbnail"); return; }
+  for (const u of urls) {
+    try {
+      const png = await imageAsPng(u);
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
+      toast("Thumbnail copied: paste it inside the saved page");
+      return;
+    } catch (e) {}
+  }
+  // La web no deja copiar la imagen: copiamos su dirección (en Notion, pegar → "Embed image")
+  const u = urls[urls.length - 1];
+  let ok = false;
+  try { await navigator.clipboard.writeText(u); ok = true; } catch (e) {
+    const ta = document.createElement("textarea"); ta.value = u; document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove();
+  }
+  toast(ok ? "Thumbnail link copied: paste it in the page and choose “Embed image”" : "Couldn’t copy the thumbnail");
+}
 document.getElementById("reset").onclick = () => { seen = new Set(); saveSeen(seen); updateStats(); toast("Seen videos reset"); };
 
 fetch("videos.json?t=" + Date.now()).then(r => r.json()).then(list => {

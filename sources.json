@@ -159,6 +159,11 @@
       "name": "Ads of the World — Admin's Choice",
       "aotw": "https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
       "tipo": "Ad"
+    },
+    {
+      "name": "Lowkey",
+      "lowkey": "https://lowkey.so/",
+      "tipo": "Product video"
     }
   ],
   "excluir_palabras": [
