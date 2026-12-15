@@ -168,8 +168,12 @@ def embeddable(v):
             purl = f"https://player.vimeo.com/video/{v['vid']}" + (f"?h={v['h']}" if v.get("h") else "")
             preq = urllib.request.Request(purl, headers={**UA, "Referer": "https://angels-mel.github.io/"})
             try:
-                with urllib.request.urlopen(preq, timeout=20):
-                    pass
+                with urllib.request.urlopen(preq, timeout=20) as pr:
+                    page = pr.read(600000).decode("utf-8", "replace")
+                # Un reproductor que funciona trae su configuración (playerConfig);
+                # la página de "Sorry, this video does not exist" no la trae
+                if "playerConfig" not in page and "config_url" not in page:
+                    return "player"
             except urllib.error.HTTPError as ex:
                 if ex.code in (401, 403, 404):
                     return "player"   # se decide al final, por si Vimeo bloquea a GitHub entero
@@ -308,7 +312,9 @@ def main():
             catalog.pop(vid_id, None)
             dead.add(vid_id)
             removed += 1
+        brake = False
     else:
+        brake = True
         print(f"{len(player_fails)} vídeos de Vimeo no abrieron: parece un bloqueo temporal, no se retira ninguno")
     print(f"{removed} vídeos retirados por no poder reproducirse")
     for entry in report:
@@ -319,7 +325,8 @@ def main():
     json.dump(videos, open("videos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(sorted(dead), open("descartados.json", "w", encoding="utf-8"), indent=0)
     json.dump({"actualizado": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-               "total_videos": len(videos), "retirados_no_reproducibles": removed, "fuentes": report},
+               "total_videos": len(videos), "retirados_no_reproducibles": removed,
+               "vimeo_que_no_abren": len(player_fails), "freno_de_seguridad": brake, "fuentes": report},
               open("report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(videos)} vídeos en el catálogo")
     for r in report:
