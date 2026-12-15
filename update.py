@@ -144,6 +144,7 @@ def read_vimeo(ref, src, words, check=False):
     return out
 
 DIAG = []
+CODES = {}
 
 def embeddable(v):
     """True si se puede incrustar, False si no existe o está bloqueado, None si no se sabe."""
@@ -183,7 +184,9 @@ def embeddable(v):
                                      "text": txt})
                     return "player"
             except urllib.error.HTTPError as ex:
-                if ex.code in (401, 403, 404):
+                CODES[ex.code] = CODES.get(ex.code, 0) + 1
+                # 404 = el vídeo no existe. 403 = Vimeo no deja entrar a GitHub: no dice nada del vídeo
+                if ex.code == 404:
                     return "player"   # se decide al final, por si Vimeo bloquea a GitHub entero
         return True
     except urllib.error.HTTPError as ex:
@@ -334,7 +337,7 @@ def main():
     json.dump(sorted(dead), open("descartados.json", "w", encoding="utf-8"), indent=0)
     json.dump({"actualizado": datetime.now(timezone.utc).isoformat(timespec="minutes"),
                "total_videos": len(videos), "retirados_no_reproducibles": removed,
-               "vimeo_que_no_abren": len(player_fails), "freno_de_seguridad": brake, "muestras_vimeo": DIAG, "fuentes": report},
+               "vimeo_que_no_abren": len(player_fails), "freno_de_seguridad": brake, "muestras_vimeo": DIAG, "codigos_reproductor_vimeo": {str(k): n for k, n in CODES.items()}, "fuentes": report},
               open("report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(videos)} vídeos en el catálogo")
     for r in report:
