@@ -30,6 +30,37 @@
   .reader iframe, .reader video { position:static; width:100%; aspect-ratio:16/9; height:auto; border:0; border-radius:6px; margin:14px 0; background:#000; }
   .reader a { color:var(--accent); }
   .reader figure { margin:0; } .reader figcaption { color:var(--muted); font-size:12px; text-align:center; }
+  .web-only { }
+  body.embedded .web-only { display:none !important; }
+  h1 { display:flex; align-items:center; gap:10px; }
+  .favs-open { margin-left:auto; font-size:12px; padding:5px 10px; }
+  .fav-btn { width:132px; justify-content:center; border:1.5px solid var(--accent) !important; color:var(--accent) !important; font-size:14px; padding:10px 0; }
+  .fav-btn.on { background:rgba(229,25,67,.14); }
+  .pop { position:fixed; z-index:20; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px; min-width:220px; box-shadow:0 8px 30px rgba(0,0,0,.25); }
+  .pop .ph { font-size:11px; color:var(--muted); padding:4px 6px 6px; }
+  .pop button.opt { display:block; width:100%; text-align:left; background:none; border:0; color:var(--text); padding:7px 8px; border-radius:6px; cursor:pointer; font:inherit; }
+  .pop button.opt:hover, .pop button.opt.sel { background:var(--btn); }
+  .pop input, .favs input { width:100%; box-sizing:border-box; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 8px; font:inherit; margin-top:4px; }
+  .favs { position:fixed; inset:0; z-index:15; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; }
+  .favs.show { display:flex; }
+  .favs .box { width:min(1100px, 94vw); height:min(720px, 90vh); background:var(--bg); border:1px solid var(--line); border-radius:12px; display:grid; grid-template-columns:230px 1fr; overflow:hidden; }
+  .favs .side { border-right:1px solid var(--line); padding:14px; overflow-y:auto; background:var(--panel); }
+  .favs .side h3 { margin:0 0 10px; font-size:14px; }
+  .favs .folder { display:flex; align-items:center; gap:6px; padding:7px 8px; border-radius:6px; cursor:pointer; }
+  .favs .folder:hover, .favs .folder.sel { background:var(--btn); }
+  .favs .folder .n { margin-left:auto; color:var(--muted); font-size:11px; }
+  .favs .main { display:flex; flex-direction:column; min-width:0; }
+  .favs .bar { display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--line); }
+  .favs .bar .fname { font-weight:600; font-size:14px; margin-right:auto; }
+  .favs .grid { padding:16px; overflow-y:auto; display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:14px; align-content:start; }
+  .favs .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }
+  .favs .card .th { aspect-ratio:16/9; background:#000 center/cover no-repeat; cursor:pointer; }
+  .favs .card .ct { padding:8px 10px; font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; }
+  .favs .card .cs { padding:0 10px; font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .favs .card .ca { display:flex; gap:6px; padding:8px 10px; margin-top:auto; }
+  .favs .card select { flex:1; min-width:0; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; font:inherit; font-size:11px; padding:4px; }
+  .favs .small { font-size:11px; padding:5px 8px; }
+  .favs .empty-msg { color:var(--muted); padding:30px; }
   .player img.still { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
   .fallback { position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:#fff; text-align:center; padding:20px; background-size:cover; background-position:center; }
   .fallback::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,.55); }
@@ -55,8 +86,8 @@
 <div class="wrap">
   <div class="top">
     <div>
-      <h1>🎲 Reference dice</h1>
-      <p class="sub">A random video from award-winning production companies, Vimeo Staff Picks and curated channels. If you like it, copy the link and add it to Saved, below.</p>
+      <h1>🎲 Reference dice <button class="btn btn-secondary web-only favs-open" id="favsopen">♥ My favourites <span id="favcount">0</span></button></h1>
+      <p class="sub">A random ad, film, campaign or article from award-winning production companies and curated sources. If you like it, save it.</p>
     </div>
     <div class="stats" id="stats"></div>
   </div>
@@ -75,15 +106,26 @@
       <div class="meta" id="meta"></div>
     </div>
     <div class="btns">
+      <button class="btn btn-secondary web-only fav-btn" id="fav" title="Save to My favourites">♡ Favourite</button>
       <button class="btn btn-primary" id="roll">🎲 Roll again</button>
       <button class="btn btn-secondary" id="copy">Copy link</button>
-      <button class="btn btn-secondary" id="copythumb" title="Paste it inside the saved page in Notion to see it in the gallery">Copy thumbnail</button>
-      <a class="btn btn-secondary" id="open" target="_blank" rel="noopener">↗ Open original</a>
+      <button class="btn btn-secondary" id="share" title="Share with the apps on your computer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button>
+      <button class="btn btn-secondary" id="copythumb" title="Copies the thumbnail image: paste it inside the saved page in Notion to see it in the gallery">Thumbnail JPG</button>
+      <a class="btn btn-secondary" id="open" target="_blank" rel="noopener">↗ Source</a>
+      <a class="btn btn-secondary web-only" id="save" target="_blank" rel="noopener" title="Open the team's Reference library in Notion">Save in Notion</a>
       <button class="btn btn-ghost" id="reset" title="Include the videos you have already seen again">Reset seen</button>
     </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="favs" id="favs"><div class="box">
+  <div class="side"><h3>♥ My favourites</h3><div id="folders"></div>
+    <button class="btn btn-secondary small" id="newfolder" style="margin-top:10px">+ New folder</button>
+    <p style="color:var(--muted);font-size:11px;margin-top:14px">Saved only in this browser, on this computer.</p></div>
+  <div class="main"><div class="bar"><span class="fname" id="fname"></span><span id="factions"></span>
+    <button class="btn btn-secondary small" id="favsclose">✕ Close</button></div>
+    <div class="grid" id="favgrid"></div></div>
+</div></div>
 
 <script src="https://player.vimeo.com/api/player.js"></script>
 <script>
@@ -100,7 +142,7 @@ function toast(msg) { const t = document.getElementById("toast"); t.textContent 
 
 function updateStats() {
   const visto = VIDEOS.filter(v => seen.has(v.id)).length;
-  document.getElementById("stats").textContent = `${VIDEOS.length} videos in the catalogue · you have seen ${visto}`;
+  document.getElementById("stats").textContent = `${VIDEOS.length} creatives in the catalogue · you have seen ${visto}`;
 }
 
 // Elige primero una fuente al azar y luego un vídeo de esa fuente,
@@ -176,7 +218,8 @@ async function play(v, auto) {
     const s = document.createElement("span"); s.className = i < 2 ? "tag" : ""; s.textContent = txt; meta.appendChild(s);
   });
   document.getElementById("open").href = v.page || v.url;
-  document.getElementById("open").textContent = "↗ Open on " + (v.page ? siteName(v.page) : (PLAT[v.platform] || "Vimeo"));
+  document.getElementById("open").title = "Open on " + (v.page ? siteName(v.page) : (PLAT[v.platform] || "Vimeo"));
+  updateFavButton();
 
   if (v.platform === "x") {
     // Post de X incrustado (con el vídeo dentro), con el tema claro u oscuro de la persona
@@ -326,12 +369,141 @@ document.getElementById("roll").onclick = () => VIDEOS.length && play(pick());
 document.getElementById("copy").onclick = copyLink;
 document.getElementById("copythumb").onclick = copyThumb;
 
+// ---- Dentro de Notion: sin favoritos ni botón Save (allí ya está la biblioteca del equipo) ----
+const EMBEDDED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+if (EMBEDDED) document.body.classList.add("embedded");
+const NOTION_DB = "https://www.notion.so/factorialco/4365e6e051ee81b6aad8d75fad1d350c?v=4365e6e051ee8102958a000cc2cd8248";
+document.getElementById("save").href = NOTION_DB;
+
+// ---- Compartir: menú del sistema si existe; si no, copia el enlace ----
+document.getElementById("share").onclick = async () => {
+  if (!current) return;
+  const url = current.page || current.url;
+  if (navigator.share) {
+    try { await navigator.share({ title: current.title, url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  copyLink();
+};
+
+// ---- Favoritos con carpetas (solo en este navegador) ----
+const FAV_KEY = "dado-favoritos";
+function loadFavs() {
+  try { const f = JSON.parse(localStorage.getItem(FAV_KEY)); if (f && f.items && f.folders) return f; } catch (e) {}
+  return { folders: [], items: {} };
+}
+let favs = loadFavs();
+function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {} updateFavCount(); }
+function updateFavCount() { document.getElementById("favcount").textContent = Object.keys(favs.items).length; }
+function updateFavButton() {
+  const b = document.getElementById("fav"), on = !!(current && favs.items[current.id]);
+  b.textContent = on ? "♥ Favourited" : "♡ Favourite"; b.classList.toggle("on", on);
+  b.title = on ? "Saved in My favourites (click to remove)" : "Save to My favourites";
+}
+function folderName(id) { if (!id) return "Unsorted"; const f = favs.folders.find(x => x.id === id); return f ? f.name : "Unsorted"; }
+function newFolder(name) {
+  name = (name || "").trim(); if (!name) return null;
+  const id = "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  favs.folders.push({ id, name }); saveFavs(); return id;
+}
+function closePop() { const p = document.querySelector(".pop"); if (p) p.remove(); }
+function folderPicker(anchor, itemId) {
+  closePop();
+  const p = document.createElement("div"); p.className = "pop";
+  const head = document.createElement("div"); head.className = "ph"; head.textContent = "Saved ✓  Move to folder:"; p.appendChild(head);
+  const opts = [{ id: "", name: "Unsorted" }, ...favs.folders];
+  opts.forEach(f => {
+    const b = document.createElement("button"); b.className = "opt" + ((favs.items[itemId].folder || "") === f.id ? " sel" : "");
+    b.textContent = f.name;
+    b.onclick = () => { favs.items[itemId].folder = f.id; saveFavs(); toast("Saved to " + f.name); closePop(); };
+    p.appendChild(b);
+  });
+  const inp = document.createElement("input"); inp.placeholder = "+ New folder (type and press Enter)";
+  inp.onkeydown = e => { if (e.key === "Enter") { const id = newFolder(inp.value); if (id) { favs.items[itemId].folder = id; saveFavs(); toast("Saved to " + folderName(id)); closePop(); } } if (e.key === "Escape") closePop(); };
+  p.appendChild(inp);
+  document.body.appendChild(p);
+  const r = anchor.getBoundingClientRect();
+  p.style.left = Math.max(8, Math.min(r.left, window.innerWidth - p.offsetWidth - 8)) + "px";
+  p.style.top = Math.max(8, r.top - p.offsetHeight - 8) + "px";
+}
+document.addEventListener("mousedown", e => { const p = document.querySelector(".pop"); if (p && !p.contains(e.target) && e.target.id !== "fav") closePop(); });
+document.getElementById("fav").onclick = e => {
+  if (!current) return;
+  if (favs.items[current.id] && !document.querySelector(".pop")) {
+    delete favs.items[current.id]; saveFavs(); updateFavButton(); toast("Removed from My favourites"); return;
+  }
+  if (!favs.items[current.id]) {
+    const { id, platform, vid, title, url, page, thumb, img, source, tipo, date, h } = current;
+    favs.items[current.id] = { v: { id, platform, vid, title, url, page, thumb: thumb || thumbCandidates(current)[0] || "", img, source, tipo, date, h }, folder: "", added: Date.now() };
+    saveFavs(); updateFavButton();
+  }
+  folderPicker(e.currentTarget, current.id);
+};
+
+let favFolder = "all";
+function renderFavs() {
+  const fl = document.getElementById("folders"); fl.innerHTML = "";
+  const items = Object.values(favs.items);
+  const count = id => id === "all" ? items.length : items.filter(i => (i.folder || "") === id).length;
+  [{ id: "all", name: "All" }, { id: "", name: "Unsorted" }, ...favs.folders].forEach(f => {
+    const d = document.createElement("div"); d.className = "folder" + (favFolder === f.id ? " sel" : "");
+    const n = document.createElement("span"); n.textContent = (f.id === "all" ? "♥ " : "📁 ") + f.name;
+    const c = document.createElement("span"); c.className = "n"; c.textContent = count(f.id);
+    d.append(n, c); d.onclick = () => { favFolder = f.id; renderFavs(); }; fl.appendChild(d);
+  });
+  document.getElementById("fname").textContent = favFolder === "all" ? "All favourites" : folderName(favFolder);
+  // acciones de la carpeta
+  const fa = document.getElementById("factions"); fa.innerHTML = "";
+  const list = items.filter(i => favFolder === "all" || (i.folder || "") === favFolder).sort((a, b) => b.added - a.added);
+  const copyAll = document.createElement("button"); copyAll.className = "btn btn-secondary small"; copyAll.textContent = "Copy all links";
+  copyAll.onclick = async () => { const t = list.map(i => `${i.v.title} — ${i.v.page || i.v.url}`).join("\n"); try { await navigator.clipboard.writeText(t); toast(list.length + " links copied"); } catch (e) { toast("Couldn’t copy"); } };
+  fa.appendChild(copyAll);
+  if (favFolder && favFolder !== "all") {
+    const ren = document.createElement("button"); ren.className = "btn btn-secondary small"; ren.textContent = "Rename";
+    ren.onclick = () => {
+      const f = favs.folders.find(x => x.id === favFolder); const inp = document.createElement("input"); inp.value = f.name; inp.style.maxWidth = "220px";
+      const nameEl = document.getElementById("fname"); nameEl.replaceChildren(inp); inp.focus(); inp.select();
+      inp.onkeydown = e => { if (e.key === "Enter" && inp.value.trim()) { f.name = inp.value.trim(); saveFavs(); renderFavs(); } if (e.key === "Escape") renderFavs(); };
+    };
+    const del = document.createElement("button"); del.className = "btn btn-secondary small"; del.textContent = "Delete folder";
+    del.title = "Its favourites move to Unsorted";
+    del.onclick = () => { items.forEach(i => { if (i.folder === favFolder) i.folder = ""; }); favs.folders = favs.folders.filter(x => x.id !== favFolder); favFolder = ""; saveFavs(); renderFavs(); toast("Folder deleted: its favourites are in Unsorted"); };
+    fa.append(ren, del);
+  }
+  // tarjetas
+  const g = document.getElementById("favgrid"); g.innerHTML = "";
+  if (!list.length) { const m = document.createElement("div"); m.className = "empty-msg"; m.textContent = items.length ? "This folder is empty." : "No favourites yet. Click ♡ Favourite, next to Roll again, to save one."; g.appendChild(m); return; }
+  list.forEach(i => {
+    const v = i.v, card = document.createElement("div"); card.className = "card";
+    const th = document.createElement("div"); th.className = "th"; if (v.thumb) th.style.backgroundImage = `url("${String(v.thumb).replace(/"/g, "%22")}")`;
+    const ct = document.createElement("div"); ct.className = "ct"; ct.textContent = v.title; ct.title = v.title;
+    const cs = document.createElement("div"); cs.className = "cs"; cs.textContent = [v.source, tipoEN(v.tipo)].filter(Boolean).join(" · ");
+    const open = () => { document.getElementById("favs").classList.remove("show"); play(v); };
+    th.onclick = open; ct.onclick = open;
+    const ca = document.createElement("div"); ca.className = "ca";
+    const sel = document.createElement("select");
+    [{ id: "", name: "Unsorted" }, ...favs.folders].forEach(f => { const o = document.createElement("option"); o.value = f.id; o.textContent = "📁 " + f.name; if ((i.folder || "") === f.id) o.selected = true; sel.appendChild(o); });
+    sel.onchange = () => { i.folder = sel.value; saveFavs(); renderFavs(); };
+    const rm = document.createElement("button"); rm.className = "btn btn-secondary small"; rm.textContent = "Remove";
+    rm.onclick = () => { delete favs.items[v.id]; saveFavs(); updateFavButton(); renderFavs(); };
+    ca.append(sel, rm); card.append(th, ct, cs, ca); g.appendChild(card);
+  });
+}
+document.getElementById("favsopen").onclick = () => { closePop(); renderFavs(); document.getElementById("favs").classList.add("show"); };
+document.getElementById("favsclose").onclick = () => document.getElementById("favs").classList.remove("show");
+document.getElementById("favs").onclick = e => { if (e.target.id === "favs") e.currentTarget.classList.remove("show"); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closePop(); document.getElementById("favs").classList.remove("show"); } });
+document.getElementById("newfolder").onclick = () => {
+  const fl = document.getElementById("folders"); const inp = document.createElement("input"); inp.placeholder = "Folder name, then Enter"; fl.appendChild(inp); inp.focus();
+  inp.onkeydown = e => { if (e.key === "Enter") { const id = newFolder(inp.value); if (id) { favFolder = id; renderFavs(); } } if (e.key === "Escape") renderFavs(); };
+};
+updateFavCount();
+
 // ---- Ajustar al tamaño de la ventana: todo visible sin scroll y el vídeo lo más grande posible ----
 function fit() {
   const wrap = document.querySelector(".wrap"), top = document.querySelector(".top"),
         info = document.querySelector(".info"), player = document.getElementById("player");
   const vw = document.documentElement.clientWidth, vh = window.innerHeight;
-  const minInfo = 640;                                   // ancho que necesitan los botones
+  const minInfo = document.querySelector(".btns").scrollWidth + 180;   // ancho que necesitan los botones
   wrap.style.maxWidth = vw + "px";
   for (let i = 0; i < 2; i++) {                          // dos pasadas: el alto del texto depende del ancho
     const free = vh - top.offsetHeight - info.offsetHeight - 10 - 10 - 16 - 2;
@@ -381,7 +553,7 @@ async function copyThumb() {
   }
   toast(ok ? "Thumbnail link copied: paste it in the page and choose “Embed image”" : "Couldn’t copy the thumbnail");
 }
-document.getElementById("reset").onclick = () => { seen = new Set(); saveSeen(seen); updateStats(); toast("Seen videos reset"); };
+document.getElementById("reset").onclick = () => { seen = new Set(); saveSeen(seen); updateStats(); toast("Seen creatives reset"); };
 
 fetch("videos.json?t=" + Date.now()).then(r => r.json()).then(list => {
   VIDEOS = list.filter(v => v && v.vid);
