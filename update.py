@@ -405,14 +405,30 @@ def read_articles(url, src, words, check=False):
     """Lee el feed de una categoría de blog (WordPress), página a página como el botón "Load more",
     y guarda cada artículo completo, con sus imágenes y vídeos, en articles/<id>.json."""
     import os
-    feed = url.rstrip("/") + "/feed/"
+    # En WordPress la página de una categoría no siempre tiene feed propio: se prueban varias direcciones
+    base = url.rstrip("/")
+    site, slug_cat = base.rsplit("/", 1)
+    feed, tried = None, []
+    for cand in (f"{site}/category/{slug_cat}/feed/", f"{base}/feed/", f"{site}/feed/?category_name={slug_cat}"):
+        try:
+            txt = get(cand)
+        except Exception as ex:
+            tried.append(f"{cand} → {getattr(ex, 'code', type(ex).__name__)}")
+            continue
+        if re.search(r"<item[\s>]", txt):
+            feed = cand
+            break
+        tried.append(f"{cand} → sin artículos ({re.sub(r'\s+', ' ', txt[:120])})")
+    if not feed:
+        raise RuntimeError("ningún feed con artículos: " + " | ".join(tried))
     os.makedirs("articles", exist_ok=True)
     known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("source") == src["name"]}
     total = len(known)
     out = []
     for p in range(1, ARTICULOS_MAX_PAGINAS + 1):
         try:
-            xml = get(feed if p == 1 else f"{feed}?paged={p}")
+            sep = "&" if "?" in feed else "?"
+            xml = get(feed if p == 1 else f"{feed}{sep}paged={p}")
         except urllib.error.HTTPError as ex:
             if p > 1 and ex.code == 404:
                 break   # no hay más páginas
