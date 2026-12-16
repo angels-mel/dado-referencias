@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-16T12:57+00:00",
- "total_videos": 735,
- "retirados_no_reproducibles": 14,
+ "actualizado": "2026-12-16T13:40+00:00",
+ "total_videos": 879,
+ "retirados_no_reproducibles": 2,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 11,
@@ -266,8 +266,8 @@
   },
   {
    "fuente": "Ads of the World — Admin's Choice",
-   "nuevos": 65,
-   "total": 386,
+   "nuevos": 51,
+   "total": 435,
    "canales": [
     "aotw: https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection"
    ],
@@ -275,7 +275,7 @@
   },
   {
    "fuente": "Lowkey",
-   "nuevos": 2,
+   "nuevos": 0,
    "total": 133,
    "canales": [
     "lowkey: https://lowkey.so/"
@@ -284,53 +284,48 @@
   },
   {
    "fuente": "Campaigns of the World — Film & Video",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/film-and-video/: la categoría no tiene feed con artículos",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "nuevos": 30,
+   "total": 30,
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/film-and-video/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — OOH",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/ooh-campaigns/: la categoría no tiene feed con artículos",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "nuevos": 18,
+   "total": 18,
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/ooh-campaigns/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — Digital",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/digital-campaigns/: la categoría no tiene feed con artículos",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "nuevos": 11,
+   "total": 11,
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/digital-campaigns/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — Tech",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/tech-innovations/: la categoría no tiene feed con artículos",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "nuevos": 6,
+   "total": 6,
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/tech-innovations/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — News",
-   "nuevos": 0,
-   "total": 0,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/news/: la categoría no tiene feed con artículos",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "nuevos": 30,
+   "total": 30,
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/news/"
+   ],
+   "errores": []
   }
  ]
 }
