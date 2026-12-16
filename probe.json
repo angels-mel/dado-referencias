@@ -1,0 +1,280 @@
+{
+ "Creative Bloq — AI": {
+  "lista": {
+   "estado": 200,
+   "tipo": "text/html; charset=utf-8",
+   "caracteres": 1540860,
+   "titulo": "AI Coverage | Creative Bloq",
+   "inicio": "<!DOCTYPE html><html lang=\"en\" data-locale=\"GB\" dir=\"ltr\" class=\"creativebloq\"><head> <!-- [METATAGS - critical] --> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width,initial-sc"
+  },
+  "items": [
+   {
+    "id": "art:creative-jobs-are-changing-faster-than-students-can-prepare-for-them-a-new-repor",
+    "tipo": "article",
+    "titulo": "Creative jobs are changing faster than students can prepare for them, ",
+    "fecha": "2026-12-03"
+   },
+   {
+    "id": "art:slopaganda-oxfords-word-of-the-year-puts-a-name-on-2026s-shocking-ai-advertising",
+    "tipo": "article",
+    "titulo": "What is Slopaganda? Oxford",
+    "fecha": "2026-12-02"
+   },
+   {
+    "id": "art:what-is-hyperbaroque-the-ai-slop-trend-that-might-actually-be-art",
+    "tipo": "article",
+    "titulo": "What is Hyperbaroque, the ‘AI slop’ trend that might actually be art?",
+    "fecha": "2026-11-30"
+   }
+  ],
+  "diagnostico": {
+   "en_lista": 10,
+   "abiertas": 3,
+   "fallos": {},
+   "sin_texto": 0,
+   "con_video": 0,
+   "sin_video_descartadas": 0,
+   "muestra_pagina": {
+    "caracteres": 1540860,
+    "titulo": "AI Coverage | Creative Bloq",
+    "enlaces_news": 30
+   }
+  }
+ },
+ "Creative Bloq — Advertising": {
+  "lista": {
+   "estado": 200,
+   "tipo": "text/html; charset=utf-8",
+   "caracteres": 1544427,
+   "titulo": "Advertising Coverage | Creative Bloq",
+   "inicio": "<!DOCTYPE html><html lang=\"en\" data-locale=\"GB\" dir=\"ltr\" class=\"creativebloq\"><head> <!-- [METATAGS - critical] --> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width,initial-sc"
+  },
+  "items": [
+   {
+    "id": "art:what-if-parents-spoke-like-ai-this-unsettling-campaign-shows-us",
+    "tipo": "article",
+    "titulo": "Disturbing safety campaign exposes the dark side of AI chatbots",
+    "fecha": "2026-12-13"
+   },
+   {
+    "id": "art:apples-delightful-handcrafted-christmas-village-features-details-from-30-films-a",
+    "tipo": "article",
+    "titulo": "Apple",
+    "fecha": "2026-12-12"
+   },
+   {
+    "id": "art:2026s-best-christmas-adverts-all-have-something-in-common",
+    "tipo": "article",
+    "titulo": "2026",
+    "fecha": "2026-12-07"
+   }
+  ],
+  "diagnostico": {
+   "en_lista": 10,
+   "abiertas": 3,
+   "fallos": {},
+   "sin_texto": 0,
+   "con_video": 0,
+   "sin_video_descartadas": 0,
+   "muestra_pagina": {
+    "caracteres": 1544427,
+    "titulo": "Advertising Coverage | Creative Bloq",
+    "enlaces_news": 30
+   }
+  }
+ },
+ "Lemonado — Weekly campaigns": {
+  "lista": {
+   "estado": 200,
+   "tipo": "text/html; charset=utf-8",
+   "caracteres": 304336,
+   "titulo": "Recent marketing campaigns, updated weekly | Lemonado",
+   "inicio": "<!DOCTYPE html><html lang=\"en\" class=\"inter_fe8b9d92-module__LINzvG__variable manrope_de7b2fa9-module__1ltb7q__variable h-full antialiased\"><head><meta charSet=\"utf-8\"/><link rel=\"preconnect\" href=\"ht"
+  },
+  "items": [
+   {
+    "id": "yt:Mm8IyhCiK8A",
+    "tipo": "youtube",
+    "titulo": "Intermarché Le Mal-Aimé 2",
+    "fecha": "2026-12-07"
+   },
+   {
+    "id": "art:spotify-wrapped-2026",
+    "tipo": "article",
+    "titulo": "Spotify Wrapped 2026",
+    "fecha": "2026-12-07"
+   },
+   {
+    "id": "art:helsinki-airport-emotional-baggage-drop",
+    "tipo": "article",
+    "titulo": "Helsinki Airport Emotional Baggage Drop",
+    "fecha": "2026-12-07"
+   }
+  ],
+  "diagnostico": {
+   "en_lista": 49,
+   "abiertas": 3,
+   "fallos": {},
+   "sin_texto": 0,
+   "con_video": 1,
+   "sin_video_descartadas": 0,
+   "muestra_pagina": {
+    "caracteres": 304293,
+    "titulo": "Recent marketing campaigns, updated weekly | Lemonado",
+    "enlaces_news": 0
+   }
+  }
+ },
+ "The Drum — Ad of the day": {
+  "lista": {
+   "error": "403 HTTP Error 403: Forbidden"
+  },
+  "items_error": "HTTP Error 403: Forbidden",
+  "diagnostico": {
+   "en_lista": 0,
+   "abiertas": 0,
+   "fallos": {},
+   "sin_texto": 0,
+   "con_video": 0,
+   "sin_video_descartadas": 0
+  }
+ },
+ "Academy Films": {
+  "error": "no se encontraron proyectos con vídeo (¿cambio de la web?)",
+  "diagnostico": {
+   "directores": 4,
+   "abiertas": 4,
+   "fallos": {
+    "405": 4
+   },
+   "sin_video": 0
+  }
+ },
+ "Anonymous Content": {
+  "total": 15,
+  "items": [
+   {
+    "id": "vm:1065353214",
+    "titulo": "The Venetian Resort — Viva Las Venice · Dir. Marco Prestini",
+    "video": "1065353214",
+    "embebible": false,
+    "h": null
+   },
+   {
+    "id": "vm:1196402633",
+    "titulo": "Chanel — The Chase · Dir. Alfonso Cuarón",
+    "video": "1196402633",
+    "embebible": false,
+    "h": null
+   },
+   {
+    "id": "vm:1254314747",
+    "titulo": "Paul McCartney — Chelsea Boots · Dir. The Reids",
+    "video": "1254314747",
+    "embebible": false,
+    "h": null
+   },
+   {
+    "id": "vm:1235705104",
+    "titulo": "Tesco X Deliveroo — Woo Hoo! · Dir. Max Barden",
+    "video": "1235705104",
+    "embebible": false,
+    "h": null
+   },
+   {
+    "id": "vm:1237671193",
+    "titulo": "Little House on the Prairie — Netflix · Dir. Bardia Zeinali",
+    "video": "1237671193",
+    "embebible": null,
+    "h": null
+   },
+   {
+    "id": "vm:1237538368",
+    "titulo": "Olivia Rodrigo feat. Chappell Roan — expectations · Dir. Bardia Zeinali",
+    "video": "1237538368",
+    "embebible": null,
+    "h": null
+   }
+  ],
+  "diagnostico": null
+ },
+ "The New Yorker Documentary": {
+  "items": [
+   {
+    "id": "yt:dt4jLlxQxdE",
+    "titulo": "A Century of Women Drawing in “Women Laughing” | The New Yorker",
+    "fecha": "2026-12-02"
+   },
+   {
+    "id": "yt:xzVrV8nvPYs",
+    "titulo": "After The War, They Turned the Cameras on Themselves in “Allies in Exi",
+    "fecha": "2026-11-09"
+   },
+   {
+    "id": "yt:r8fHEdYtE9M",
+    "titulo": "The Enduring Lesson of the Exploding Whale | \"Oh Whale\" | The New York",
+    "fecha": "2026-11-05"
+   },
+   {
+    "id": "yt:3jz9GkA4EQY",
+    "titulo": "An Unlikely Taylor Swift Fan Gets Out of Prison, in “Daylight” | The N",
+    "fecha": "2026-10-13"
+   },
+   {
+    "id": "yt:zT7sLN-ovZ4",
+    "titulo": "“Fear Fokol” Looks Inside the Private-Security Forces That Patrol Sout",
+    "fecha": "2026-10-07"
+   },
+   {
+    "id": "yt:UZ2duRYykkk",
+    "titulo": "An OpenAI Engineer and His Friends Debate the Future | The New Yorker ",
+    "fecha": "2026-09-23"
+   },
+   {
+    "id": "yt:Z4byUZohosI",
+    "titulo": "Inside an Immigration Arrest That Sparked a Neighborhood Protest | The",
+    "fecha": "2026-07-23"
+   },
+   {
+    "id": "yt:FlK4JKFPf7U",
+    "titulo": "Has Taking the Perfect Photo Ruined Tourism in “The Spectacle\"? | The ",
+    "fecha": "2026-03-04"
+   },
+   {
+    "id": "yt:3Qw7gImGn8U",
+    "titulo": "Gay Figure Skaters Pave Their Own Way in “Icebreakers” | The New Yorke",
+    "fecha": "2026-02-04"
+   },
+   {
+    "id": "yt:XPRmgR0vaXY",
+    "titulo": "An Artist Seeks Reinvention by Living Off the Grid | “Far West” | The ",
+    "fecha": "2026-01-21"
+   },
+   {
+    "id": "yt:qLY_-8soE-U",
+    "titulo": "Lives in Upheaval After an Eviction | “Last Days on Lake Trinity” | Th",
+    "fecha": "2025-11-18"
+   },
+   {
+    "id": "yt:Oj0PsaP2ZqQ",
+    "titulo": "\"Rovina's Choice\" Shows How The Shutdown of U.S.A.I.D. Has Already Kil",
+    "fecha": "2025-11-05"
+   },
+   {
+    "id": "yt:4EG-4qhre8k",
+    "titulo": "When a Crackdown Involving the I.R.A. Backfired, Comically | “The Ban”",
+    "fecha": "2025-10-29"
+   },
+   {
+    "id": "yt:TALrbwhoX3I",
+    "titulo": "A Musical Indictment of the Cash-Bail System | “Criminal” | The New Yo",
+    "fecha": "2025-10-08"
+   },
+   {
+    "id": "yt:s55DvjAS3lg",
+    "titulo": "Gary Shteyngart On His Botched Circumcision | “The Guy Who Got Cut Wro",
+    "fecha": "2025-09-24"
+   }
+  ]
+ }
+}
