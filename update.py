@@ -319,8 +319,8 @@ def read_aotw(url, src, words, check=False):
         page_url = "https://www.adsoftheworld.com/campaigns/" + slug
         if src.get("max") and counted >= src["max"]:
             break   # ya tenemos las N más recientes de la lista
-        if skipkey(slug) in AOTW_STATE["skip"]:
-            continue
+        if skipkey(slug) in AOTW_STATE["skip"] or f"skip:max:{src['name']}:{slug}" in AOTW_STATE["skip"]:
+            continue   # no es de esta fuente, o ya quedó fuera de sus N más recientes
         if page_url in known:
             counted += 1
             continue
@@ -936,6 +936,9 @@ def main():
             keys = sorted([k for k, v in catalog.items() if v.get("source") == src["name"]],
                           key=lambda k: catalog[k].get("date") or "", reverse=True)
             for k in keys[src["max"]:]:
+                if src.get("aotw") and catalog[k].get("page"):
+                    # Fuera de las N más recientes: se recuerda para no volver a abrirla cada noche
+                    AOTW_STATE["skip"].add(f"skip:max:{src['name']}:{catalog[k]['page'].rstrip('/').split('/')[-1]}")
                 del catalog[k]
     # Fuentes con "dias_max": solo lo de los últimos N días (fecha de la página o, si no tiene, la de cuando se añadió)
     for src in cfg["sources"]:
