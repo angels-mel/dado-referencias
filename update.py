@@ -88,11 +88,15 @@ def youtube_channel_id(ref):
     return m.group(1) if m else None
 
 def read_youtube(ref, src, words, check=False):
-    cid = youtube_channel_id(ref)
-    if not cid:
-        raise RuntimeError("no se encontró el ID del canal de YouTube " + ref)
-    # UULF = vídeos del canal sin Shorts
-    xml = get("https://www.youtube.com/feeds/videos.xml?playlist_id=UULF" + cid[2:])
+    if ref.startswith("PL"):
+        # Lista de reproducción: el feed trae sus 15 vídeos más recientes
+        xml = get("https://www.youtube.com/feeds/videos.xml?playlist_id=" + ref)
+    else:
+        cid = youtube_channel_id(ref)
+        if not cid:
+            raise RuntimeError("no se encontró el ID del canal de YouTube " + ref)
+        # UULF = vídeos del canal sin Shorts
+        xml = get("https://www.youtube.com/feeds/videos.xml?playlist_id=UULF" + cid[2:])
     root = ET.fromstring(xml)
     title_feed = root.findtext("a:title", default="", namespaces=NS) + " " + (root.findtext("a:author/a:name", default="", namespaces=NS) or "")
     if check and not name_ok(title_feed, src["name"]):
@@ -148,7 +152,7 @@ CODES = {}
 
 def embeddable(v):
     """True si se puede incrustar, False si no existe o está bloqueado, None si no se sabe."""
-    if v.get("platform") in ("image", "x", "mux", "mp4", "article"):
+    if v.get("platform") in ("image", "x", "mux", "mp4", "article", "slate"):
         return True
     if v.get("platform") == "vimeo":
         url = "https://vimeo.com/api/oembed.json?url=" + urllib.parse.quote("https://vimeo.com/" + v["vid"], safe="")
@@ -584,7 +588,16 @@ def clean_for_reader(html):
             tag = re.sub(r'\ssrc=["\'][^"\']*["\']', "", tag, count=1)
             tag = re.sub(r"^<(img|iframe)", lambda mm: f'<{mm.group(1)} src="{real.group(1)}"', tag, count=1)
         return tag
-    return re.sub(r"(?is)<(?:img|iframe)\b[^>]*>", lazy, html)
+    html = re.sub(r"(?is)<(?:img|iframe)\b[^>]*>", lazy, html)
+    # Vídeos de YouTube que la web carga con un "facade" (Creative Bloq): se convierten en un iframe normal
+    while True:
+        m = re.search(r'<div\b[^>]*class="[^"]*youtube-video[^"]*"[^>]*>', html)
+        if not m:
+            break
+        block = balanced(html, m)
+        vid = re.search(r'data-yt-video-token="([\w\-]{11})"', block)
+        html = html.replace(block, f'<iframe src="https://www.youtube.com/embed/{vid.group(1)}"></iframe>' if vid else "", 1)
+    return html
 
 BODY_RE = re.compile(r'<(?:div|section|article)\b[^>]*(?:id|class)="(?:[^"]*(?:article-body|entry-content|post-content|article__body|body-content|post__content|article-content)[^"]*|entry)"[^>]*>', re.I)
 
@@ -633,15 +646,27 @@ def read_web(url, src, words, check=False):
                     raise
                 break
             before = len(links)
-            for m in re.finditer(r'href=["\']([^"\']+)["\']', html):
-                u = urljoin(page, unescape(m.group(1))).split("#")[0].split("?")[0]
+            if p == 1:
+                diag["muestra_pagina"] = {"caracteres": len(html), "titulo": re.sub(r"\s+", " ", (re.search(r"<title>(.*?)</title>", html, re.S) or [None, ""])[1])[:80],
+                                          "enlaces_news": len(re.findall(r"/news/", html))}
+            if src.get("enlace_clase"):
+                hrefs = []
+                for tg in re.findall(r"<a\b[^>]*>", html):
+                    cl = re.search(r'class=["\']([^"\']*)["\']', tg)
+                    hr = re.search(r'href=["\']([^"\']+)["\']', tg)
+                    if cl and hr and src["enlace_clase"] in cl.group(1).split():
+                        hrefs.append(hr.group(1))
+            else:
+                hrefs = [m.group(1) for m in re.finditer(r'href=["\']([^"\']+)["\']', html)]
+            for h in hrefs:
+                u = urljoin(page, unescape(h)).split("#")[0].split("?")[0]
                 if pat.fullmatch(u) and u not in links:
                     links.append(u)
             if len(links) == before:
                 break
             if src.get("max") and len(links) >= src["max"] * 2:
                 break
-            time.sleep(1.5)
+            time.sleep(src.get("pausa", 1.5))
         # Listas secundarias (p. ej. los informes semanales de Lemonado), solo las de los últimos días que interesan
         if src.get("sublistas") and links:
             sub_pat = re.compile(src["sublistas"])
@@ -700,6 +725,10 @@ def read_web(url, src, words, check=False):
         if not title or excluded(title, words):
             continue
         date = page_date(html)
+        if src.get("requiere_fecha") and not date:
+            AOTW_STATE["skip"].add(f"skip:{tag}:{slug}")   # página sin fecha (guía o recopilatorio): no es una campaña
+            diag["sin_fecha_descartadas"] = diag.get("sin_fecha_descartadas", 0) + 1
+            continue
         if date and date < src.get("desde", ""):
             AOTW_STATE["skip"].add(f"skip:{tag}:{slug}")
             continue
@@ -713,7 +742,7 @@ def read_web(url, src, words, check=False):
             else:
                 mm = VID_RE.search(html if mode == "solo" else (body or html))
                 ids = mm.groups() if mm else None
-        common = {"title": title, "views": None, "date": date, "source": src["name"], "page": link, "url": link}
+        common = {"title": title, "views": None, "date": date, "source": src["name"], "page": link, "url": link, "via_lista": True}
         if ids:
             diag["con_video"] += 1
             counted += 1
@@ -741,6 +770,116 @@ def read_web(url, src, words, check=False):
                     "thumb": img.group(1) if img else meta(html, "og:image"), "tipo": src.get("tipo", "Article")})
     return out
 
+# ---------- Productoras que publican sus vídeos solo en su web ----------
+def read_web_vimeo(url, src, words, check=False):
+    """Anonymous Content: lee los vídeos de Vimeo que muestra su portada, con la marca, el título y el director escritos al lado."""
+    html = unescape(get_html(url))
+    out, seen = [], set()
+    matches = list(re.finditer(r"player\.vimeo\.com/video/(\d+)(?:\?h=([0-9a-f]+))?", html))
+    for i, m in enumerate(matches):
+        vid = m.group(1)
+        if vid in seen:
+            continue
+        seen.add(vid)
+        end = matches[i + 1].start() if i + 1 < len(matches) else m.end() + 3000
+        start = html.find(">", m.end()) + 1     # el texto empieza después de la etiqueta del vídeo
+        segs = [re.sub(r"\s+", " ", t).strip() for t in re.split(r"<[^>]+>", html[start: min(end, start + 3000)])]
+        segs = [t for t in segs if t and '="' not in t and not t.startswith(('"', ">")) and len(t) < 120]
+        parts, director = [], ""
+        for t in segs[:3]:      # título, subtítulo y director van justo después del vídeo
+            if re.match(r"directed by", t, re.I):
+                director = re.sub(r"(?i)^directed by:?\s*", "", t).strip()
+                break
+            parts.append(t)
+        title = " — ".join(parts[:2]) or "Anonymous Content"
+        if director:
+            title += f" · Dir. {director}"
+        if excluded(title, words):
+            continue
+        it = {"id": "vm:" + vid, "platform": "vimeo", "vid": vid, "title": title, "url": "https://vimeo.com/" + vid,
+              "page": url, "thumb": "", "views": None, "date": "", "source": src["name"], "tipo": guess_tipo(title, src.get("tipo", "Ad"))}
+        if m.group(2):
+            it["h"] = m.group(2)
+        out.append(it)
+    if not out:
+        raise RuntimeError("la portada no muestra vídeos de Vimeo (¿cambio de la web?)")
+    return out
+
+def read_academy(url, src, words, check=False):
+    """Academy Films: de cada director, sus N proyectos más recientes; cada proyecto se reproduce con el reproductor de Slate."""
+    from urllib.parse import urljoin
+    diag = WEB_DIAG.setdefault(src["name"], {"directores": 0, "abiertas": 0, "fallos": {}, "sin_video": 0})
+    home = get_html(url)
+    base = "https://www.academyfilms.com"
+    dirs = []
+    for m in re.finditer(r'href="/([a-z0-9][\w\-]*)"', home):
+        sl = m.group(1)
+        if sl not in dirs and sl not in ("pages", "portfolio", "us", "music-video-directors"):
+            dirs.append(sl)
+    known = {v.get("page"): v for v in AOTW_STATE["catalogo"].values() if v.get("source") == src["name"]}
+    out, opened, cap, n = [], 0, src.get("max_por_noche", 40), src.get("por_director", 2)
+    for d in dirs[:src.get("max_directores", 999)]:
+        try:
+            dh = get_html(f"{base}/{d}")
+        except Exception as ex:
+            k = str(getattr(ex, "code", type(ex).__name__)); diag["fallos"][k] = diag["fallos"].get(k, 0) + 1
+            continue
+        finally:
+            time.sleep(1.5)
+        dname = re.sub(r"\s*-\s*Academy Films.*$", "", unescape((re.search(r"<title>(.*?)</title>", dh, re.S) or [None, d])[1])).strip()
+        projs = []
+        for m in re.finditer(r'href="/portfolio/([\w\-]+)"', dh):
+            if m.group(1) not in projs:
+                projs.append(m.group(1))
+        if not projs:
+            continue   # fotógrafos y páginas sin proyectos
+        diag["directores"] += 1
+        for p in projs[:n]:
+            page = f"{base}/portfolio/{p}"
+            if page in known:
+                out.append(dict(known[page]))   # sigue entre los más recientes: se conserva
+                continue
+            if f"skip:academy:{p}" in AOTW_STATE["skip"] or opened >= cap:
+                continue
+            opened += 1
+            diag["abiertas"] += 1
+            try:
+                ph = get_html(page)
+                time.sleep(1.5)
+                title = re.sub(r"\s+", " ", meta(ph, "og:title")).strip() or p.replace("-", " ")
+                emb = re.search(r'<a[^>]+href="([^"]+)"[^>]*class="embed"|<a[^>]+class="embed"[^>]*href="([^"]+)"', ph)
+                if not emb:
+                    diag["sin_video"] += 1
+                    AOTW_STATE["skip"].add(f"skip:academy:{p}")
+                    continue
+                link = emb.group(1) or emb.group(2)
+                full = f"{title} · Dir. {dname}" if dname else title
+                common = {"title": full, "views": None, "date": "", "source": src["name"], "page": page, "url": page,
+                          "tipo": guess_tipo(title, src.get("tipo", "Ad"))}
+                ids = VID_RE.search(link)
+                if ids:
+                    yt, vm1, vm2 = ids.groups()
+                    if yt:
+                        out.append({**common, "id": "yt:" + yt, "platform": "youtube", "vid": yt, "thumb": f"https://i.ytimg.com/vi/{yt}/hqdefault.jpg"})
+                    else:
+                        out.append({**common, "id": "vm:" + (vm1 or vm2), "platform": "vimeo", "vid": vm1 or vm2, "thumb": ""})
+                    continue
+                sh = get_html(link)          # enlace corto (shots.re / slt.re) → página del vídeo en Slate
+                time.sleep(1.5)
+                wid = re.search(r'"urlWorkId"\s*:\s*(\d+)', sh)
+                if not wid:
+                    diag["sin_video"] += 1
+                    AOTW_STATE["skip"].add(f"skip:academy:{p}")
+                    continue
+                out.append({**common, "id": "slate:" + wid.group(1), "platform": "slate",
+                            "vid": f"https://academy.slateapp.com/embed/clip/{wid.group(1)}",
+                            "thumb": meta(sh, "og:image") or meta(ph, "og:image") or meta(ph, "twitter:image")})
+            except Exception as ex:
+                k = str(getattr(ex, "code", type(ex).__name__)); diag["fallos"][k] = diag["fallos"].get(k, 0) + 1
+    if not out:
+        raise RuntimeError("no se encontraron proyectos con vídeo (¿cambio de la web?)")
+    return out
+
 def main():
     cfg = json.load(open("sources.json", encoding="utf-8"))
     words = [w.lower() for w in cfg.get("excluir_palabras", [])]
@@ -760,6 +899,12 @@ def main():
     # Las marcas antiguas de "esto no es de esta fuente" (pro/stu) se hicieron con un fallo y se descartan
     AOTW_STATE["skip"] = {d for d in dead if d.startswith("skip:") and not d.startswith(("skip:pro:", "skip:stu:"))}
     dead = {d for d in dead if not d.startswith(("skip:pro:", "skip:stu:"))}
+    # Creative Bloq: lo guardado desde los feeds (que no filtran por tema) se quita; ahora se lee de sus listas
+    for k in [k for k, v in catalog.items() if v.get("source", "").startswith("Creative Bloq") and not v.get("via_lista")]:
+        del catalog[k]
+    # Lemonado: las guías guardadas como campañas (sin fecha) se quitan; su campaña real se vuelve a leer
+    for k in [k for k, v in catalog.items() if v.get("source", "").startswith("Lemonado") and not v.get("date")]:
+        del catalog[k]
     # Print volvió a ser una sola fuente: lo guardado con los nombres "(professional)" / "(student)" pasa a ella
     for v in catalog.values():
         if v.get("source", "").startswith("Ads of the World — Print ("):
@@ -800,6 +945,10 @@ def main():
             sources_to_try = [("articulos", read_articles, src["articulos"], None)]
         if src.get("web_lista"):
             sources_to_try = [("web", read_web, src["web_lista"], None)]
+        if src.get("web_vimeo"):
+            sources_to_try = [("webvimeo", read_web_vimeo, src["web_vimeo"], None)]
+        if src.get("academy"):
+            sources_to_try = [("academy", read_academy, src["academy"], None)]
         for kind, fn, explicit, disc in sources_to_try:
             # Orden de prueba: canal indicado a mano, el encontrado en su web y, si no, nombres probables.
             cands = []
@@ -808,7 +957,7 @@ def main():
             if disc:
                 cands.append((disc, True))
             # En YouTube no se adivinan nombres: cualquiera puede tener @mjz o @stinkfilms
-            if not explicit and kind == "vimeo" and not src.get("rss") and not src.get("aotw") and not src.get("lowkey") and not src.get("articulos") and not src.get("web_lista"):
+            if not explicit and kind == "vimeo" and not src.get("rss") and not src.get("aotw") and not src.get("lowkey") and not src.get("articulos") and not src.get("web_lista") and not src.get("web_vimeo") and not src.get("academy"):
                 for g in slug_guesses(src["name"]):
                     cands.append((g if kind == "vimeo" else "@" + g, True))
             for ref, check in cands:
@@ -836,7 +985,15 @@ def main():
             del catalog[vid_id]
         # Un canal que hoy falla (p. ej. YouTube 503) no borra sus vídeos: solo se quitan los bloqueados
         found = [v for v in found if v["id"] not in dead]
+        if src.get("solo_actuales") and entry["canales"]:
+            # Solo lo que la web muestra hoy: lo que ya no aparece sale del catálogo
+            now = {v["id"] for v in found}
+            for k in [k for k, v in catalog.items() if v.get("source") == src["name"] and k not in now]:
+                del catalog[k]
         for v in found:
+            prev = catalog.get(v["id"])
+            if prev and v.get("platform") == "article" and prev.get("source") != v["source"] and prev.get("source") in {r["fuente"] for r in report}:
+                continue   # el mismo artículo ya lo tiene otra fuente de esta ejecución: no se duplica ni se le quita
             if v["id"] not in catalog:
                 entry["nuevos"] += 1
                 new_ids.add(v["id"])

@@ -237,7 +237,14 @@ async function play(v, auto) {
   document.getElementById("open").title = "Open on " + (v.page ? siteName(v.page) : (PLAT[v.platform] || "Vimeo"));
   updateFavButton();
 
-  if (v.platform === "x") {
+  if (v.platform === "slate") {
+    // Vídeos de Academy Films: su reproductor (Slate)
+    const f = document.createElement("iframe");
+    f.src = v.vid;
+    f.allow = "autoplay; fullscreen; picture-in-picture";
+    f.allowFullscreen = true;
+    document.getElementById("player").appendChild(f);
+  } else if (v.platform === "x") {
     // Post de X incrustado (con el vídeo dentro), con el tema claro u oscuro de la persona
     const dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
     const f = document.createElement("iframe");
@@ -359,7 +366,7 @@ function onYouTubeIframeAPIReady() {
   });
 }
 
-const PLAT = { youtube: "YouTube", vimeo: "Vimeo", image: "Image", x: "X", mux: "Lowkey", mp4: "Video", article: "Article" };
+const PLAT = { youtube: "YouTube", vimeo: "Vimeo", image: "Image", x: "X", mux: "Lowkey", mp4: "Video", article: "Article", slate: "Academy Films" };
 function siteName(u) { return u.includes("lowkey.so") ? "Lowkey" : u.includes("adsoftheworld") ? "Ads of the World" : u.includes("campaignsoftheworld") ? "Campaigns of the World" : "original site"; }
 
 // Limpia el HTML de un artículo: fuera scripts y formularios; solo vídeos de YouTube, Vimeo y X

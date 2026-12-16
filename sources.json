@@ -1,5 +1,5 @@
 {
- "_info": "Dice sources. Each source can have 'vimeo' (user or channel), 'youtube' (@handle or UC... channel ID) or 'web' (the nightly task looks there for its Vimeo/YouTube links). 'tipo' is the default type of its videos. 'bloquear' lists channels that will never be used (platform:channel). 'rss' is a website feed: the first YouTube/Vimeo video of each article is used. 'requiere' keeps only titles containing one of those words.",
+ "_info": "Dice sources. Each source can have 'vimeo' (user or channel), 'youtube' (@handle or UC... channel ID) or 'web' (the nightly task looks there for its Vimeo/YouTube links). 'tipo' is the default type of its videos. 'rss' is a website feed: the first YouTube/Vimeo video of each article is used. 'requiere' keeps only titles containing one of those words.",
  "sources": [
   {
    "name": "Vimeo Staff Picks",
@@ -7,34 +7,23 @@
    "tipo": "Mixed"
   },
   {
-   "name": "Smuggler",
-   "web": "https://smugglersite.com",
-   "tipo": "Ad"
-  },
-  {
    "name": "Somesuch",
    "web": "https://somesuch.co",
    "tipo": "Ad"
   },
   {
-   "name": "Park Pictures",
-   "web": "https://parkpictures.com",
-   "tipo": "Ad"
-  },
-  {
    "name": "Academy Films",
-   "web": "https://academyfilms.com",
-   "tipo": "Ad"
-  },
-  {
-   "name": "Blink",
-   "web": "https://blinkprods.com",
-   "tipo": "Ad"
+   "tipo": "Ad",
+   "academy": "https://www.academyfilms.com/pages/directors",
+   "por_director": 2,
+   "max_por_noche": 40,
+   "solo_actuales": true
   },
   {
    "name": "Anonymous Content",
-   "web": "https://anonymouscontent.com",
-   "tipo": "Ad"
+   "tipo": "Ad",
+   "web_vimeo": "https://www.anonymouscontent.com/",
+   "solo_actuales": true
   },
   {
    "name": "Object & Animal",
@@ -43,30 +32,10 @@
    "vimeo": "user84900556"
   },
   {
-   "name": "Pulse Films",
-   "web": "https://pulsefilms.com",
-   "tipo": "Music video"
-  },
-  {
-   "name": "Prettybird",
-   "web": "https://prettybird.co",
-   "tipo": "Music video"
-  },
-  {
-   "name": "Stink Films",
-   "web": "https://stinkfilms.com",
-   "tipo": "Ad"
-  },
-  {
    "name": "Riff Raff Films",
    "web": "https://riffrafffilms.tv",
    "tipo": "Ad",
    "vimeo": "riffrafffilms"
-  },
-  {
-   "name": "MJZ",
-   "web": "https://mjz.com",
-   "tipo": "Ad"
   },
   {
    "name": "Landia",
@@ -118,11 +87,9 @@
   },
   {
    "name": "The New Yorker Documentary",
-   "youtube": "@NewYorker",
-   "requiere": [
-    "documentary"
-   ],
-   "tipo": "Documentary"
+   "youtube": "PLo1TdazaYsoqgl-fZazjP3p0rumQlX5mL",
+   "tipo": "Documentary",
+   "max": 15
   },
   {
    "name": "Field of Vision",
@@ -191,19 +158,24 @@
   {
    "name": "Creative Bloq — AI",
    "max": 30,
-   "max_paginas": 1,
+   "max_paginas": 4,
    "tipo": "Article",
-   "articulos": "https://www.creativebloq.com/ai",
-   "feed": "https://www.creativebloq.com/feeds/tag/ai"
+   "web_lista": "https://www.creativebloq.com/ai",
+   "enlaces": "https://www\\.creativebloq\\.com/(?:news|features|opinion|inspiration|art-and-design)/[\\w\\-]+",
+   "enlace_clase": "article-link",
+   "paginacion": "{base}/page/{n}",
+   "max_por_noche": 40
   },
   {
    "name": "Creative Bloq — Advertising",
    "max": 20,
-   "max_paginas": 1,
+   "max_paginas": 3,
    "tipo": "Article",
    "max_por_noche": 40,
-   "articulos": "https://www.creativebloq.com/design/graphic-design/branding/advertising",
-   "feed": "https://www.creativebloq.com/feeds/tag/advertising"
+   "web_lista": "https://www.creativebloq.com/design/graphic-design/branding/advertising",
+   "enlaces": "https://www\\.creativebloq\\.com/(?:news|features|opinion|inspiration|art-and-design)/[\\w\\-]+",
+   "enlace_clase": "article-link",
+   "paginacion": "{base}/page/{n}"
   },
   {
    "name": "Famous Campaigns — 60 best of 2026",
@@ -215,7 +187,7 @@
    "articulos": "https://www.famouscampaigns.com/category/behind-the-campaign/",
    "tipo": "Article",
    "max": 15,
-   "desde": "2026-01-01",
+   "desde": "2000-01-01",
    "completar": true,
    "max_paginas": 4
   },
@@ -224,7 +196,7 @@
    "articulos": "https://www.famouscampaigns.com/category/design/",
    "tipo": "Article",
    "max": 20,
-   "desde": "2026-01-01",
+   "desde": "2000-01-01",
    "completar": true,
    "max_paginas": 4
   },
@@ -233,7 +205,7 @@
    "articulos": "https://www.famouscampaigns.com/category/ooh/",
    "tipo": "Article",
    "max": 15,
-   "desde": "2026-01-01",
+   "desde": "2000-01-01",
    "completar": true,
    "max_paginas": 4
   },
@@ -242,7 +214,7 @@
    "articulos": "https://www.famouscampaigns.com/category/tech/",
    "tipo": "Article",
    "max": 15,
-   "desde": "2026-01-01",
+   "desde": "2000-01-01",
    "completar": true,
    "max_paginas": 4
   },
@@ -251,7 +223,7 @@
    "articulos": "https://www.famouscampaigns.com/category/products/",
    "tipo": "Article",
    "max": 10,
-   "desde": "2026-01-01",
+   "desde": "2000-01-01",
    "completar": true,
    "max_paginas": 4
   },
@@ -263,7 +235,7 @@
    "dias_max": 92,
    "max_por_noche": 60,
    "tipo": "Ad",
-   "sublistas": "https://lemonado\\.io/campaigns/weekly/\\d{4}-\\d{2}-\\d{2}"
+   "requiere_fecha": true
   },
   {
    "name": "The Drum — Ad of the day",
@@ -274,7 +246,8 @@
    "max": 20,
    "max_paginas": 4,
    "max_por_noche": 40,
-   "tipo": "Ad"
+   "tipo": "Ad",
+   "pausa": 5
   },
   {
    "name": "Ads of the World — Print",
@@ -321,26 +294,7 @@
   "festival recap",
   "q & a"
  ],
- "bloquear": [
-  "vimeo:iconoclast",
-  "vimeo:primo",
-  "youtube:@primofilms",
-  "vimeo:agosto",
-  "youtube:@agosto",
-  "vimeo:rebolucion",
-  "youtube:@rebolucion",
-  "youtube:@iconoclastproductions",
-  "youtube:@directorsnotes",
-  "youtube:@biscuitfilmworks",
-  "youtube:@blinkproductions",
-  "youtube:@mjz",
-  "youtube:@prettybird",
-  "youtube:@pulsefilms",
-  "youtube:@smugglerfilms",
-  "youtube:@stinkfilms",
-  "vimeo:partizanproduction",
-  "vimeo:directorsnotes"
- ],
+ "bloquear": [],
  "bloquear_videos": [
   "vm:335360810"
  ]
