@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-15T16:03+00:00",
- "total_videos": 607,
- "retirados_no_reproducibles": 8,
+ "actualizado": "2026-12-16T05:11+00:00",
+ "total_videos": 694,
+ "retirados_no_reproducibles": 13,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 11,
@@ -17,8 +17,8 @@
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
-   "nuevos": 0,
-   "total": 8,
+   "nuevos": 1,
+   "total": 9,
    "canales": [
     "vimeo: channels/staffpicks"
    ],
@@ -145,8 +145,8 @@
   },
   {
    "fuente": "Campaign Brief",
-   "nuevos": 0,
-   "total": 17,
+   "nuevos": 1,
+   "total": 18,
    "canales": [
     "vimeo: campaignbrief"
    ],
@@ -190,8 +190,8 @@
   },
   {
    "fuente": "NOWNESS",
-   "nuevos": 0,
-   "total": 25,
+   "nuevos": 1,
+   "total": 26,
    "canales": [
     "vimeo: nowness",
     "youtube: @NOWNESS"
@@ -266,8 +266,8 @@
   },
   {
    "fuente": "Ads of the World — Admin's Choice",
-   "nuevos": 88,
-   "total": 269,
+   "nuevos": 79,
+   "total": 335,
    "canales": [
     "aotw: https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection"
    ],
@@ -275,8 +275,8 @@
   },
   {
    "fuente": "Lowkey",
-   "nuevos": 125,
-   "total": 125,
+   "nuevos": 18,
+   "total": 143,
    "canales": [
     "lowkey: https://lowkey.so/"
    ],
