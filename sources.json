@@ -154,6 +154,31 @@
       "name": "Lowkey",
       "lowkey": "https://lowkey.so/",
       "tipo": "Product video"
+    },
+    {
+      "name": "Campaigns of the World — Film & Video",
+      "articulos": "https://campaignsoftheworld.com/film-and-video/",
+      "tipo": "Ad"
+    },
+    {
+      "name": "Campaigns of the World — OOH",
+      "articulos": "https://campaignsoftheworld.com/ooh-campaigns/",
+      "tipo": "Print / OOH"
+    },
+    {
+      "name": "Campaigns of the World — Digital",
+      "articulos": "https://campaignsoftheworld.com/digital-campaigns/",
+      "tipo": "Digital"
+    },
+    {
+      "name": "Campaigns of the World — Tech",
+      "articulos": "https://campaignsoftheworld.com/tech-innovations/",
+      "tipo": "Tech"
+    },
+    {
+      "name": "Campaigns of the World — News",
+      "articulos": "https://campaignsoftheworld.com/news/",
+      "tipo": "News"
     }
   ],
   "excluir_palabras": [

@@ -9,7 +9,9 @@
   @media (prefers-color-scheme: dark) { :root { --bg:#191919; --panel:#252525; --line:#373737; --text:#ececec; --muted:#9b9b9b; --btn:#252525; } }
   * { box-sizing: border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); font-size:13px; }
-  .wrap { max-width:1400px; margin:0 auto; padding:8px 4px 8px; }
+  html, body { height:100%; overflow:hidden; }
+  .wrap { margin:0 auto; padding:8px 4px 8px; }
+  .player { margin-left:auto; margin-right:auto; }
   .top { margin-bottom:10px; }
   .top .sub { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   h1 { font-size:16px; margin:0 0 2px; }
@@ -20,6 +22,14 @@
   .player iframe.xpost { left:50%; width:min(550px,100%); transform:translateX(-50%); }
   .player mux-player { position:absolute; inset:0; width:100%; height:100%; --media-object-fit:contain; background:var(--bg); }
   .player video.mp4 { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--bg); }
+  .player .reader { position:absolute; inset:0; overflow-y:auto; background:var(--panel); color:var(--text); -webkit-overflow-scrolling:touch; }
+  .reader .inner { max-width:760px; margin:0 auto; padding:28px 24px 48px; font-size:15px; line-height:1.65; }
+  .reader h2 { font-size:22px; line-height:1.3; margin:0 0 6px; }
+  .reader .rmeta { color:var(--muted); font-size:12px; margin-bottom:18px; }
+  .reader img { max-width:100%; height:auto; border-radius:6px; display:block; margin:14px auto; }
+  .reader iframe, .reader video { position:static; width:100%; aspect-ratio:16/9; height:auto; border:0; border-radius:6px; margin:14px 0; background:#000; }
+  .reader a { color:var(--accent); }
+  .reader figure { margin:0; } .reader figcaption { color:var(--muted); font-size:12px; text-align:center; }
   .player img.still { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
   .fallback { position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:#fff; text-align:center; padding:20px; background-size:cover; background-position:center; }
   .fallback::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,.55); }
@@ -102,11 +112,10 @@ function pick() {
     seen = new Set(); saveSeen(seen);
     pool = VIDEOS.filter(v => !current || v.id !== current.id);
   }
-  const bySource = {};
-  pool.forEach(v => (bySource[v.source] = bySource[v.source] || []).push(v));
-  const sources = Object.keys(bySource);
-  const list = bySource[sources[Math.floor(Math.random() * sources.length)]];
-  return list[Math.floor(Math.random() * list.length)];
+  // Totalmente al azar: cada pieza no vista tiene la misma probabilidad, venga de la fuente que venga
+  const r = new Uint32Array(1);
+  (window.crypto || window.msCrypto).getRandomValues(r);
+  return pool[r[0] % pool.length];
 }
 
 function clearPlayer() {
@@ -120,6 +129,8 @@ function clearPlayer() {
   if (mp) mp.remove();
   const vv = document.querySelector("#player video.mp4");
   if (vv) { vv.pause(); vv.remove(); }
+  const rd = document.querySelector("#player .reader");
+  if (rd) rd.remove();
   if (ytPlayer && ytPlayer.stopVideo) { try { ytPlayer.stopVideo(); } catch (e) {} }
   const yt = document.getElementById("ytplayer");
   if (yt) yt.style.visibility = "hidden";
@@ -186,6 +197,20 @@ async function play(v, auto) {
       m.addEventListener("error", () => { if (current === v) skip(v); });
       document.getElementById("player").appendChild(m);
     }).catch(() => { if (current === v) showFallback(v); });
+  } else if (v.platform === "article") {
+    // Artículo de blog completo, con sus imágenes y vídeos, para leer sin salir de Notion
+    const box = document.createElement("div");
+    box.className = "reader";
+    box.innerHTML = '<div class="inner"><p class="rmeta">Loading…</p></div>';
+    document.getElementById("player").appendChild(box);
+    fetch(v.vid).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(a => {
+      if (current !== v) return;
+      const inner = document.createElement("div"); inner.className = "inner";
+      const h2 = document.createElement("h2"); h2.textContent = a.title || v.title;
+      const m = document.createElement("p"); m.className = "rmeta"; m.textContent = [v.source, a.date].filter(Boolean).join(" · ");
+      inner.append(h2, m, cleanArticle(a.html || ""));
+      box.replaceChildren(inner); box.scrollTop = 0;
+    }).catch(() => { if (current === v) skip(v); });
   } else if (v.platform === "mp4") {
     // Vídeos alojados en la propia web (Ads of the World)
     const el = document.createElement("video");
@@ -245,8 +270,37 @@ function onYouTubeIframeAPIReady() {
   });
 }
 
-const PLAT = { youtube: "YouTube", vimeo: "Vimeo", image: "Image", x: "X", mux: "Lowkey", mp4: "Video" };
-function siteName(u) { return u.includes("lowkey.so") ? "Lowkey" : u.includes("adsoftheworld") ? "Ads of the World" : "original site"; }
+const PLAT = { youtube: "YouTube", vimeo: "Vimeo", image: "Image", x: "X", mux: "Lowkey", mp4: "Video", article: "Article" };
+function siteName(u) { return u.includes("lowkey.so") ? "Lowkey" : u.includes("adsoftheworld") ? "Ads of the World" : u.includes("campaignsoftheworld") ? "Campaigns of the World" : "original site"; }
+
+// Limpia el HTML de un artículo: fuera scripts y formularios; solo vídeos de YouTube, Vimeo y X
+const OK_FRAMES = /^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com|player\.vimeo\.com|platform\.twitter\.com)\//;
+function cleanArticle(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("script,style,link,meta,object,embed,form,input,button,textarea,select,noscript,svg").forEach(e => e.remove());
+  doc.body.querySelectorAll("*").forEach(el => {
+    for (const at of [...el.attributes]) {
+      const n = at.name.toLowerCase(), val = (at.value || "").trim().toLowerCase();
+      if (n.startsWith("on") || n === "style" || ((n === "href" || n === "src") && val.startsWith("javascript:"))) el.removeAttribute(at.name);
+    }
+    if (el.tagName === "IMG") {
+      const lazy = el.getAttribute("data-src") || el.getAttribute("data-lazy-src");
+      if (lazy) el.setAttribute("src", lazy);
+      el.removeAttribute("srcset"); el.removeAttribute("width"); el.removeAttribute("height");
+      el.loading = "lazy"; el.referrerPolicy = "no-referrer";
+    }
+    if (el.tagName === "IFRAME") {
+      let src = el.getAttribute("src") || el.getAttribute("data-src") || "";
+      if (src.startsWith("//")) src = "https:" + src;
+      if (!OK_FRAMES.test(src)) { el.remove(); return; }
+      el.setAttribute("src", src); el.setAttribute("allowfullscreen", ""); el.removeAttribute("width"); el.removeAttribute("height");
+    }
+    if (el.tagName === "A") { el.target = "_blank"; el.rel = "noopener"; }
+  });
+  const frag = document.createDocumentFragment();
+  [...doc.body.childNodes].forEach(n => frag.appendChild(n));
+  return frag;
+}
 let muxLoading = null;
 function loadMux() {
   if (window.customElements && customElements.get("mux-player")) return Promise.resolve();
@@ -271,6 +325,24 @@ async function copyLink() {
 document.getElementById("roll").onclick = () => VIDEOS.length && play(pick());
 document.getElementById("copy").onclick = copyLink;
 document.getElementById("copythumb").onclick = copyThumb;
+
+// ---- Ajustar al tamaño de la ventana: todo visible sin scroll y el vídeo lo más grande posible ----
+function fit() {
+  const wrap = document.querySelector(".wrap"), top = document.querySelector(".top"),
+        info = document.querySelector(".info"), player = document.getElementById("player");
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const minInfo = 640;                                   // ancho que necesitan los botones
+  wrap.style.maxWidth = vw + "px";
+  for (let i = 0; i < 2; i++) {                          // dos pasadas: el alto del texto depende del ancho
+    const free = vh - top.offsetHeight - info.offsetHeight - 10 - 10 - 16 - 2;
+    const pw = Math.max(160, Math.min(vw - 8, free * 16 / 9));
+    player.style.width = Math.floor(pw) + "px";
+    wrap.style.maxWidth = Math.min(vw, Math.max(pw + 8, minInfo)) + "px";
+  }
+}
+window.addEventListener("resize", fit);
+fit();
+setTimeout(fit, 300);
 
 // ---- Copiar miniatura: como imagen si la web lo permite, si no su dirección ----
 function thumbCandidates(v) {

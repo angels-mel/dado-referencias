@@ -148,7 +148,7 @@ CODES = {}
 
 def embeddable(v):
     """True si se puede incrustar, False si no existe o está bloqueado, None si no se sabe."""
-    if v.get("platform") in ("image", "x", "mux", "mp4"):
+    if v.get("platform") in ("image", "x", "mux", "mp4", "article"):
         return True
     if v.get("platform") == "vimeo":
         url = "https://vimeo.com/api/oembed.json?url=" + urllib.parse.quote("https://vimeo.com/" + v["vid"], safe="")
@@ -347,7 +347,7 @@ def read_lowkey(url, src, words, check=False):
     except Exception:
         pass
     paths = []
-    skip = {"_next", "static", "api", "images", "fonts", "cdn-cgi"}
+    skip = {"_next", "static", "api", "images", "fonts", "cdn-cgi", "examples", "blog", "collections", "categories"}
     for t in texts:
         # enlaces normales, rutas dentro de los datos de la página (\"href\":\"/marca/video\") y el sitemap (<loc>)
         for a, b in re.findall(r'(?:href=["\']|\\?"href\\?"\s*:\s*\\?"|<loc>)' + route, t):
@@ -396,6 +396,68 @@ def read_lowkey(url, src, words, check=False):
             out.append({**common, "id": "mux:" + mux_id, "platform": "mux", "vid": mux_id, "url": page_url})
     return out
 
+# ---------- Artículos de blog (se leen enteros dentro del dado) ----------
+ARTICULOS_DESDE = "2026-01-01"   # nada anterior a esta fecha
+ARTICULOS_MAX = 30               # como mucho los 30 más recientes de cada categoría
+ARTICULOS_MAX_PAGINAS = 5        # páginas del feed (10 artículos cada una) que se leen como mucho
+
+def read_articles(url, src, words, check=False):
+    """Lee el feed de una categoría de blog (WordPress), página a página como el botón "Load more",
+    y guarda cada artículo completo, con sus imágenes y vídeos, en articles/<id>.json."""
+    import os
+    feed = url.rstrip("/") + "/feed/"
+    os.makedirs("articles", exist_ok=True)
+    known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("source") == src["name"]}
+    total = len(known)
+    out = []
+    for p in range(1, ARTICULOS_MAX_PAGINAS + 1):
+        try:
+            xml = get(feed if p == 1 else f"{feed}?paged={p}")
+        except urllib.error.HTTPError as ex:
+            if p > 1 and ex.code == 404:
+                break   # no hay más páginas
+            raise
+        items = re.findall(r"<item[\s>].*?</item>", xml, re.S)
+        if not items:
+            if p == 1:
+                raise RuntimeError("la categoría no tiene feed con artículos")
+            break
+        new_here, oldest = 0, "9999"
+        for raw in items:
+            def tag(name):
+                m = re.search(rf"<{name}>(.*?)</{name}>", raw, re.S)
+                return re.sub(r"^\s*<!\[CDATA\[|\]\]>\s*$", "", m.group(1).strip()) if m else ""
+            title = unescape(re.sub(r"<[^>]+>", "", tag("title"))).strip()
+            link = tag("link").strip()
+            try:
+                date = datetime.strptime(tag("pubDate")[:25].strip(), "%a, %d %b %Y %H:%M:%S").strftime("%Y-%m-%d")
+            except Exception:
+                date = ""
+            if date:
+                oldest = min(oldest, date)
+            if date and date < ARTICULOS_DESDE:
+                continue
+            if not title or not link or link in known or excluded(title, words):
+                continue
+            html = tag("content:encoded") or tag("description")
+            slug = re.sub(r"[^\w\-]", "", link.rstrip("/").split("/")[-1])[:80] or str(abs(hash(link)))
+            img = re.search(r'<img[^>]+src="([^"]+)"', html)
+            json.dump({"title": title, "link": link, "date": date, "html": html},
+                      open(f"articles/{slug}.json", "w", encoding="utf-8"), ensure_ascii=False)
+            out.append({"id": "art:" + slug, "platform": "article", "vid": f"articles/{slug}.json", "title": title,
+                        "url": link, "page": link, "thumb": img.group(1) if img else "", "views": None,
+                        "date": date, "source": src["name"], "tipo": src.get("tipo", "Article")})
+            known.add(link)
+            new_here += 1
+            total += 1
+        # Paramos cuando ya tenemos lo de este año y al menos 50, o cuando una página no trae nada nuevo
+        if new_here == 0 and (p > 1 or total >= ARTICULOS_MAX):
+            break
+        if oldest < ARTICULOS_DESDE or total >= ARTICULOS_MAX:
+            break
+        time.sleep(1.5)
+    return out
+
 def main():
     cfg = json.load(open("sources.json", encoding="utf-8"))
     words = [w.lower() for w in cfg.get("excluir_palabras", [])]
@@ -404,7 +466,8 @@ def main():
         catalog = {v["id"]: v for v in json.load(open("videos.json", encoding="utf-8"))}
     except Exception:
         catalog = {}
-    for k in [k for k, v in catalog.items() if v.get("page", "").endswith("/campaigns/new") or v.get("title", "").startswith("Login")]:
+    for k in [k for k, v in catalog.items() if v.get("page", "").endswith("/campaigns/new") or v.get("title", "").startswith("Login")
+              or "lowkey.so/examples/" in v.get("page", "")]:
         del catalog[k]
     AOTW_STATE["catalogo"] = catalog
     try:
@@ -442,6 +505,8 @@ def main():
             sources_to_try = [("aotw", read_aotw, src["aotw"], None)]
         if src.get("lowkey"):
             sources_to_try = [("lowkey", read_lowkey, src["lowkey"], None)]
+        if src.get("articulos"):
+            sources_to_try = [("articulos", read_articles, src["articulos"], None)]
         for kind, fn, explicit, disc in sources_to_try:
             # Orden de prueba: canal indicado a mano, el encontrado en su web y, si no, nombres probables.
             cands = []
@@ -450,7 +515,7 @@ def main():
             if disc:
                 cands.append((disc, True))
             # En YouTube no se adivinan nombres: cualquiera puede tener @mjz o @stinkfilms
-            if not explicit and kind == "vimeo" and not src.get("rss") and not src.get("aotw") and not src.get("lowkey"):
+            if not explicit and kind == "vimeo" and not src.get("rss") and not src.get("aotw") and not src.get("lowkey") and not src.get("articulos"):
                 for g in slug_guesses(src["name"]):
                     cands.append((g if kind == "vimeo" else "@" + g, True))
             for ref, check in cands:
@@ -520,6 +585,24 @@ def main():
         entry["total"] = sum(1 for v in catalog.values() if v.get("source") == entry["fuente"])
     names = {x["name"] for x in cfg["sources"]}
     catalog = {k: v for k, v in catalog.items() if v.get("source") in names}
+    # Artículos: solo los más recientes de cada fuente, y se borran los ficheros que ya no se usan
+    import os
+    by_src = {}
+    for k, v in catalog.items():
+        if v.get("platform") == "article":
+            by_src.setdefault(v["source"], []).append(k)
+    for keys in by_src.values():
+        # Se guardan los 30 más recientes de 2026 en adelante; si no llegan nuevos, no se borra ninguno
+        keys.sort(key=lambda k: catalog[k].get("date") or "", reverse=True)
+        for i, k in enumerate(keys):
+            d = catalog[k].get("date") or ""
+            if i >= ARTICULOS_MAX or (d and d < ARTICULOS_DESDE):
+                del catalog[k]
+    if os.path.isdir("articles"):
+        keep = {v["vid"] for v in catalog.values() if v.get("platform") == "article"}
+        for f in os.listdir("articles"):
+            if not f.startswith(".") and f"articles/{f}" not in keep:
+                os.remove(os.path.join("articles", f))
     videos = sorted(catalog.values(), key=lambda v: v.get("date") or "", reverse=True)
     json.dump(videos, open("videos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(sorted(dead), open("descartados.json", "w", encoding="utf-8"), indent=0)
