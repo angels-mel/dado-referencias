@@ -215,6 +215,10 @@ def read_rss(url, src, words, check=False):
     return out
 
 # ---------- Ads of the World (colecciones) ----------
+import os
+# Carga completa (botón manual): sin límites por noche, para ponerse al día de una vez
+CARGA_COMPLETA = os.environ.get("CARGA_COMPLETA") == "1"
+SIN_LIMITE = 10 ** 6
 AOTW_MAX_POR_NOCHE = 90      # campañas nuevas que se abren como máximo en cada ejecución
 AOTW_STATE = {"abiertas": 0, "catalogo": {}, "fallos": {}, "campanas_en_lista": 0, "skip": set()}
 BROWSER = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
@@ -232,9 +236,11 @@ def get_html(url, tries=3):
             raise
 
 def meta(html, prop):
-    m = re.search(r'<meta[^>]+(?:property|name)=["\']' + re.escape(prop) + r'["\'][^>]+content=["\']([^"\']*)', html) \
-        or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']' + re.escape(prop) + r'["\']', html)
-    return unescape(m.group(1)).strip() if m else ""
+    m = re.search(r'<meta[^>]+(?:property|name)=["\']' + re.escape(prop) + r'["\'][^>]+content=(?:"([^"]*)"|\'([^\']*)\')', html) \
+        or re.search(r'<meta[^>]+content=(?:"([^"]*)"|\'([^\']*)\')[^>]+(?:property|name)=["\']' + re.escape(prop) + r'["\']', html)
+    if m:
+        return unescape(m.group(1) if m.group(1) is not None else m.group(2)).strip()
+    return ""
 
 def unescape(t):
     import html as _h
@@ -305,7 +311,7 @@ def read_aotw(url, src, words, check=False):
     known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("page") and
              (v.get("leida") == 3 or (v.get("leida") == 2 and v.get("platform") != "image"))
              and not (v.get("platform") == "image" and "desc" not in v)}
-    cap, opened, out, counted = src.get("max_por_noche", AOTW_MAX_POR_NOCHE), 0, [], 0
+    cap, opened, out, counted = SIN_LIMITE if CARGA_COMPLETA else src.get("max_por_noche", AOTW_MAX_POR_NOCHE), 0, [], 0
     # Fuentes que separan trabajo profesional y de estudiantes: cada una recuerda lo que no es suyo
     kind = "pro2" if src.get("solo_profesional") else "stu2" if src.get("solo_estudiante") else ""
     skipkey = (lambda sl: f"skip:{kind}:{sl}") if kind else (lambda sl: "skip:" + sl)
@@ -439,7 +445,7 @@ def read_lowkey(url, src, words, check=False):
         page_url = "https://lowkey.so/" + p
         if page_url in known:
             continue
-        if LOWKEY_STATE["abiertas"] >= LOWKEY_MAX_POR_NOCHE:
+        if LOWKEY_STATE["abiertas"] >= LOWKEY_MAX_POR_NOCHE and not CARGA_COMPLETA:
             break
         LOWKEY_STATE["abiertas"] += 1
         try:
@@ -501,7 +507,7 @@ def read_articles(url, src, words, check=False):
     desde = src.get("desde", ARTICULOS_DESDE)
     mx = src.get("max", ARTICULOS_MAX)
     max_pag = src.get("max_paginas", ARTICULOS_MAX_PAGINAS)
-    completar_cap = 40
+    completar_cap = SIN_LIMITE if CARGA_COMPLETA else 40
     known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("source") == src["name"]}
     total = len(known)
     out = []
@@ -698,7 +704,7 @@ def read_web(url, src, words, check=False):
         links = [url]
     diag["en_lista"] = len(links)
     known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("source") == src["name"]}
-    cap, opened, out, counted = src.get("max_por_noche", 40), 0, [], 0
+    cap, opened, out, counted = SIN_LIMITE if CARGA_COMPLETA else src.get("max_por_noche", 40), 0, [], 0
     tag = re.sub(r"\W+", "", src["name"])[:12].lower()
     for link in links:
         slug = re.sub(r"[^\w\-]", "", link.rstrip("/").split("/")[-1])[:80]
@@ -770,115 +776,6 @@ def read_web(url, src, words, check=False):
                     "thumb": img.group(1) if img else meta(html, "og:image"), "tipo": src.get("tipo", "Article")})
     return out
 
-# ---------- Productoras que publican sus vídeos solo en su web ----------
-def read_web_vimeo(url, src, words, check=False):
-    """Anonymous Content: lee los vídeos de Vimeo que muestra su portada, con la marca, el título y el director escritos al lado."""
-    html = unescape(get_html(url))
-    out, seen = [], set()
-    matches = list(re.finditer(r"player\.vimeo\.com/video/(\d+)(?:\?h=([0-9a-f]+))?", html))
-    for i, m in enumerate(matches):
-        vid = m.group(1)
-        if vid in seen:
-            continue
-        seen.add(vid)
-        end = matches[i + 1].start() if i + 1 < len(matches) else m.end() + 3000
-        start = html.find(">", m.end()) + 1     # el texto empieza después de la etiqueta del vídeo
-        segs = [re.sub(r"\s+", " ", t).strip() for t in re.split(r"<[^>]+>", html[start: min(end, start + 3000)])]
-        segs = [t for t in segs if t and '="' not in t and not t.startswith(('"', ">")) and len(t) < 120]
-        parts, director = [], ""
-        for t in segs[:3]:      # título, subtítulo y director van justo después del vídeo
-            if re.match(r"directed by", t, re.I):
-                director = re.sub(r"(?i)^directed by:?\s*", "", t).strip()
-                break
-            parts.append(t)
-        title = " — ".join(parts[:2]) or "Anonymous Content"
-        if director:
-            title += f" · Dir. {director}"
-        if excluded(title, words):
-            continue
-        it = {"id": "vm:" + vid, "platform": "vimeo", "vid": vid, "title": title, "url": "https://vimeo.com/" + vid,
-              "page": url, "thumb": "", "views": None, "date": "", "source": src["name"], "tipo": guess_tipo(title, src.get("tipo", "Ad"))}
-        if m.group(2):
-            it["h"] = m.group(2)
-        out.append(it)
-    if not out:
-        raise RuntimeError("la portada no muestra vídeos de Vimeo (¿cambio de la web?)")
-    return out
-
-def read_academy(url, src, words, check=False):
-    """Academy Films: de cada director, sus N proyectos más recientes; cada proyecto se reproduce con el reproductor de Slate."""
-    from urllib.parse import urljoin
-    diag = WEB_DIAG.setdefault(src["name"], {"directores": 0, "abiertas": 0, "fallos": {}, "sin_video": 0})
-    home = get_html(url)
-    base = "https://www.academyfilms.com"
-    dirs = []
-    for m in re.finditer(r'href="/([a-z0-9][\w\-]*)"', home):
-        sl = m.group(1)
-        if sl not in dirs and sl not in ("pages", "portfolio", "us", "music-video-directors"):
-            dirs.append(sl)
-    known = {v.get("page"): v for v in AOTW_STATE["catalogo"].values() if v.get("source") == src["name"]}
-    out, opened, cap, n = [], 0, src.get("max_por_noche", 40), src.get("por_director", 2)
-    for d in dirs[:src.get("max_directores", 999)]:
-        try:
-            dh = get_html(f"{base}/{d}")
-        except Exception as ex:
-            k = str(getattr(ex, "code", type(ex).__name__)); diag["fallos"][k] = diag["fallos"].get(k, 0) + 1
-            continue
-        finally:
-            time.sleep(1.5)
-        dname = re.sub(r"\s*-\s*Academy Films.*$", "", unescape((re.search(r"<title>(.*?)</title>", dh, re.S) or [None, d])[1])).strip()
-        projs = []
-        for m in re.finditer(r'href="/portfolio/([\w\-]+)"', dh):
-            if m.group(1) not in projs:
-                projs.append(m.group(1))
-        if not projs:
-            continue   # fotógrafos y páginas sin proyectos
-        diag["directores"] += 1
-        for p in projs[:n]:
-            page = f"{base}/portfolio/{p}"
-            if page in known:
-                out.append(dict(known[page]))   # sigue entre los más recientes: se conserva
-                continue
-            if f"skip:academy:{p}" in AOTW_STATE["skip"] or opened >= cap:
-                continue
-            opened += 1
-            diag["abiertas"] += 1
-            try:
-                ph = get_html(page)
-                time.sleep(1.5)
-                title = re.sub(r"\s+", " ", meta(ph, "og:title")).strip() or p.replace("-", " ")
-                emb = re.search(r'<a[^>]+href="([^"]+)"[^>]*class="embed"|<a[^>]+class="embed"[^>]*href="([^"]+)"', ph)
-                if not emb:
-                    diag["sin_video"] += 1
-                    AOTW_STATE["skip"].add(f"skip:academy:{p}")
-                    continue
-                link = emb.group(1) or emb.group(2)
-                full = f"{title} · Dir. {dname}" if dname else title
-                common = {"title": full, "views": None, "date": "", "source": src["name"], "page": page, "url": page,
-                          "tipo": guess_tipo(title, src.get("tipo", "Ad"))}
-                ids = VID_RE.search(link)
-                if ids:
-                    yt, vm1, vm2 = ids.groups()
-                    if yt:
-                        out.append({**common, "id": "yt:" + yt, "platform": "youtube", "vid": yt, "thumb": f"https://i.ytimg.com/vi/{yt}/hqdefault.jpg"})
-                    else:
-                        out.append({**common, "id": "vm:" + (vm1 or vm2), "platform": "vimeo", "vid": vm1 or vm2, "thumb": ""})
-                    continue
-                sh = get_html(link)          # enlace corto (shots.re / slt.re) → página del vídeo en Slate
-                time.sleep(1.5)
-                wid = re.search(r'"urlWorkId"\s*:\s*(\d+)', sh)
-                if not wid:
-                    diag["sin_video"] += 1
-                    AOTW_STATE["skip"].add(f"skip:academy:{p}")
-                    continue
-                out.append({**common, "id": "slate:" + wid.group(1), "platform": "slate",
-                            "vid": f"https://academy.slateapp.com/embed/clip/{wid.group(1)}",
-                            "thumb": meta(sh, "og:image") or meta(ph, "og:image") or meta(ph, "twitter:image")})
-            except Exception as ex:
-                k = str(getattr(ex, "code", type(ex).__name__)); diag["fallos"][k] = diag["fallos"].get(k, 0) + 1
-    if not out:
-        raise RuntimeError("no se encontraron proyectos con vídeo (¿cambio de la web?)")
-    return out
 
 def main():
     cfg = json.load(open("sources.json", encoding="utf-8"))
@@ -945,10 +842,6 @@ def main():
             sources_to_try = [("articulos", read_articles, src["articulos"], None)]
         if src.get("web_lista"):
             sources_to_try = [("web", read_web, src["web_lista"], None)]
-        if src.get("web_vimeo"):
-            sources_to_try = [("webvimeo", read_web_vimeo, src["web_vimeo"], None)]
-        if src.get("academy"):
-            sources_to_try = [("academy", read_academy, src["academy"], None)]
         for kind, fn, explicit, disc in sources_to_try:
             # Orden de prueba: canal indicado a mano, el encontrado en su web y, si no, nombres probables.
             cands = []
@@ -957,7 +850,7 @@ def main():
             if disc:
                 cands.append((disc, True))
             # En YouTube no se adivinan nombres: cualquiera puede tener @mjz o @stinkfilms
-            if not explicit and kind == "vimeo" and not src.get("rss") and not src.get("aotw") and not src.get("lowkey") and not src.get("articulos") and not src.get("web_lista") and not src.get("web_vimeo") and not src.get("academy"):
+            if not explicit and kind == "vimeo" and not src.get("rss") and not src.get("aotw") and not src.get("lowkey") and not src.get("articulos") and not src.get("web_lista"):
                 for g in slug_guesses(src["name"]):
                     cands.append((g if kind == "vimeo" else "@" + g, True))
             for ref, check in cands:
@@ -1075,7 +968,7 @@ def main():
     json.dump(videos, open("videos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     dead |= AOTW_STATE["skip"]
     json.dump(sorted(dead), open("descartados.json", "w", encoding="utf-8"), indent=0)
-    json.dump({"actualizado": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+    json.dump({"actualizado": datetime.now(timezone.utc).isoformat(timespec="minutes"), "carga_completa": CARGA_COMPLETA,
                "total_videos": len(videos), "retirados_no_reproducibles": removed,
                "revision_completa_hoy": full_check,
                "aotw_diagnostico": {"paginas": AOTW_STATE.get("paginas"), "campanas_en_lista": AOTW_STATE["campanas_en_lista"],

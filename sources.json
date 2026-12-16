@@ -12,20 +12,6 @@
    "tipo": "Ad"
   },
   {
-   "name": "Academy Films",
-   "tipo": "Ad",
-   "academy": "https://www.academyfilms.com/pages/directors",
-   "por_director": 2,
-   "max_por_noche": 40,
-   "solo_actuales": true
-  },
-  {
-   "name": "Anonymous Content",
-   "tipo": "Ad",
-   "web_vimeo": "https://www.anonymouscontent.com/",
-   "solo_actuales": true
-  },
-  {
    "name": "Object & Animal",
    "web": "https://objectandanimal.com",
    "tipo": "Music video",
@@ -236,18 +222,6 @@
    "max_por_noche": 60,
    "tipo": "Ad",
    "requiere_fecha": true
-  },
-  {
-   "name": "The Drum — Ad of the day",
-   "web_lista": "https://www.thedrum.com/topics/ad-of-the-day",
-   "enlaces": "https://www\\.thedrum\\.com/news/[\\w\\-]*ad-of-the-day[\\w\\-]*",
-   "paginacion": "{base}/{n}",
-   "video": "solo",
-   "max": 20,
-   "max_paginas": 4,
-   "max_por_noche": 40,
-   "tipo": "Ad",
-   "pausa": 5
   },
   {
    "name": "Ads of the World — Print",
