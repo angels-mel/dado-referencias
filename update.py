@@ -2,7 +2,7 @@
 Sin claves ni APIs: solo feeds públicos de YouTube y Vimeo.
 Genera también report.json con cuántos vídeos aporta cada fuente."""
 import json, re, time, urllib.request, urllib.error, urllib.parse, xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 UA = {"User-Agent": "Mozilla/5.0 (dado-referencias; +https://github.com)", "Accept-Language": "en"}
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
@@ -478,7 +478,8 @@ def read_articles(url, src, words, check=False):
     base = url.rstrip("/")
     site, slug_cat = base.rsplit("/", 1)
     feed, tried = None, []
-    for cand in (f"{site}/category/{slug_cat}/feed/", f"{base}/feed/", f"{site}/feed/?category_name={slug_cat}"):
+    cands = [src["feed"]] if src.get("feed") else [f"{site}/category/{slug_cat}/feed/", f"{base}/feed/", f"{site}/feed/?category_name={slug_cat}"]
+    for cand in cands:
         try:
             txt = get(cand)
         except Exception as ex:
@@ -491,10 +492,14 @@ def read_articles(url, src, words, check=False):
     if not feed:
         raise RuntimeError("ningún feed con artículos: " + " | ".join(tried))
     os.makedirs("articles", exist_ok=True)
+    desde = src.get("desde", ARTICULOS_DESDE)
+    mx = src.get("max", ARTICULOS_MAX)
+    max_pag = src.get("max_paginas", ARTICULOS_MAX_PAGINAS)
+    completar_cap = 40
     known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("source") == src["name"]}
     total = len(known)
     out = []
-    for p in range(1, ARTICULOS_MAX_PAGINAS + 1):
+    for p in range(1, max_pag + 1):
         try:
             sep = "&" if "?" in feed else "?"
             xml = get(feed if p == 1 else f"{feed}{sep}paged={p}")
@@ -520,11 +525,23 @@ def read_articles(url, src, words, check=False):
                 date = ""
             if date:
                 oldest = min(oldest, date)
-            if date and date < ARTICULOS_DESDE:
+            if date and date < desde:
                 continue
             if not title or not link or link in known or excluded(title, words):
                 continue
-            html = tag("content:encoded") or tag("description")
+            html = tag("content:encoded") or tag("dc:content") or tag("description")
+            if src.get("completar") and len(re.sub(r"<[^>]+>", "", html)) < 1500:
+                # El feed solo trae un extracto: se abre la página y se coge el artículo entero
+                if completar_cap <= 0:
+                    continue   # hoy no caben más páginas: este artículo se guarda otra noche, entero
+                completar_cap -= 1
+                try:
+                    full = extract_article(get_html(link))
+                    if full and len(re.sub(r"<[^>]+>", "", full)) > len(re.sub(r"<[^>]+>", "", html)):
+                        html = full
+                except Exception:
+                    continue
+                time.sleep(2)
             slug = re.sub(r"[^\w\-]", "", link.rstrip("/").split("/")[-1])[:80] or str(abs(hash(link)))
             img = re.search(r'<img[^>]+src="([^"]+)"', html)
             json.dump({"title": title, "link": link, "date": date, "html": html},
@@ -536,11 +553,190 @@ def read_articles(url, src, words, check=False):
             new_here += 1
             total += 1
         # Paramos cuando ya tenemos lo de este año y al menos 50, o cuando una página no trae nada nuevo
-        if new_here == 0 and (p > 1 or total >= ARTICULOS_MAX):
+        if new_here == 0 and (p > 1 or total >= mx):
             break
-        if oldest < ARTICULOS_DESDE or total >= ARTICULOS_MAX:
+        if oldest < desde or total >= mx:
             break
         time.sleep(1.5)
+    return out
+
+# ---------- Páginas web sin feed (Creative Bloq, The Drum, Lemonado, Famous Campaigns…) ----------
+WEB_DIAG = {}
+
+def balanced(html, m):
+    tag = re.match(r"<(\w+)", m.group(0)).group(1)
+    depth = 0
+    for t in re.finditer(rf"<{tag}\b|</{tag}>", html[m.start():], re.I):
+        depth += 1 if t.group(0)[1] != "/" else -1
+        if depth == 0:
+            return html[m.start(): m.start() + t.end()]
+    return html[m.start():]
+
+def clean_for_reader(html):
+    html = re.sub(r"(?is)<!--.*?-->", "", html)
+    html = re.sub(r"(?is)<(script|style|noscript|form|nav|aside|footer|button|svg|template)\b[^>]*>.*?</\1>", "", html)
+    def lazy(m):
+        tag = m.group(0)
+        real = re.search(r'\sdata-(?:lazy-)?(?:src|original)=["\']([^"\']+)["\']', tag)
+        if real:
+            tag = re.sub(r'\ssrc=["\'][^"\']*["\']', "", tag, count=1)
+            tag = re.sub(r"^<(img|iframe)", lambda mm: f'<{mm.group(1)} src="{real.group(1)}"', tag, count=1)
+        return tag
+    return re.sub(r"(?is)<(?:img|iframe)\b[^>]*>", lazy, html)
+
+BODY_RE = re.compile(r'<(?:div|section|article)\b[^>]*(?:id|class)="(?:[^"]*(?:article-body|entry-content|post-content|article__body|body-content|post__content|article-content)[^"]*|entry)"[^>]*>', re.I)
+
+def extract_article(html):
+    for pat in (BODY_RE, re.compile(r"<article\b[^>]*>", re.I), re.compile(r"<main\b[^>]*>", re.I)):
+        m = pat.search(html)
+        if m:
+            body = clean_for_reader(balanced(html, m))
+            if len(re.sub(r"<[^>]+>", "", body).strip()) > 200:
+                return body
+    return ""
+
+def page_date(html):
+    for pat in (r'article:published_time["\'][^>]+content=["\']([\d\-]{10})', r'content=["\']([\d\-]{10})[^"\']*["\'][^>]+article:published_time',
+                r'"datePublished"\s*:\s*"([\d\-]{10})', r'<time[^>]+datetime=["\']([\d\-]{10})'):
+        m = re.search(pat, html)
+        if m:
+            return m.group(1)
+    return ""
+
+def clean_title(t):
+    t = unescape(t).strip()
+    t = re.sub(r"\s*[|•–-]\s*(The Drum|Creative Bloq|Famous Campaigns|Lemonado)[^|]*$", "", t, flags=re.I)
+    t = re.sub(r"\s+campaign:\s*every channel.*$", "", t, flags=re.I)
+    return re.sub(r"^Ad of the Day:\s*", "", t, flags=re.I).strip()
+
+def read_web(url, src, words, check=False):
+    """Lee páginas sin feed: de una lista saca los enlaces (los más nuevos primero), abre cada artículo y lo guarda
+    como artículo, o como vídeo de YouTube/Vimeo si lo trae (modo 'video': 'solo', 'si_hay' o 'no')."""
+    import os
+    from urllib.parse import urljoin
+    diag = WEB_DIAG.setdefault(src["name"], {"en_lista": 0, "abiertas": 0, "fallos": {}, "sin_texto": 0, "con_video": 0, "sin_video_descartadas": 0})
+    mode = src.get("video", "no")
+    os.makedirs("articles", exist_ok=True)
+    links = []
+    if src.get("enlaces"):
+        pat = re.compile(src["enlaces"])
+        for p in range(1, src.get("max_paginas", 3) + 1):
+            page = url if p == 1 else (src["paginacion"].format(base=url.rstrip("/"), n=p) if src.get("paginacion") else None)
+            if not page:
+                break
+            try:
+                html = get_html(page)
+            except Exception as ex:
+                if p == 1:
+                    raise
+                break
+            before = len(links)
+            for m in re.finditer(r'href=["\']([^"\']+)["\']', html):
+                u = urljoin(page, unescape(m.group(1))).split("#")[0].split("?")[0]
+                if pat.fullmatch(u) and u not in links:
+                    links.append(u)
+            if len(links) == before:
+                break
+            if src.get("max") and len(links) >= src["max"] * 2:
+                break
+            time.sleep(1.5)
+        # Listas secundarias (p. ej. los informes semanales de Lemonado), solo las de los últimos días que interesan
+        if src.get("sublistas") and links:
+            sub_pat = re.compile(src["sublistas"])
+            lim = (datetime.now(timezone.utc).date() - timedelta(days=src.get("dias_max", 90) + 7)).isoformat()
+            try:
+                first_html = get_html(url)
+            except Exception:
+                first_html = ""
+            subs = []
+            for m in re.finditer(r'href=["\']([^"\']+)["\']', first_html):
+                u = urljoin(url, unescape(m.group(1))).split("#")[0].split("?")[0]
+                d = re.search(r"\d{4}-\d{2}-\d{2}", u)
+                if sub_pat.fullmatch(u) and u not in subs and (not d or d.group(0) >= lim):
+                    subs.append(u)
+            diag["sublistas"] = len(subs)
+            for sub in subs:
+                try:
+                    sh = get_html(sub)
+                except Exception:
+                    continue
+                for m in re.finditer(r'href=["\']([^"\']+)["\']', sh):
+                    u = urljoin(sub, unescape(m.group(1))).split("#")[0].split("?")[0]
+                    if pat.fullmatch(u) and u not in links:
+                        links.append(u)
+                time.sleep(1.5)
+        if not links:
+            raise RuntimeError("la lista no muestra enlaces de artículos (¿bloqueo o cambio de la web?)")
+    else:
+        links = [url]
+    diag["en_lista"] = len(links)
+    known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("source") == src["name"]}
+    cap, opened, out, counted = src.get("max_por_noche", 40), 0, [], 0
+    tag = re.sub(r"\W+", "", src["name"])[:12].lower()
+    for link in links:
+        slug = re.sub(r"[^\w\-]", "", link.rstrip("/").split("/")[-1])[:80]
+        if src.get("max") and counted >= src["max"]:
+            break
+        if f"skip:{tag}:{slug}" in AOTW_STATE["skip"]:
+            continue
+        if link in known:
+            counted += 1
+            continue
+        if opened >= cap:
+            break
+        opened += 1
+        diag["abiertas"] += 1
+        try:
+            html = get_html(link)
+        except Exception as ex:
+            k = str(getattr(ex, "code", type(ex).__name__))
+            diag["fallos"][k] = diag["fallos"].get(k, 0) + 1
+            continue
+        finally:
+            time.sleep(src.get("pausa", 2))
+        title = clean_title(meta(html, "og:title") or (re.search(r"<title>(.*?)</title>", html, re.S) or [None, ""])[1])
+        if not title or excluded(title, words):
+            continue
+        date = page_date(html)
+        if date and date < src.get("desde", ""):
+            AOTW_STATE["skip"].add(f"skip:{tag}:{slug}")
+            continue
+        body = extract_article(html)
+        ids = None
+        if mode != "no":
+            # El vídeo principal: el de la imagen de la ficha (JSON-LD) y, si no, el primero que aparezca (iframe o marcador de vídeo)
+            ld = re.search(r'"image"\s*:\s*"https://i\.ytimg\.com/vi/([\w\-]{11})', html)
+            if ld:
+                ids = (ld.group(1), None, None)
+            else:
+                mm = VID_RE.search(html if mode == "solo" else (body or html))
+                ids = mm.groups() if mm else None
+        common = {"title": title, "views": None, "date": date, "source": src["name"], "page": link, "url": link}
+        if ids:
+            diag["con_video"] += 1
+            counted += 1
+            yt, vm1, vm2 = ids
+            if yt:
+                out.append({**common, "id": "yt:" + yt, "platform": "youtube", "vid": yt, "thumb": f"https://i.ytimg.com/vi/{yt}/hqdefault.jpg",
+                            "tipo": guess_tipo(title, src.get("tipo", "Ad"))})
+            else:
+                vid = vm1 or vm2
+                out.append({**common, "id": "vm:" + vid, "platform": "vimeo", "vid": vid, "thumb": "", "url": "https://vimeo.com/" + vid,
+                            "tipo": guess_tipo(title, src.get("tipo", "Ad"))})
+            continue
+        if mode == "solo":
+            diag["sin_video_descartadas"] += 1
+            AOTW_STATE["skip"].add(f"skip:{tag}:{slug}")
+            continue
+        if not body:
+            diag["sin_texto"] += 1
+            continue
+        img = re.search(r'<img[^>]+src="([^"]+)"', body)
+        counted += 1
+        json.dump({"title": title, "link": link, "date": date, "html": body},
+                  open(f"articles/{slug}.json", "w", encoding="utf-8"), ensure_ascii=False)
+        out.append({**common, "id": "art:" + slug, "platform": "article", "vid": f"articles/{slug}.json",
+                    "thumb": img.group(1) if img else meta(html, "og:image"), "tipo": src.get("tipo", "Article")})
     return out
 
 def main():
@@ -593,6 +789,8 @@ def main():
             sources_to_try = [("lowkey", read_lowkey, src["lowkey"], None)]
         if src.get("articulos"):
             sources_to_try = [("articulos", read_articles, src["articulos"], None)]
+        if src.get("web_lista"):
+            sources_to_try = [("web", read_web, src["web_lista"], None)]
         for kind, fn, explicit, disc in sources_to_try:
             # Orden de prueba: canal indicado a mano, el encontrado en su web y, si no, nombres probables.
             cands = []
@@ -601,7 +799,7 @@ def main():
             if disc:
                 cands.append((disc, True))
             # En YouTube no se adivinan nombres: cualquiera puede tener @mjz o @stinkfilms
-            if not explicit and kind == "vimeo" and not src.get("rss") and not src.get("aotw") and not src.get("lowkey") and not src.get("articulos"):
+            if not explicit and kind == "vimeo" and not src.get("rss") and not src.get("aotw") and not src.get("lowkey") and not src.get("articulos") and not src.get("web_lista"):
                 for g in slug_guesses(src["name"]):
                     cands.append((g if kind == "vimeo" else "@" + g, True))
             for ref, check in cands:
@@ -637,6 +835,8 @@ def main():
             v["added"] = old.get("added") or datetime.now(timezone.utc).strftime("%Y-%m-%d")
             catalog[v["id"]] = v
         entry["total"] = sum(1 for v in catalog.values() if v["source"] == src["name"])
+        if src["name"] in WEB_DIAG:
+            entry["diagnostico"] = WEB_DIAG[src["name"]]
         report.append(entry)
     # Quita vídeos borrados, privados o que no se pueden incrustar (comprobación oEmbed, sin clave)
     removed = 0
@@ -678,18 +878,27 @@ def main():
                           key=lambda k: catalog[k].get("date") or "", reverse=True)
             for k in keys[src["max"]:]:
                 del catalog[k]
+    # Fuentes con "dias_max": solo lo de los últimos N días (fecha de la página o, si no tiene, la de cuando se añadió)
+    for src in cfg["sources"]:
+        if src.get("dias_max"):
+            lim = (today - timedelta(days=src["dias_max"])).isoformat()
+            for k in [k for k, v in catalog.items() if v.get("source") == src["name"] and (v.get("date") or v.get("added") or "9999") < lim]:
+                del catalog[k]
     # Artículos: solo los más recientes de cada fuente, y se borran los ficheros que ya no se usan
     import os
+    lim_src = {x["name"]: (x.get("max", ARTICULOS_MAX if x.get("articulos") else 10**6),
+                           x.get("desde", ARTICULOS_DESDE if x.get("articulos") else "")) for x in cfg["sources"]}
     by_src = {}
     for k, v in catalog.items():
         if v.get("platform") == "article":
             by_src.setdefault(v["source"], []).append(k)
-    for keys in by_src.values():
-        # Se guardan los 30 más recientes de 2026 en adelante; si no llegan nuevos, no se borra ninguno
+    for name, keys in by_src.items():
+        # Se guardan los N más recientes (desde la fecha de la fuente); si no llegan nuevos, no se borra ninguno
+        mx, desde = lim_src.get(name, (ARTICULOS_MAX, ARTICULOS_DESDE))
         keys.sort(key=lambda k: catalog[k].get("date") or "", reverse=True)
         for i, k in enumerate(keys):
             d = catalog[k].get("date") or ""
-            if i >= ARTICULOS_MAX or (d and d < ARTICULOS_DESDE):
+            if i >= mx or (d and d < desde):
                 del catalog[k]
     if os.path.isdir("articles"):
         keep = {v["vid"] for v in catalog.values() if v.get("platform") == "article"}

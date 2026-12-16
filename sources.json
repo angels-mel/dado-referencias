@@ -1,261 +1,357 @@
 {
-  "_info": "Dice sources. Each source can have 'vimeo' (user or channel), 'youtube' (@handle or UC... channel ID) or 'web' (the nightly task looks there for its Vimeo/YouTube links). 'tipo' is the default type of its videos. 'bloquear' lists channels that will never be used (platform:channel). 'rss' is a website feed: the first YouTube/Vimeo video of each article is used. 'requiere' keeps only titles containing one of those words.",
-  "sources": [
-    {
-      "name": "Vimeo Staff Picks",
-      "vimeo": "channels/staffpicks",
-      "tipo": "Mixed"
-    },
-    {
-      "name": "Smuggler",
-      "web": "https://smugglersite.com",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Somesuch",
-      "web": "https://somesuch.co",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Park Pictures",
-      "web": "https://parkpictures.com",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Academy Films",
-      "web": "https://academyfilms.com",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Blink",
-      "web": "https://blinkprods.com",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Anonymous Content",
-      "web": "https://anonymouscontent.com",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Object & Animal",
-      "web": "https://objectandanimal.com",
-      "tipo": "Music video",
-      "vimeo": "user84900556"
-    },
-    {
-      "name": "Pulse Films",
-      "web": "https://pulsefilms.com",
-      "tipo": "Music video"
-    },
-    {
-      "name": "Prettybird",
-      "web": "https://prettybird.co",
-      "tipo": "Music video"
-    },
-    {
-      "name": "Stink Films",
-      "web": "https://stinkfilms.com",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Riff Raff Films",
-      "web": "https://riffrafffilms.tv",
-      "tipo": "Ad",
-      "vimeo": "riffrafffilms"
-    },
-    {
-      "name": "MJZ",
-      "web": "https://mjz.com",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Landia",
-      "web": "https://landia.com",
-      "tipo": "Ad",
-      "youtube": "@landiatv"
-    },
-    {
-      "name": "Campaign Brief",
-      "vimeo": "campaignbrief",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Motionographer",
-      "vimeo": "channels/motionographer",
-      "tipo": "Motion"
-    },
-    {
-      "name": "Musicollector",
-      "vimeo": "channels/musicollector",
-      "tipo": "Music video"
-    },
-    {
-      "name": "Videoclip Italia",
-      "vimeo": "channels/videoclipit",
-      "tipo": "Music video"
-    },
-    {
-      "name": "Wine After Coffee",
-      "vimeo": "channels/wineaftercoffee",
-      "tipo": "Motion"
-    },
-    {
-      "name": "NOWNESS",
-      "vimeo": "nowness",
-      "youtube": "@NOWNESS",
-      "tipo": "Fashion film"
-    },
-    {
-      "name": "Short of the Week",
-      "youtube": "@shortoftheweek",
-      "tipo": "Short film"
-    },
-    {
-      "name": "Aeon Video",
-      "vimeo": "channels/893369",
-      "tipo": "Documentary",
-      "youtube": "@aeonvideo"
-    },
-    {
-      "name": "The New Yorker Documentary",
-      "youtube": "@NewYorker",
-      "requiere": [
-        "documentary"
-      ],
-      "tipo": "Documentary"
-    },
-    {
-      "name": "Field of Vision",
-      "vimeo": "fieldofvision",
-      "tipo": "Documentary",
-      "youtube": "@fieldofvisionfilms"
-    },
-    {
-      "name": "Vimeo Documentary Film channel",
-      "vimeo": "channels/documentaryfilm",
-      "tipo": "Documentary"
-    },
-    {
-      "name": "Sundance Film Festival Shorts",
-      "vimeo": "channels/sundanceshorts",
-      "tipo": "Short film"
-    },
-    {
-      "name": "Short of the Week (web)",
-      "rss": "https://www.shortoftheweek.com/feed/",
-      "tipo": "Short film"
-    },
-    {
-      "name": "Ads of the World — Admin's Choice",
-      "aotw": "https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Lowkey",
-      "lowkey": "https://lowkey.so/",
-      "tipo": "Product video"
-    },
-    {
-      "name": "Campaigns of the World — Film & Video",
-      "articulos": "https://campaignsoftheworld.com/film-and-video/",
-      "tipo": "Ad"
-    },
-    {
-      "name": "Campaigns of the World — OOH",
-      "articulos": "https://campaignsoftheworld.com/ooh-campaigns/",
-      "tipo": "Print / OOH"
-    },
-    {
-      "name": "Campaigns of the World — Digital",
-      "articulos": "https://campaignsoftheworld.com/digital-campaigns/",
-      "tipo": "Digital"
-    },
-    {
-      "name": "Campaigns of the World — Tech",
-      "articulos": "https://campaignsoftheworld.com/tech-innovations/",
-      "tipo": "Tech"
-    },
-    {
-      "name": "Campaigns of the World — News",
-      "articulos": "https://campaignsoftheworld.com/news/",
-      "tipo": "News"
-    },
-    {
-      "name": "Ads of the World — Print (professional)",
-      "aotw": "https://www.adsoftheworld.com/medium_types/print",
-      "tipo": "Print / OOH",
-      "max": 50,
-      "max_paginas": 6,
-      "max_por_noche": 60,
-      "solo_profesional": true
-    },
-    {
-      "name": "Ads of the World — Print (student)",
-      "aotw": "https://www.adsoftheworld.com/medium_types/print",
-      "tipo": "Print / OOH",
-      "max": 50,
-      "max_paginas": 6,
-      "max_por_noche": 60,
-      "solo_estudiante": true
-    }
-  ],
-  "excluir_palabras": [
-    "interview",
-    "entrevista",
-    "podcast",
-    "panel",
-    "talk",
-    "webinar",
-    "livestream",
-    "live stream",
-    "en directo",
-    "q&a",
-    "showreel",
-    "reel",
-    "masterclass",
-    "keynote",
-    "awards show",
-    "ceremony",
-    "gala",
-    "making of",
-    "behind the scenes",
-    "bts",
-    "teaser trailer",
-    "unboxing",
-    "tutorial",
-    "in conversation",
-    "conversation with",
-    "discusses",
-    "talks about",
-    "breaks down",
-    "explains",
-    "director's commentary",
-    "commentary",
-    "on set with",
-    "festival recap",
-    "q & a"
-  ],
-  "bloquear": [
-    "vimeo:iconoclast",
-    "vimeo:primo",
-    "youtube:@primofilms",
-    "vimeo:agosto",
-    "youtube:@agosto",
-    "vimeo:rebolucion",
-    "youtube:@rebolucion",
-    "youtube:@iconoclastproductions",
-    "youtube:@directorsnotes",
-    "youtube:@biscuitfilmworks",
-    "youtube:@blinkproductions",
-    "youtube:@mjz",
-    "youtube:@prettybird",
-    "youtube:@pulsefilms",
-    "youtube:@smugglerfilms",
-    "youtube:@stinkfilms",
-    "vimeo:partizanproduction",
-    "vimeo:directorsnotes"
-  ],
-  "bloquear_videos": [
-    "vm:335360810"
-  ]
+ "_info": "Dice sources. Each source can have 'vimeo' (user or channel), 'youtube' (@handle or UC... channel ID) or 'web' (the nightly task looks there for its Vimeo/YouTube links). 'tipo' is the default type of its videos. 'bloquear' lists channels that will never be used (platform:channel). 'rss' is a website feed: the first YouTube/Vimeo video of each article is used. 'requiere' keeps only titles containing one of those words.",
+ "sources": [
+  {
+   "name": "Vimeo Staff Picks",
+   "vimeo": "channels/staffpicks",
+   "tipo": "Mixed"
+  },
+  {
+   "name": "Smuggler",
+   "web": "https://smugglersite.com",
+   "tipo": "Ad"
+  },
+  {
+   "name": "Somesuch",
+   "web": "https://somesuch.co",
+   "tipo": "Ad"
+  },
+  {
+   "name": "Park Pictures",
+   "web": "https://parkpictures.com",
+   "tipo": "Ad"
+  },
+  {
+   "name": "Academy Films",
+   "web": "https://academyfilms.com",
+   "tipo": "Ad"
+  },
+  {
+   "name": "Blink",
+   "web": "https://blinkprods.com",
+   "tipo": "Ad"
+  },
+  {
+   "name": "Anonymous Content",
+   "web": "https://anonymouscontent.com",
+   "tipo": "Ad"
+  },
+  {
+   "name": "Object & Animal",
+   "web": "https://objectandanimal.com",
+   "tipo": "Music video",
+   "vimeo": "user84900556"
+  },
+  {
+   "name": "Pulse Films",
+   "web": "https://pulsefilms.com",
+   "tipo": "Music video"
+  },
+  {
+   "name": "Prettybird",
+   "web": "https://prettybird.co",
+   "tipo": "Music video"
+  },
+  {
+   "name": "Stink Films",
+   "web": "https://stinkfilms.com",
+   "tipo": "Ad"
+  },
+  {
+   "name": "Riff Raff Films",
+   "web": "https://riffrafffilms.tv",
+   "tipo": "Ad",
+   "vimeo": "riffrafffilms"
+  },
+  {
+   "name": "MJZ",
+   "web": "https://mjz.com",
+   "tipo": "Ad"
+  },
+  {
+   "name": "Landia",
+   "web": "https://landia.com",
+   "tipo": "Ad",
+   "youtube": "@landiatv"
+  },
+  {
+   "name": "Campaign Brief",
+   "vimeo": "campaignbrief",
+   "tipo": "Ad"
+  },
+  {
+   "name": "Motionographer",
+   "vimeo": "channels/motionographer",
+   "tipo": "Motion"
+  },
+  {
+   "name": "Musicollector",
+   "vimeo": "channels/musicollector",
+   "tipo": "Music video"
+  },
+  {
+   "name": "Videoclip Italia",
+   "vimeo": "channels/videoclipit",
+   "tipo": "Music video"
+  },
+  {
+   "name": "Wine After Coffee",
+   "vimeo": "channels/wineaftercoffee",
+   "tipo": "Motion"
+  },
+  {
+   "name": "NOWNESS",
+   "vimeo": "nowness",
+   "youtube": "@NOWNESS",
+   "tipo": "Fashion film"
+  },
+  {
+   "name": "Short of the Week",
+   "youtube": "@shortoftheweek",
+   "tipo": "Short film"
+  },
+  {
+   "name": "Aeon Video",
+   "vimeo": "channels/893369",
+   "tipo": "Documentary",
+   "youtube": "@aeonvideo"
+  },
+  {
+   "name": "The New Yorker Documentary",
+   "youtube": "@NewYorker",
+   "requiere": [
+    "documentary"
+   ],
+   "tipo": "Documentary"
+  },
+  {
+   "name": "Field of Vision",
+   "vimeo": "fieldofvision",
+   "tipo": "Documentary",
+   "youtube": "@fieldofvisionfilms"
+  },
+  {
+   "name": "Vimeo Documentary Film channel",
+   "vimeo": "channels/documentaryfilm",
+   "tipo": "Documentary"
+  },
+  {
+   "name": "Sundance Film Festival Shorts",
+   "vimeo": "channels/sundanceshorts",
+   "tipo": "Short film"
+  },
+  {
+   "name": "Short of the Week (web)",
+   "rss": "https://www.shortoftheweek.com/feed/",
+   "tipo": "Short film"
+  },
+  {
+   "name": "Ads of the World — Admin's Choice",
+   "aotw": "https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+   "tipo": "Ad"
+  },
+  {
+   "name": "Lowkey",
+   "lowkey": "https://lowkey.so/",
+   "tipo": "Product video"
+  },
+  {
+   "name": "Campaigns of the World — Film & Video",
+   "articulos": "https://campaignsoftheworld.com/film-and-video/",
+   "tipo": "Ad"
+  },
+  {
+   "name": "Campaigns of the World — OOH",
+   "articulos": "https://campaignsoftheworld.com/ooh-campaigns/",
+   "tipo": "Print / OOH"
+  },
+  {
+   "name": "Campaigns of the World — Digital",
+   "articulos": "https://campaignsoftheworld.com/digital-campaigns/",
+   "tipo": "Digital"
+  },
+  {
+   "name": "Campaigns of the World — Tech",
+   "articulos": "https://campaignsoftheworld.com/tech-innovations/",
+   "tipo": "Tech"
+  },
+  {
+   "name": "Campaigns of the World — News",
+   "articulos": "https://campaignsoftheworld.com/news/",
+   "tipo": "News"
+  },
+  {
+   "name": "Ads of the World — Print (professional)",
+   "aotw": "https://www.adsoftheworld.com/medium_types/print",
+   "tipo": "Print / OOH",
+   "max": 50,
+   "max_paginas": 6,
+   "max_por_noche": 60,
+   "solo_profesional": true
+  },
+  {
+   "name": "Ads of the World — Print (student)",
+   "aotw": "https://www.adsoftheworld.com/medium_types/print",
+   "tipo": "Print / OOH",
+   "max": 50,
+   "max_paginas": 6,
+   "max_por_noche": 60,
+   "solo_estudiante": true
+  },
+  {
+   "name": "Campaigns of the World — Print",
+   "articulos": "https://campaignsoftheworld.com/creative-print-ads/",
+   "tipo": "Print / OOH",
+   "desde": "2026-01-01",
+   "max": 2000,
+   "max_paginas": 60
+  },
+  {
+   "name": "Creative Bloq — AI",
+   "max": 30,
+   "max_paginas": 1,
+   "tipo": "Article",
+   "articulos": "https://www.creativebloq.com/ai",
+   "feed": "https://www.creativebloq.com/feeds/tag/ai"
+  },
+  {
+   "name": "Creative Bloq — Advertising",
+   "max": 20,
+   "max_paginas": 1,
+   "tipo": "Article",
+   "max_por_noche": 40,
+   "articulos": "https://www.creativebloq.com/design/graphic-design/branding/advertising",
+   "feed": "https://www.creativebloq.com/feeds/tag/advertising"
+  },
+  {
+   "name": "Famous Campaigns — 60 best of 2026",
+   "web_lista": "https://www.famouscampaigns.com/2026/12/the-60-best-brand-campaigns-of-2026/",
+   "tipo": "Article"
+  },
+  {
+   "name": "Famous Campaigns — Behind-The-Campaign",
+   "articulos": "https://www.famouscampaigns.com/category/behind-the-campaign/",
+   "tipo": "Article",
+   "max": 15,
+   "desde": "2026-01-01",
+   "completar": true,
+   "max_paginas": 4
+  },
+  {
+   "name": "Famous Campaigns — Design",
+   "articulos": "https://www.famouscampaigns.com/category/design/",
+   "tipo": "Article",
+   "max": 20,
+   "desde": "2026-01-01",
+   "completar": true,
+   "max_paginas": 4
+  },
+  {
+   "name": "Famous Campaigns — OOH",
+   "articulos": "https://www.famouscampaigns.com/category/ooh/",
+   "tipo": "Article",
+   "max": 15,
+   "desde": "2026-01-01",
+   "completar": true,
+   "max_paginas": 4
+  },
+  {
+   "name": "Famous Campaigns — Tech",
+   "articulos": "https://www.famouscampaigns.com/category/tech/",
+   "tipo": "Article",
+   "max": 15,
+   "desde": "2026-01-01",
+   "completar": true,
+   "max_paginas": 4
+  },
+  {
+   "name": "Famous Campaigns — Products",
+   "articulos": "https://www.famouscampaigns.com/category/products/",
+   "tipo": "Article",
+   "max": 10,
+   "desde": "2026-01-01",
+   "completar": true,
+   "max_paginas": 4
+  },
+  {
+   "name": "Lemonado — Weekly campaigns",
+   "web_lista": "https://lemonado.io/campaigns/weekly",
+   "enlaces": "https://lemonado\\.io/campaigns/(?!weekly)[\\w\\-]+",
+   "video": "si_hay",
+   "dias_max": 92,
+   "max_por_noche": 60,
+   "tipo": "Ad",
+   "sublistas": "https://lemonado\\.io/campaigns/weekly/\\d{4}-\\d{2}-\\d{2}"
+  },
+  {
+   "name": "The Drum — Ad of the day",
+   "web_lista": "https://www.thedrum.com/topics/ad-of-the-day",
+   "enlaces": "https://www\\.thedrum\\.com/news/[\\w\\-]*ad-of-the-day[\\w\\-]*",
+   "paginacion": "{base}/{n}",
+   "video": "solo",
+   "max": 20,
+   "max_paginas": 4,
+   "max_por_noche": 40,
+   "tipo": "Ad"
+  }
+ ],
+ "excluir_palabras": [
+  "interview",
+  "entrevista",
+  "podcast",
+  "panel",
+  "talk",
+  "webinar",
+  "livestream",
+  "live stream",
+  "en directo",
+  "q&a",
+  "showreel",
+  "reel",
+  "masterclass",
+  "keynote",
+  "awards show",
+  "ceremony",
+  "gala",
+  "making of",
+  "behind the scenes",
+  "bts",
+  "teaser trailer",
+  "unboxing",
+  "tutorial",
+  "in conversation",
+  "conversation with",
+  "discusses",
+  "talks about",
+  "breaks down",
+  "explains",
+  "director's commentary",
+  "commentary",
+  "on set with",
+  "festival recap",
+  "q & a"
+ ],
+ "bloquear": [
+  "vimeo:iconoclast",
+  "vimeo:primo",
+  "youtube:@primofilms",
+  "vimeo:agosto",
+  "youtube:@agosto",
+  "vimeo:rebolucion",
+  "youtube:@rebolucion",
+  "youtube:@iconoclastproductions",
+  "youtube:@directorsnotes",
+  "youtube:@biscuitfilmworks",
+  "youtube:@blinkproductions",
+  "youtube:@mjz",
+  "youtube:@prettybird",
+  "youtube:@pulsefilms",
+  "youtube:@smugglerfilms",
+  "youtube:@stinkfilms",
+  "vimeo:partizanproduction",
+  "vimeo:directorsnotes"
+ ],
+ "bloquear_videos": [
+  "vm:335360810"
+ ]
 }
