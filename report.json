@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-16T18:41+00:00",
+ "actualizado": "2026-12-16T19:20+00:00",
  "carga_completa": false,
  "total_videos": 1260,
  "retirados_no_reproducibles": 0,
@@ -216,7 +216,7 @@
    "total": 30,
    "canales": [],
    "errores": [
-    "articulos https://campaignsoftheworld.com/film-and-video/: <urlopen error timed out>",
+    "articulos https://campaignsoftheworld.com/film-and-video/: ningún feed con artículos: https://campaignsoftheworld.com/category/film-and-video/feed/ → URLError | https://campaignsoftheworld.com/film-and-video/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=film-and-video → URLError",
     "no se encontró canal de Vimeo ni de YouTube"
    ]
   },
@@ -226,7 +226,7 @@
    "total": 18,
    "canales": [],
    "errores": [
-    "articulos https://campaignsoftheworld.com/ooh-campaigns/: <urlopen error timed out>",
+    "articulos https://campaignsoftheworld.com/ooh-campaigns/: ningún feed con artículos: https://campaignsoftheworld.com/category/ooh-campaigns/feed/ → URLError | https://campaignsoftheworld.com/ooh-campaigns/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=ooh-campaigns → URLError",
     "no se encontró canal de Vimeo ni de YouTube"
    ]
   },
@@ -234,10 +234,11 @@
    "fuente": "Campaigns of the World — Digital",
    "nuevos": 0,
    "total": 11,
-   "canales": [
-    "articulos: https://campaignsoftheworld.com/digital-campaigns/"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "articulos https://campaignsoftheworld.com/digital-campaigns/: <urlopen error timed out>",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Campaigns of the World — Tech",
@@ -245,7 +246,7 @@
    "total": 6,
    "canales": [],
    "errores": [
-    "articulos https://campaignsoftheworld.com/tech-innovations/: <urlopen error timed out>",
+    "articulos https://campaignsoftheworld.com/tech-innovations/: ningún feed con artículos: https://campaignsoftheworld.com/category/tech-innovations/feed/ → URLError | https://campaignsoftheworld.com/tech-innovations/feed/ → sin artículos (<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmln) | https://campaignsoftheworld.com/feed/?category_name=tech-innovations → URLError",
     "no se encontró canal de Vimeo ni de YouTube"
    ]
   },
@@ -255,7 +256,7 @@
    "total": 30,
    "canales": [],
    "errores": [
-    "articulos https://campaignsoftheworld.com/news/: <urlopen error timed out>",
+    "articulos https://campaignsoftheworld.com/news/: ningún feed con artículos: https://campaignsoftheworld.com/category/news/feed/ → URLError | https://campaignsoftheworld.com/news/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=news → URLError",
     "no se encontró canal de Vimeo ni de YouTube"
    ]
   },
