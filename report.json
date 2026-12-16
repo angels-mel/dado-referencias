@@ -1,21 +1,21 @@
 {
- "actualizado": "2026-12-16T18:07+00:00",
- "carga_completa": true,
+ "actualizado": "2026-12-16T18:41+00:00",
+ "carga_completa": false,
  "total_videos": 1260,
- "retirados_no_reproducibles": 4,
+ "retirados_no_reproducibles": 0,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 2,
   "campanas_en_lista": 767,
-  "abiertas": 160,
+  "abiertas": 68,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "beard-daddies",
+   "campana": "precise-powerful-dangerous",
    "imagenes": 3,
    "relacionadas_descartadas": 24,
-   "descripcion_caracteres": 412,
-   "creditos": 12,
-   "medio": "Print"
+   "descripcion_caracteres": 119,
+   "creditos": 3,
+   "medio": ""
   }
  },
  "ultima_revision_completa": "2026-12-15",
@@ -148,7 +148,7 @@
   },
   {
    "fuente": "The New Yorker Documentary",
-   "nuevos": 15,
+   "nuevos": 0,
    "total": 15,
    "canales": [
     "youtube: PLo1TdazaYsoqgl-fZazjP3p0rumQlX5mL"
@@ -194,7 +194,7 @@
   },
   {
    "fuente": "Ads of the World — Admin's Choice",
-   "nuevos": 85,
+   "nuevos": 0,
    "total": 588,
    "canales": [
     "aotw: https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection"
@@ -212,21 +212,23 @@
   },
   {
    "fuente": "Campaigns of the World — Film & Video",
-   "nuevos": 1,
-   "total": 31,
-   "canales": [
-    "articulos: https://campaignsoftheworld.com/film-and-video/"
-   ],
-   "errores": []
+   "nuevos": 0,
+   "total": 30,
+   "canales": [],
+   "errores": [
+    "articulos https://campaignsoftheworld.com/film-and-video/: <urlopen error timed out>",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Campaigns of the World — OOH",
    "nuevos": 0,
    "total": 18,
-   "canales": [
-    "articulos: https://campaignsoftheworld.com/ooh-campaigns/"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "articulos https://campaignsoftheworld.com/ooh-campaigns/: <urlopen error timed out>",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Campaigns of the World — Digital",
@@ -241,32 +243,35 @@
    "fuente": "Campaigns of the World — Tech",
    "nuevos": 0,
    "total": 6,
-   "canales": [
-    "articulos: https://campaignsoftheworld.com/tech-innovations/"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "articulos https://campaignsoftheworld.com/tech-innovations/: <urlopen error timed out>",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Campaigns of the World — News",
    "nuevos": 0,
    "total": 30,
-   "canales": [
-    "articulos: https://campaignsoftheworld.com/news/"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "articulos https://campaignsoftheworld.com/news/: <urlopen error timed out>",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Campaigns of the World — Print",
    "nuevos": 0,
    "total": 19,
-   "canales": [
-    "articulos: https://campaignsoftheworld.com/creative-print-ads/"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "articulos https://campaignsoftheworld.com/creative-print-ads/: <urlopen error timed out>",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Creative Bloq — AI",
-   "nuevos": 22,
+   "nuevos": 0,
    "total": 22,
    "canales": [
     "web: https://www.creativebloq.com/ai"
@@ -274,7 +279,7 @@
    "errores": [],
    "diagnostico": {
     "en_lista": 22,
-    "abiertas": 22,
+    "abiertas": 0,
     "fallos": {},
     "sin_texto": 0,
     "con_video": 0,
@@ -288,7 +293,7 @@
   },
   {
    "fuente": "Creative Bloq — Advertising",
-   "nuevos": 20,
+   "nuevos": 0,
    "total": 20,
    "canales": [
     "web: https://www.creativebloq.com/design/graphic-design/branding/advertising"
@@ -296,7 +301,7 @@
    "errores": [],
    "diagnostico": {
     "en_lista": 24,
-    "abiertas": 20,
+    "abiertas": 0,
     "fallos": {},
     "sin_texto": 0,
     "con_video": 0,
@@ -327,8 +332,8 @@
   },
   {
    "fuente": "Famous Campaigns — Behind-The-Campaign",
-   "nuevos": 12,
-   "total": 19,
+   "nuevos": 0,
+   "total": 15,
    "canales": [
     "articulos: https://www.famouscampaigns.com/category/behind-the-campaign/"
    ],
@@ -336,7 +341,7 @@
   },
   {
    "fuente": "Famous Campaigns — Design",
-   "nuevos": 6,
+   "nuevos": 0,
    "total": 20,
    "canales": [
     "articulos: https://www.famouscampaigns.com/category/design/"
@@ -346,7 +351,7 @@
   {
    "fuente": "Famous Campaigns — OOH",
    "nuevos": 0,
-   "total": 16,
+   "total": 15,
    "canales": [
     "articulos: https://www.famouscampaigns.com/category/ooh/"
    ],
@@ -372,7 +377,7 @@
   },
   {
    "fuente": "Lemonado — Weekly campaigns",
-   "nuevos": 4,
+   "nuevos": 0,
    "total": 26,
    "canales": [
     "web: https://lemonado.io/campaigns/weekly"
@@ -380,23 +385,22 @@
    "errores": [],
    "diagnostico": {
     "en_lista": 49,
-    "abiertas": 28,
+    "abiertas": 0,
     "fallos": {},
     "sin_texto": 0,
-    "con_video": 4,
+    "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 304293,
+     "caracteres": 304336,
      "titulo": "Recent marketing campaigns, updated weekly | Lemonado",
      "enlaces_news": 0
-    },
-    "sin_fecha_descartadas": 24
+    }
    }
   },
   {
    "fuente": "Ads of the World — Print",
-   "nuevos": 20,
-   "total": 70,
+   "nuevos": 9,
+   "total": 59,
    "canales": [
     "aotw: https://www.adsoftheworld.com/medium_types/print"
    ],
