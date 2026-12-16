@@ -1,0 +1,25 @@
+name: Prueba de páginas nuevas
+
+on:
+  workflow_dispatch:        # solo a mano; no toca el catálogo
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probar las páginas
+        run: python probe.py
+      - name: Guardar el resultado
+        run: |
+          git config user.name "dado-bot"
+          git config user.email "dado-bot@users.noreply.github.com"
+          git add probe.json
+          git diff --staged --quiet || git commit -m "Resultado de la prueba"
+          git push
