@@ -15,6 +15,34 @@
   "added": "2026-12-16"
  },
  {
+  "id": "vm:1245173808",
+  "platform": "vimeo",
+  "vid": "1245173808",
+  "title": "JERHY",
+  "url": "https://vimeo.com/1245173808",
+  "thumb": "https://i.vimeocdn.com/video/2224152503-6a314de53acd4a250d6ec0c8b9f81a63a893a34c94d5378bb4f7e4db4e5d85c6-d_960?region=us",
+  "views": null,
+  "date": "2026-12-16",
+  "source": "Vimeo Staff Picks",
+  "tipo": "Mixed",
+  "channel": "vimeo:channels/staffpicks",
+  "added": "2026-12-16"
+ },
+ {
+  "id": "yt:fEASPVwqtOE",
+  "platform": "youtube",
+  "vid": "fEASPVwqtOE",
+  "title": "An artist's incredible biospheres echo Earth's fragility | Like Aliens",
+  "url": "https://www.youtube.com/watch?v=fEASPVwqtOE",
+  "thumb": "https://i3.ytimg.com/vi/fEASPVwqtOE/hqdefault.jpg",
+  "views": 11,
+  "date": "2026-12-16",
+  "source": "Aeon Video",
+  "tipo": "Documentary",
+  "channel": "youtube:@aeonvideo",
+  "added": "2026-12-16"
+ },
+ {
   "id": "vm:1252521403",
   "platform": "vimeo",
   "vid": "1252521403",
@@ -233,7 +261,7 @@
   "title": "Sam Nicklin explores procrastination and office discomfort through movement and ‘90s office toys",
   "url": "https://www.youtube.com/watch?v=X-dSGTKUqt8",
   "thumb": "https://i1.ytimg.com/vi/X-dSGTKUqt8/hqdefault.jpg",
-  "views": 6903,
+  "views": 6945,
   "date": "2026-12-14",
   "source": "NOWNESS",
   "tipo": "Fashion film",
@@ -247,7 +275,7 @@
   "title": "Hjartat (The Heart) | Practical FX Short Film About Love",
   "url": "https://www.youtube.com/watch?v=P1ijO9tqTB0",
   "thumb": "https://i1.ytimg.com/vi/P1ijO9tqTB0/hqdefault.jpg",
-  "views": 16846,
+  "views": 17154,
   "date": "2026-12-14",
   "source": "Short of the Week",
   "tipo": "Short film",
@@ -457,7 +485,7 @@
   "title": "Inside a Himalayan monastery where work and prayer become one | Ani",
   "url": "https://www.youtube.com/watch?v=zmXG9tg_vU0",
   "thumb": "https://i3.ytimg.com/vi/zmXG9tg_vU0/hqdefault.jpg",
-  "views": 31327,
+  "views": 31371,
   "date": "2026-12-10",
   "source": "Aeon Video",
   "tipo": "Documentary",
@@ -626,7 +654,7 @@
   "title": "Turkish architect Koray Duman studies lived space from an NYC apartment to a vast Doha installation",
   "url": "https://www.youtube.com/watch?v=VFcW60lAHpw",
   "thumb": "https://i3.ytimg.com/vi/VFcW60lAHpw/hqdefault.jpg",
-  "views": 20051,
+  "views": 20045,
   "date": "2026-12-07",
   "source": "NOWNESS",
   "tipo": "Fashion film",
@@ -640,7 +668,7 @@
   "title": "IDOLS / 아이돌스 | A K-pop Thriller Short Film / 케이팝 스릴러 단편",
   "url": "https://www.youtube.com/watch?v=uXJRdtsBmqg",
   "thumb": "https://i2.ytimg.com/vi/uXJRdtsBmqg/hqdefault.jpg",
-  "views": 42557,
+  "views": 42594,
   "date": "2026-12-07",
   "source": "Short of the Week",
   "tipo": "Short film",
@@ -696,7 +724,7 @@
   "title": "Director Jordan Robson & Haider Ackermann explore the intimacy of the gay dark room through movement",
   "url": "https://www.youtube.com/watch?v=6QcFUk7ZRaA",
   "thumb": "https://i3.ytimg.com/vi/6QcFUk7ZRaA/hqdefault.jpg",
-  "views": 7353,
+  "views": 7346,
   "date": "2026-12-04",
   "source": "NOWNESS",
   "tipo": "Fashion film",
@@ -710,7 +738,7 @@
   "title": "Blondi | BAFTA-Longlisted Short Film about Hitler's Dog",
   "url": "https://www.youtube.com/watch?v=KZqCSUkyAAs",
   "thumb": "https://i4.ytimg.com/vi/KZqCSUkyAAs/hqdefault.jpg",
-  "views": 15268,
+  "views": 15308,
   "date": "2026-12-03",
   "source": "Short of the Week",
   "tipo": "Short film",
@@ -882,13 +910,1527 @@
   "added": "2026-12-16"
  },
  {
+  "title": "Feeding America: No Medical Degree Necessary",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/no-medical-degree-necessary",
+  "leida": 3,
+  "id": "img:no-medical-degree-necessary",
+  "platform": "image",
+  "vid": "no-medical-degree-necessary",
+  "url": "https://www.adsoftheworld.com/campaigns/no-medical-degree-necessary",
+  "thumb": "https://image.adsoftheworld.com/7n8w75af1w8zlwvi5dhxr0u6ttqb",
+  "img": "https://image.adsoftheworld.com/7n8w75af1w8zlwvi5dhxr0u6ttqb",
+  "imgs": [
+   "https://image.adsoftheworld.com/7n8w75af1w8zlwvi5dhxr0u6ttqb",
+   "https://image.adsoftheworld.com/4plgfedmb0jt7k6vm7c53ztsxupj",
+   "https://image.adsoftheworld.com/1xdy23jg1sr5z8onuopdhnng7cvs"
+  ],
+  "desc": "Insight: People think they need to be in the medical field in order to save lives.\n\nBig Idea: Saving lives doesn’t just happen with medicine.",
+  "credits": [
+   [
+    "Advertising Agency (School)",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Copywriter",
+    "Gabriella Waltos"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Lazybones: Said No One Ever",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/said-no-one-ever",
+  "leida": 3,
+  "id": "img:said-no-one-ever",
+  "platform": "image",
+  "vid": "said-no-one-ever",
+  "url": "https://www.adsoftheworld.com/campaigns/said-no-one-ever",
+  "thumb": "https://image.adsoftheworld.com/dvz5rohyfhycudqsub1curzi5eyr",
+  "img": "https://image.adsoftheworld.com/dvz5rohyfhycudqsub1curzi5eyr",
+  "imgs": [
+   "https://image.adsoftheworld.com/dvz5rohyfhycudqsub1curzi5eyr",
+   "https://image.adsoftheworld.com/4fh5qeuzvyao9szac8kspkwtn0jv",
+   "https://image.adsoftheworld.com/dr7811bgkw3xw6i6p1226fvwwl3q",
+   "https://image.adsoftheworld.com/qthj1l36edeptnru1njwzjifbtot",
+   "https://image.adsoftheworld.com/pxdnj6gpgublzs6jctyqesknr0mh"
+  ],
+  "desc": "Insight: When your laundry isn't done, it smells bad.\n\nBig Idea: Nothing would make me happier if my laundry smelled terrible. Said no one ever.\n\nUsing sarcasm, someone says that nothing makes them happier than when their dirty laundry smells like a barbecue joint, a filet of salmon, a dirty armpit, or a wet dog. This is evidently something someone would never say, hence, “said no one ever.” There's also an Instagram hashtag, \"#mostcreativestain,\" that is an interactive trend.",
+  "credits": [
+   [
+    "Advertising Agency (School)",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Copywriter",
+    "Gabriella Waltos"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Yasso: So Good, It's Already Gone",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/so-good-it-s-already-gone",
+  "leida": 3,
+  "id": "img:so-good-it-s-already-gone",
+  "platform": "image",
+  "vid": "so-good-it-s-already-gone",
+  "url": "https://www.adsoftheworld.com/campaigns/so-good-it-s-already-gone",
+  "thumb": "https://image.adsoftheworld.com/l4x95skn81ljnlcvhiu2uwjwrbtb",
+  "img": "https://image.adsoftheworld.com/l4x95skn81ljnlcvhiu2uwjwrbtb",
+  "imgs": [
+   "https://image.adsoftheworld.com/l4x95skn81ljnlcvhiu2uwjwrbtb",
+   "https://image.adsoftheworld.com/g0jbkotnlgq66cpqtrkx38z4hbdr",
+   "https://image.adsoftheworld.com/ecu47yx9t6khxxqoa2sx4jghf18p",
+   "https://image.adsoftheworld.com/piuv8b3f6u561jybuzggqs2ptabg"
+  ],
+  "desc": "Insight: It's really easy to eat a whole Yasso bar.\n\nBig Idea: You could lick a Yasso bar clean in a matter of seconds.\n\nExecutions: Yasso popsicle sticks, with almost all the frozen yogurt licked off. A stopwatch timer above shows a seconds-long time.",
+  "credits": [
+   [
+    "School",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Art Director",
+    "Leo Peter"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Shokz: Still Stuck On",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/still-stuck-on",
+  "leida": 3,
+  "id": "img:still-stuck-on",
+  "platform": "image",
+  "vid": "still-stuck-on",
+  "url": "https://www.adsoftheworld.com/campaigns/still-stuck-on",
+  "thumb": "https://image.adsoftheworld.com/qdove45iuzf4gqrje2xonyryqupj",
+  "img": "https://image.adsoftheworld.com/qdove45iuzf4gqrje2xonyryqupj",
+  "imgs": [
+   "https://image.adsoftheworld.com/qdove45iuzf4gqrje2xonyryqupj",
+   "https://image.adsoftheworld.com/3tbbslm7td0dodwo8n7u0msxlgz5",
+   "https://image.adsoftheworld.com/fft3ymazb26bvfh8sxyaealdgbpb"
+  ],
+  "desc": "Insight: Shokz headphones are really good at staying on your ears.\n\nBig Idea: If Shokz headphones were found in nature, they’d be sticking\n\nto anything.\n\nExecutions: Shokz headphones stuck to a dock like barnacles, to a pant leg like burrs, and to a desk like gum.",
+  "credits": [
+   [
+    "Advertising School",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Art Director",
+    "Leo Peter"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Goodwill: Short-Lived Hobbies",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/short-lived-hobbies",
+  "leida": 3,
+  "id": "img:short-lived-hobbies",
+  "platform": "image",
+  "vid": "short-lived-hobbies",
+  "url": "https://www.adsoftheworld.com/campaigns/short-lived-hobbies",
+  "thumb": "https://image.adsoftheworld.com/4qy6b9zdhmqi3kkxv9q0bkhqsmna",
+  "img": "https://image.adsoftheworld.com/4qy6b9zdhmqi3kkxv9q0bkhqsmna",
+  "imgs": [
+   "https://image.adsoftheworld.com/4qy6b9zdhmqi3kkxv9q0bkhqsmna",
+   "https://image.adsoftheworld.com/fk26f5u6fyyphczaf3rapwlnw4cp",
+   "https://image.adsoftheworld.com/5067lo87qdpmecq9u3g2bfz10l5c",
+   "https://image.adsoftheworld.com/rcc9h8709x49dff0tv1boe7ojnd5",
+   "https://image.adsoftheworld.com/wh0onwa4tjlz7plc13xvrzp8skrd"
+  ],
+  "desc": "Insight: People pick up and drop new hobbies frequently, and spend money on gear for them that they’ll abandon in days.\n\nBig Idea: Your abandoned interests are waiting to be picked up by others.",
+  "credits": [
+   [
+    "Advertising Agency (School)",
+    "S.I. Newhouse School of Public Communications, Syracuse NY, U.S."
+   ],
+   [
+    "Art Director",
+    "Risa Walter"
+   ],
+   [
+    "Copywriter",
+    "Risa Walter"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Saddleback Leather Co.: Roast Your Wallet",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/roast-your-wallet",
+  "leida": 3,
+  "id": "img:roast-your-wallet",
+  "platform": "image",
+  "vid": "roast-your-wallet",
+  "url": "https://www.adsoftheworld.com/campaigns/roast-your-wallet",
+  "thumb": "https://image.adsoftheworld.com/hvm0yxeu4eh29ppa81jei588j1m7",
+  "img": "https://image.adsoftheworld.com/hvm0yxeu4eh29ppa81jei588j1m7",
+  "imgs": [
+   "https://image.adsoftheworld.com/hvm0yxeu4eh29ppa81jei588j1m7",
+   "https://image.adsoftheworld.com/um43z9e8n1hl9ikv2y1mjmd7pehz",
+   "https://image.adsoftheworld.com/e29sarwy99uwpdjqtqeq274t02c5",
+   "https://image.adsoftheworld.com/7q4ry2t1jtweesbt7eyob5dutegz"
+  ],
+  "desc": "Insight: A wallet is the personal item people neglect most.\n\nBig Idea: Your wallet is burnt out. Let's roast it.\n\nExecution: Print ads give real worn-out wallets one-star reviews, with handwritten notes mocking every flaw. They send readers to Roast My Wallet, a website where you upload a photo of your wallet or answer three questions and get roasted with a score out of 100. Every roast ends with a result card to share and a nudge toward the Saddleback Front Pocket Wallet, which comes with a 100-year warranty.\n\nTry the prototype: https://melodious-cat-9a52fb.netlify.app",
+  "credits": [
+   [
+    "School",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Art Director",
+    "Abigail Aggarwala"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Octobuddy: Stranger Danger",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/stranger-danger",
+  "leida": 3,
+  "id": "img:stranger-danger",
+  "platform": "image",
+  "vid": "stranger-danger",
+  "url": "https://www.adsoftheworld.com/campaigns/stranger-danger",
+  "thumb": "https://image.adsoftheworld.com/xnz0kpmp3ljn6bpfm3ghklfxo5cw",
+  "img": "https://image.adsoftheworld.com/xnz0kpmp3ljn6bpfm3ghklfxo5cw",
+  "imgs": [
+   "https://image.adsoftheworld.com/xnz0kpmp3ljn6bpfm3ghklfxo5cw",
+   "https://image.adsoftheworld.com/h912n7u9uzj8w09bxsjofy8pgz4d",
+   "https://image.adsoftheworld.com/8lfjetvsmv3zq3gp8slopu2zqb2b",
+   "https://image.adsoftheworld.com/ltcm377aa3oid1tyq4lx3bhsxpog"
+  ],
+  "desc": "Insight: People want group photos with their friends, so they give their phones to strangers to take pictures of them.\n\nBig Idea: Everyone looks trustworthy enough until they run away with your phone.",
+  "credits": [
+   [
+    "Advertising Agency (School)",
+    "S.I. Newhouse School of Public Communications, Syracuse NY, U.S."
+   ],
+   [
+    "Art Director",
+    "Risa Walter"
+   ],
+   [
+    "Copywriter",
+    "Risa Walter"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "The Ocean Cleanup: Clear the Way",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/clear-the-way",
+  "leida": 3,
+  "id": "img:clear-the-way",
+  "platform": "image",
+  "vid": "clear-the-way",
+  "url": "https://www.adsoftheworld.com/campaigns/clear-the-way",
+  "thumb": "https://image.adsoftheworld.com/rst4gpg56ljy8upqopmfr6yfv58w",
+  "img": "https://image.adsoftheworld.com/rst4gpg56ljy8upqopmfr6yfv58w",
+  "imgs": [
+   "https://image.adsoftheworld.com/rst4gpg56ljy8upqopmfr6yfv58w",
+   "https://image.adsoftheworld.com/bjth9v4wbx5h9cim0kuiqe78k41v",
+   "https://image.adsoftheworld.com/6zuaexwauwxgu9vhs29fjqz36fic",
+   "https://image.adsoftheworld.com/xub3u8dkkb7uk3qtcuhhhtwa2pjc",
+   "https://image.adsoftheworld.com/mogpjdzwngb8hr7obg6e6j4ff44a",
+   "https://image.adsoftheworld.com/znh8wp2zx2wclhjlpyi9it35jo9s",
+   "https://image.adsoftheworld.com/ivl41z0qqfiiblwd5a7sxxzjm06g",
+   "https://image.adsoftheworld.com/h302vzqclpaucx63ypkxbrxl4r20",
+   "https://image.adsoftheworld.com/4wzc1oq1wqx3u64mvxujfpujfdhg"
+  ],
+  "desc": "Insight: Donors already know the ocean is in trouble. What they doubt is whether their money makes a difference.\n\nBig Idea: Your donation is the restoration.\n\nExecution: Print - Aerial views of ocean buried in plastic, with one cleared path where a surfer, dolphins or a manta ray swim freely, so donors can see exactly what their money does. OOH Outdoor - Airport floor decals show that open water is what your donation looks like. Nontraditional (experiential) - A storefront window full of plastic and a bucket of squeegees. Wipe the glass and the plastic disappears, revealing living ocean and a QR code to donate. Digital screens showcasing video. Plastic regenerates after a bit of time being fully wiped. For a few seconds, you see exactly what your donation does.",
+  "credits": [
+   [
+    "School",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Art Director",
+    "Abigail Aggarwala"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Magic Spoon: Some Things You Don't Grow Out Of",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/some-things-you-don-t-grow-out-of",
+  "leida": 3,
+  "id": "img:some-things-you-don-t-grow-out-of",
+  "platform": "image",
+  "vid": "some-things-you-don-t-grow-out-of",
+  "url": "https://www.adsoftheworld.com/campaigns/some-things-you-don-t-grow-out-of",
+  "thumb": "https://image.adsoftheworld.com/rrxm7ou9iy7agc71rcsdr2wchozq",
+  "img": "https://image.adsoftheworld.com/rrxm7ou9iy7agc71rcsdr2wchozq",
+  "imgs": [
+   "https://image.adsoftheworld.com/rrxm7ou9iy7agc71rcsdr2wchozq",
+   "https://image.adsoftheworld.com/de575vvz18kkdbr7676wfd81e34k",
+   "https://image.adsoftheworld.com/4mgwah0hff0dyokhb7denrbwffi9"
+  ],
+  "desc": "Insight: Adults miss the freedom they had as kids, before rules and consequences took it away.\n\nBig Idea: Inside every grown-up is a kid who never stopped wanting to play.\n\nExecution: Adults in work clothes do kid things like cartwheels, cannonballs and skateboarding, because Magic Spoon tastes like childhood with 0g of sugar.",
+  "credits": [
+   [
+    "School",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Art Director",
+    "Abigail Aggarwala"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Cirrus Cycles: Kinekt - Comfort & Joy",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/kinekt-comfort-amp-joy-f21bcf69-d965-46f0-86eb-c70de16a94cc",
+  "leida": 3,
+  "id": "img:kinekt-comfort-amp-joy-f21bcf69-d965-46f0-86eb-c70de16a94cc",
+  "platform": "image",
+  "vid": "kinekt-comfort-amp-joy-f21bcf69-d965-46f0-86eb-c70de16a94cc",
+  "url": "https://www.adsoftheworld.com/campaigns/kinekt-comfort-amp-joy-f21bcf69-d965-46f0-86eb-c70de16a94cc",
+  "thumb": "https://image.adsoftheworld.com/qgs82nwvi5nuxmdiksa38tfgqzkt",
+  "img": "https://image.adsoftheworld.com/qgs82nwvi5nuxmdiksa38tfgqzkt",
+  "imgs": [
+   "https://image.adsoftheworld.com/qgs82nwvi5nuxmdiksa38tfgqzkt",
+   "https://image.adsoftheworld.com/zxsn755ha6yrxenq94lpowsp85h0",
+   "https://image.adsoftheworld.com/8trh69qtn0xkxt5y7usramo9n61u",
+   "https://image.adsoftheworld.com/dvti3j2jrksdq9o84cjjleiv0icq",
+   "https://image.adsoftheworld.com/1dsijkvovtrkj7ddk66z3ub6doxq"
+  ],
+  "desc": "Designed to drive holiday bicycle component upgrades and inspire New Year’s riding resolutions, the campaign leaned into a universal truth among cyclists: riding can be a real pain in the ass. KINEKT takes its product innovation seriously, but lets loose in personality. By irreverently reimagining familiar holiday expressions and themes, we brought humor to a traditionally technical category, positioning KINEKT’s innovative suspension seatposts and stems as the gift that keeps on giving… your butt and arms a break.",
+  "credits": [
+   [
+    "Advertising Agency",
+    "Ocean Effect"
+   ],
+   [
+    "Chief Creative Officer",
+    "Nick Bontaites"
+   ],
+   [
+    "Art Director",
+    "Nick Bontaites"
+   ],
+   [
+    "Copywriter",
+    "Nick Bontaites"
+   ],
+   [
+    "Client",
+    "Lindsay Cousley"
+   ],
+   [
+    "Client",
+    "Becky Kurle"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Colombia Co: Exported Mountains",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/exported-mountains",
+  "leida": 3,
+  "id": "img:exported-mountains",
+  "platform": "image",
+  "vid": "exported-mountains",
+  "url": "https://www.adsoftheworld.com/campaigns/exported-mountains",
+  "thumb": "https://image.adsoftheworld.com/5gqkpf3cxui5wx1e4r38lczxwk5r",
+  "img": "https://image.adsoftheworld.com/5gqkpf3cxui5wx1e4r38lczxwk5r",
+  "imgs": [
+   "https://image.adsoftheworld.com/5gqkpf3cxui5wx1e4r38lczxwk5r",
+   "https://image.adsoftheworld.com/2nbm5ywq6vqhmbfclzbbbp8r2poq",
+   "https://image.adsoftheworld.com/wxdh7hnrqrj27uc8w5sgc7imwof7",
+   "https://image.adsoftheworld.com/qznr3d0y7anqamnyzr11f6352esb"
+  ],
+  "desc": "There are many ways to know Colombia's mountains without ever having been there: in the aroma of a coffee, the texture of an avocado, the sweetness of a banana or the tartness of a goldenberry.\n\nWe discovered that the contour lines of mountains are unique, like a fingerprint.\n\nSo for International Mountain Day, we launched Exported Mountains, a gallery celebrating the origins of what Colombia exports, portraying each mountain as a digital painting inspired by the colors of the fruit it grows.\n\nEnglish adaptation. Originally published in Spanish as \"El origen del [café / aguacate Hass / banano / uchuva] alrededor del mundo\".",
+  "credits": [
+   [
+    "Advertising Agency",
+    "Havas Colombia"
+   ],
+   [
+    "Chief Creative Officer",
+    "Emiliano Arango"
+   ],
+   [
+    "Creative Director",
+    "Ronal Guerrero"
+   ],
+   [
+    "Associate Creative Directors",
+    "Alejandro Porras - Fabián Tafur"
+   ],
+   [
+    "Copywriters",
+    "Daniela Escalante - Juan Pablo Morales"
+   ],
+   [
+    "Art Directors",
+    "Esteban Contreras - Diego Quintero"
+   ],
+   [
+    "Account Executive",
+    "Andrés Álvarez"
+   ],
+   [
+    "Digital Content",
+    "Valentina Graciano"
+   ],
+   [
+    "Editor",
+    "Santiago Ibañez"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Patagonia: Gear For People Who Give A Sh*t.",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/gear-for-people-who-give-a-sh-t",
+  "leida": 3,
+  "id": "img:gear-for-people-who-give-a-sh-t",
+  "platform": "image",
+  "vid": "gear-for-people-who-give-a-sh-t",
+  "url": "https://www.adsoftheworld.com/campaigns/gear-for-people-who-give-a-sh-t",
+  "thumb": "https://image.adsoftheworld.com/8fzcmld61p8d78ge5qxwvhjl2vl6",
+  "img": "https://image.adsoftheworld.com/8fzcmld61p8d78ge5qxwvhjl2vl6",
+  "imgs": [
+   "https://image.adsoftheworld.com/8fzcmld61p8d78ge5qxwvhjl2vl6",
+   "https://image.adsoftheworld.com/fv8jey2hcegmqz8thpev8gxnjkwr",
+   "https://image.adsoftheworld.com/xfovvt7vtdv2tkov8utwouaueqcp"
+  ],
+  "desc": "Insight: People who shop at Patagonia are a part of something bigger by contributing to a mission of sustainability.\n\nBig Idea: Gear for people who give a shit.",
+  "credits": [
+   [
+    "School",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Art Director",
+    "Emilia Michels"
+   ],
+   [
+    "Instructor",
+    "Mel White,"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Unicef: Protect Those Firsts",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/protect-those-firsts",
+  "leida": 3,
+  "id": "img:protect-those-firsts",
+  "platform": "image",
+  "vid": "protect-those-firsts",
+  "url": "https://www.adsoftheworld.com/campaigns/protect-those-firsts",
+  "thumb": "https://image.adsoftheworld.com/azop8uix698zv4qloc2bu1ro63ai",
+  "img": "https://image.adsoftheworld.com/azop8uix698zv4qloc2bu1ro63ai",
+  "imgs": [
+   "https://image.adsoftheworld.com/azop8uix698zv4qloc2bu1ro63ai",
+   "https://image.adsoftheworld.com/jrj3m1lru6txtsll10oslq4r7xni",
+   "https://image.adsoftheworld.com/vr3ofqx8juegjmswdhzz7tfhvol5"
+  ],
+  "desc": "A child’s life is full of firsts, but those without easy access to vaccines don’t get them. So, every first starts with those shots.",
+  "credits": [
+   [
+    "School",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Art Director",
+    "Emilia Michels"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Papermate: Can't Undo This",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/can-t-undo-this",
+  "leida": 3,
+  "id": "img:can-t-undo-this",
+  "platform": "image",
+  "vid": "can-t-undo-this",
+  "url": "https://www.adsoftheworld.com/campaigns/can-t-undo-this",
+  "thumb": "https://image.adsoftheworld.com/24n7rqq9z5yb2q2ulch47ornirhd",
+  "img": "https://image.adsoftheworld.com/24n7rqq9z5yb2q2ulch47ornirhd",
+  "imgs": [
+   "https://image.adsoftheworld.com/24n7rqq9z5yb2q2ulch47ornirhd",
+   "https://image.adsoftheworld.com/426f4p877gfldm3aftew0wuxa4ti",
+   "https://image.adsoftheworld.com/s4iz3dpk1zqtl471wonwzqw3o71c"
+  ],
+  "desc": "Insight: People use pens to write down important information\n\nBig Idea: Writing doesn't come with an undo button.",
+  "credits": [
+   [
+    "Advertising Agency (School)",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Art Director",
+    "Lexie Haupt"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Bears in the Snow",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/bears-in-the-snow",
+  "leida": 3,
+  "id": "img:bears-in-the-snow",
+  "platform": "image",
+  "vid": "bears-in-the-snow",
+  "url": "https://www.adsoftheworld.com/campaigns/bears-in-the-snow",
+  "thumb": "https://image.adsoftheworld.com/39mxfquq22to285f6l9c1oo7h8l7",
+  "img": "https://image.adsoftheworld.com/39mxfquq22to285f6l9c1oo7h8l7",
+  "imgs": [
+   "https://image.adsoftheworld.com/39mxfquq22to285f6l9c1oo7h8l7",
+   "https://image.adsoftheworld.com/v1od93luvy998tvao4vphg39nqd9",
+   "https://image.adsoftheworld.com/afx29kxqppa3jio32loa44xx0933",
+   "https://image.adsoftheworld.com/6o86h5wwgwa938adfvwptddjhehj",
+   "https://image.adsoftheworld.com/660bsc334kwls1lg1hn5z97he5c7"
+  ],
+  "desc": "Bears in the Snow is a student spec print series that turns winter sport into playful visual storytelling. Across five posters, expressive bears ski, train, play, and pose with confident humor, using short lines such as Hi BBY, Rust Proof, LOL, More Strong, and More Flexible. The series celebrates friendship, resilience, and the joy of staying active in the cold.",
+  "credits": [
+   [
+    "Designer",
+    "Gfx Rayhan"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Badz: A Spray Apart",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/a-spray-apart",
+  "leida": 3,
+  "id": "img:a-spray-apart",
+  "platform": "image",
+  "vid": "a-spray-apart",
+  "url": "https://www.adsoftheworld.com/campaigns/a-spray-apart",
+  "thumb": "https://image.adsoftheworld.com/mmrgb3g8ov1n7908anwsw4tvtnky",
+  "img": "https://image.adsoftheworld.com/mmrgb3g8ov1n7908anwsw4tvtnky",
+  "imgs": [
+   "https://image.adsoftheworld.com/mmrgb3g8ov1n7908anwsw4tvtnky",
+   "https://image.adsoftheworld.com/t6v0cgsvk6g15pbrvakxh45jmvya",
+   "https://image.adsoftheworld.com/uhgp5tqozz272zzhofhss0nki9ch"
+  ],
+  "desc": "You can make a man’s day by telling him he smells good. Leave out the last word and you’ve ruined it.\n\nIt’s this little quirk of language that inspired the campaign for BADZ Deodorant. In a category obsessed with showing women fall head over heels for men, we decided to let the women do the talking. Each ad juxtaposes something a man would love to hear with something he’d dread hearing. And as the little can at the bottom of each ad suggests, the two are just a spray apart.",
+  "credits": [
+   [
+    "Ad Agency",
+    "Blue Noodles, Chennai, India"
+   ],
+   [
+    "Art Director",
+    "PC Muralidharan"
+   ],
+   [
+    "Copywriter",
+    "PC Muralidharan"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Cold Truths",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/cold-truths",
+  "leida": 3,
+  "id": "img:cold-truths",
+  "platform": "image",
+  "vid": "cold-truths",
+  "url": "https://www.adsoftheworld.com/campaigns/cold-truths",
+  "thumb": "https://image.adsoftheworld.com/8k4c9duzvyg0fnz5lfqrxjcl0lv5",
+  "img": "https://image.adsoftheworld.com/8k4c9duzvyg0fnz5lfqrxjcl0lv5",
+  "imgs": [
+   "https://image.adsoftheworld.com/8k4c9duzvyg0fnz5lfqrxjcl0lv5",
+   "https://image.adsoftheworld.com/w4x43udvnvt3vwxux9m71qdwkohl",
+   "https://image.adsoftheworld.com/7fz2l677boz3rydeuxqz1ozhxg47",
+   "https://image.adsoftheworld.com/45z79h5znnbe6exfoyyy09k4w3nr"
+  ],
+  "desc": "Cold Truths looks at winter through the lives of people who have the least. For families with money, the season can mean warm homes, thick clothes and comfort. For the poorest, winter is a daily fight for survival. Cold nights, thin clothing and no safe shelter can turn an ordinary season into a threat to health and life. This student print series brings that reality into public view and asks people who have warmth to spare to share it. A donated blanket or warm garment may seem small, but for someone facing the cold with almost nothing, it can mean protection, dignity and another night survived.",
+  "credits": [
+   [
+    "Concept",
+    "Gfx Rayhan"
+   ],
+   [
+    "Art Director",
+    "Gfx Rayhan"
+   ],
+   [
+    "Graphic Designer",
+    "Gfx Rayhan"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Spotify: Never Listen to Music Alone Again",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/never-listen-to-music-alone-again-af5f56d2-1bbc-4512-a185-6d63a16855af",
+  "leida": 3,
+  "id": "img:never-listen-to-music-alone-again-af5f56d2-1bbc-4512-a185-6d63a16855af",
+  "platform": "image",
+  "vid": "never-listen-to-music-alone-again-af5f56d2-1bbc-4512-a185-6d63a16855af",
+  "url": "https://www.adsoftheworld.com/campaigns/never-listen-to-music-alone-again-af5f56d2-1bbc-4512-a185-6d63a16855af",
+  "thumb": "https://image.adsoftheworld.com/g1miotxtmyrqjzjp9d19qtrb92jt",
+  "img": "https://image.adsoftheworld.com/g1miotxtmyrqjzjp9d19qtrb92jt",
+  "imgs": [
+   "https://image.adsoftheworld.com/g1miotxtmyrqjzjp9d19qtrb92jt",
+   "https://image.adsoftheworld.com/zxko31puhbx3tb33trzxfbsh0mi4",
+   "https://image.adsoftheworld.com/0qms4fcnwjsx28p5e6e5qb2ycnyn",
+   "https://image.adsoftheworld.com/cq4giazkbqmc3ejlwhu0rmxzjdfm",
+   "https://image.adsoftheworld.com/tveo6d0e9t7ib44bx15dfiuul8v0",
+   "https://image.adsoftheworld.com/m8c8kuo86c15h020cnknbni7sabc"
+  ],
+  "desc": "Insight: People find community through music.\n\nBig Idea: Never listen to music alone again.\n\nExecution Idea: Headphones come together to convey the same music-listening experience for two people.",
+  "credits": [
+   [
+    "Advertising School",
+    "S.I. Newhouse School of Public Communications, Syracuse, United States of America"
+   ],
+   [
+    "Art Director",
+    "Theo Ackermann"
+   ],
+   [
+    "Copywriter",
+    "Theo Ackermann"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "World Central Kitchen: There are No Delivery Drivers in a Disaster",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/there-are-no-delivery-drivers-in-a-hurricane",
+  "leida": 3,
+  "id": "img:there-are-no-delivery-drivers-in-a-hurricane",
+  "platform": "image",
+  "vid": "there-are-no-delivery-drivers-in-a-hurricane",
+  "url": "https://www.adsoftheworld.com/campaigns/there-are-no-delivery-drivers-in-a-hurricane",
+  "thumb": "https://image.adsoftheworld.com/qq00qytl7a518znu4rurs50nm5p6",
+  "img": "https://image.adsoftheworld.com/qq00qytl7a518znu4rurs50nm5p6",
+  "imgs": [
+   "https://image.adsoftheworld.com/qq00qytl7a518znu4rurs50nm5p6",
+   "https://image.adsoftheworld.com/3y1vpk0k11i31n58u0rhjnhbeiik",
+   "https://image.adsoftheworld.com/45bh641zvz9lzimfage4mebfwiuj",
+   "https://image.adsoftheworld.com/uzfitvvvn7gsoec0wmaffpvs44s7"
+  ],
+  "desc": "Insight: People take easy food delivery for granted.\n\nBig Idea: There are no delivery drivers in a disaster.\n\nExecution Idea: Disaster backgrounds with an outline of a delivery driver cut out.",
+  "credits": [
+   [
+    "Advertising School",
+    "S.I. Newhouse School of Public Communications, Syracuse, United States of America"
+   ],
+   [
+    "Art Director",
+    "Theo Ackermann"
+   ],
+   [
+    "Copywriter",
+    "Theo Ackermann"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Crocs: Move with Comfort",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/move-with-comfort",
+  "leida": 3,
+  "id": "img:move-with-comfort",
+  "platform": "image",
+  "vid": "move-with-comfort",
+  "url": "https://www.adsoftheworld.com/campaigns/move-with-comfort",
+  "thumb": "https://image.adsoftheworld.com/h05kqfpv90qdmq0xi6hkux2m3pr9",
+  "img": "https://image.adsoftheworld.com/h05kqfpv90qdmq0xi6hkux2m3pr9",
+  "imgs": [
+   "https://image.adsoftheworld.com/h05kqfpv90qdmq0xi6hkux2m3pr9",
+   "https://image.adsoftheworld.com/i7tpm0y1h0ibp4vxu9j21ubrpd2m",
+   "https://image.adsoftheworld.com/h0f7aantrsy3aay84i90tww20umu"
+  ],
+  "desc": "No one wants to spend all day wearing uncomfortable shoes.\n\nPeople want to move comfortably while getting things done.",
+  "credits": [
+   [
+    "School",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Copywriter",
+    "Onyi Okolo"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Beats by Dre: Quiet the Chaos",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/quiet-the-chaos",
+  "leida": 3,
+  "id": "img:quiet-the-chaos",
+  "platform": "image",
+  "vid": "quiet-the-chaos",
+  "url": "https://www.adsoftheworld.com/campaigns/quiet-the-chaos",
+  "thumb": "https://image.adsoftheworld.com/5raxlvp4ylc8ikuk7vsjjufj0p9q",
+  "img": "https://image.adsoftheworld.com/5raxlvp4ylc8ikuk7vsjjufj0p9q",
+  "imgs": [
+   "https://image.adsoftheworld.com/5raxlvp4ylc8ikuk7vsjjufj0p9q",
+   "https://image.adsoftheworld.com/vdvbb319plqlr2af48tayu29zepk",
+   "https://image.adsoftheworld.com/u4jd5btpfa3b2uq45xpd12azlnys"
+  ],
+  "desc": "People enjoy listening to music.\n\nMusic overpowers chaos.\n\nVarying chaotic situations are happening around you, but you aren’t aware of them because the song that’s playing in your headphones hasn’t ended yet.",
+  "credits": [
+   [
+    "School",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Copywriter",
+    "Onyi Okolo"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Spindrift: Sugar Kills",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/sugar-kills",
+  "leida": 3,
+  "id": "img:sugar-kills",
+  "platform": "image",
+  "vid": "sugar-kills",
+  "url": "https://www.adsoftheworld.com/campaigns/sugar-kills",
+  "thumb": "https://image.adsoftheworld.com/o2ha7ql2n65mitv8rdcaxjapnofi",
+  "img": "https://image.adsoftheworld.com/o2ha7ql2n65mitv8rdcaxjapnofi",
+  "imgs": [
+   "https://image.adsoftheworld.com/o2ha7ql2n65mitv8rdcaxjapnofi",
+   "https://image.adsoftheworld.com/19hjvmfl4du5vpy9ke8t9fnvsffi",
+   "https://image.adsoftheworld.com/a2jtxxtpu01h19jzx3glsn1ztr9a"
+  ],
+  "desc": "Insight: People associate smoking with unhealthiness.\n\nBig Idea: Sugary sodas are so bad for you, they are like smoking.\n\nExecution Idea: Sugary drinks that look like cigarette packs.",
+  "credits": [
+   [
+    "Advertising School",
+    "S.I. Newhouse School of Public Communications, Syracuse, United States of America"
+   ],
+   [
+    "Art Director",
+    "Theo Ackermann"
+   ],
+   [
+    "Copywriter",
+    "Theo Ackermann"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Skullcandy: Feel Front Row",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/feel-frony-row",
+  "leida": 3,
+  "id": "img:feel-frony-row",
+  "platform": "image",
+  "vid": "feel-frony-row",
+  "url": "https://www.adsoftheworld.com/campaigns/feel-frony-row",
+  "thumb": "https://image.adsoftheworld.com/geodiguzmttodiai5wxg2yit34az",
+  "img": "https://image.adsoftheworld.com/geodiguzmttodiai5wxg2yit34az",
+  "imgs": [
+   "https://image.adsoftheworld.com/geodiguzmttodiai5wxg2yit34az",
+   "https://image.adsoftheworld.com/eqyrvxg9oib1kxsomozrim9wn0l6",
+   "https://image.adsoftheworld.com/ofu6skqv13bkrfxv5xzrdy8mn9lk"
+  ],
+  "desc": "Insight Sentance: Concerts make hearing music feel special.\n\nBig Idea Sentance: Skullcandy headphones don’t just play sound, they tranport you into it.\n\nExecution Idea Sentance: Display how Skull Candy headphone sounds\n\ntransport listeners to an immersive experience or memory.",
+  "credits": [
+   [
+    "Art Director",
+    "Isabella Mellos"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Energy that fits into your routine",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/energy-that-fits-into-your-routine",
+  "leida": 3,
+  "id": "img:energy-that-fits-into-your-routine",
+  "platform": "image",
+  "vid": "energy-that-fits-into-your-routine",
+  "url": "https://www.adsoftheworld.com/campaigns/energy-that-fits-into-your-routine",
+  "thumb": "https://image.adsoftheworld.com/447f8gcqe4xzs4fd96yiw099fvbs",
+  "img": "https://image.adsoftheworld.com/447f8gcqe4xzs4fd96yiw099fvbs",
+  "imgs": [
+   "https://image.adsoftheworld.com/447f8gcqe4xzs4fd96yiw099fvbs",
+   "https://image.adsoftheworld.com/5f3r90ra7kqj15jy2fiqgcq27k17",
+   "https://image.adsoftheworld.com/67du3l0thyo7hws71qnv0mwzw59z"
+  ],
+  "desc": "Insight: Workouts feel better when you have energy.\n\nBig Idea: It’s as important to your workouts as\n\nthe equipment itself.\n\nExecution: Alani Nu cans infused in gym equipment.",
+  "credits": [
+   [
+    "Art Director",
+    "Isabella Mellos"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Roku: Your Living Room Anywhere",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/your-living-room-anywhere",
+  "leida": 3,
+  "id": "img:your-living-room-anywhere",
+  "platform": "image",
+  "vid": "your-living-room-anywhere",
+  "url": "https://www.adsoftheworld.com/campaigns/your-living-room-anywhere",
+  "thumb": "https://image.adsoftheworld.com/3mf1vvjrwithxkqq29virc6yjipj",
+  "img": "https://image.adsoftheworld.com/3mf1vvjrwithxkqq29virc6yjipj",
+  "imgs": [
+   "https://image.adsoftheworld.com/3mf1vvjrwithxkqq29virc6yjipj",
+   "https://image.adsoftheworld.com/ozzoxjdqz4ez051azy3d8z1mlp80",
+   "https://image.adsoftheworld.com/hisxjv1mm2btnd2mgp4dzvjv083e",
+   "https://image.adsoftheworld.com/k129aq7jojtr7jqowm0g5z2qw7nj"
+  ],
+  "desc": "People like to watch TV wherever and whenever. Your fully furnished living room can be anywhere.",
+  "credits": [
+   [
+    "School",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Art Director",
+    "Christina Liguori"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Shout: Guess Who Uses Shout?",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/guess-who-uses-shout",
+  "leida": 3,
+  "id": "img:guess-who-uses-shout",
+  "platform": "image",
+  "vid": "guess-who-uses-shout",
+  "url": "https://www.adsoftheworld.com/campaigns/guess-who-uses-shout",
+  "thumb": "https://image.adsoftheworld.com/capxgje7ah82yfeooq2n0o5zsbob",
+  "img": "https://image.adsoftheworld.com/capxgje7ah82yfeooq2n0o5zsbob",
+  "imgs": [
+   "https://image.adsoftheworld.com/capxgje7ah82yfeooq2n0o5zsbob",
+   "https://image.adsoftheworld.com/2fg26e19xkmu5s6zphepqo436vu0",
+   "https://image.adsoftheworld.com/0kpeoxwubrya6knszkbpnfaj0q0e"
+  ],
+  "desc": "Stains happen really easily, especially for kids. When parents use Shout Stain Remover, it's as though their children's clothes are perfectly white and clean, even when they are dirty. Find who uses Shout.",
+  "credits": [
+   [
+    "School",
+    "S.I. Newhouse School of Public Communications"
+   ],
+   [
+    "Art Director",
+    "Christina Liguori"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "The Art of Love",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/the-art-of-love",
+  "leida": 3,
+  "id": "img:the-art-of-love",
+  "platform": "image",
+  "vid": "the-art-of-love",
+  "url": "https://www.adsoftheworld.com/campaigns/the-art-of-love",
+  "thumb": "https://image.adsoftheworld.com/x2u6pw998zpadf2dbac05qso90l1",
+  "img": "https://image.adsoftheworld.com/x2u6pw998zpadf2dbac05qso90l1",
+  "imgs": [
+   "https://image.adsoftheworld.com/x2u6pw998zpadf2dbac05qso90l1",
+   "https://image.adsoftheworld.com/kq8ecqyublfbe0jn5mb9cyd50ri9",
+   "https://image.adsoftheworld.com/zga0bxmxo72xom5qjcwla6ny48xq",
+   "https://image.adsoftheworld.com/x12nsngpg0zcg1hz1b17bqh87lsc",
+   "https://image.adsoftheworld.com/ri8fgs6sbq4dklukl8qlkwuk11cz",
+   "https://image.adsoftheworld.com/mt9wtr6wlhmty6w4oserty3cj37r"
+  ],
+  "desc": "Love is layered, fragile, and constantly changing. The Art of Love is a self-initiated, five-poster conceptual series exploring love through surreal photo manipulation — faceless figures, flower fields, butterflies, and dreamy skies.\n\nWhat Is Love opens with the question itself, a head dissolving into flowers: love is something we feel before we can explain it. Trust is the quiet belief that holds two people together. Respect is giving each other space to stand as equals. Loyalty is choosing to stay, again and again. Care closes the series — love shown through gentle, protective acts.\n\nCreated as a personal/spec series, not for a client, the posters use symbolic figures rather than faces, so anyone can see themselves in them.",
+  "credits": [
+   [
+    "Concept",
+    "Gfx Rayhan"
+   ],
+   [
+    "Art Director",
+    "Gfx Rayhan"
+   ],
+   [
+    "Graphic Designer",
+    "Gfx Rayhan"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Genesis: Controlled Chaos",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/controlled-chaos",
+  "leida": 3,
+  "id": "img:controlled-chaos",
+  "platform": "image",
+  "vid": "controlled-chaos",
+  "url": "https://www.adsoftheworld.com/campaigns/controlled-chaos",
+  "thumb": "https://image.adsoftheworld.com/28add2udgnmh1mnwkky5sayjjtle",
+  "img": "https://image.adsoftheworld.com/28add2udgnmh1mnwkky5sayjjtle",
+  "imgs": [
+   "https://image.adsoftheworld.com/28add2udgnmh1mnwkky5sayjjtle",
+   "https://image.adsoftheworld.com/fpu409wfmibin6h31862yw34pyee",
+   "https://image.adsoftheworld.com/g8w8g6mwq9mtzyciv9wg5tnn7w1n"
+  ],
+  "desc": "The biggest blind spot can be right in your backseat.",
+  "credits": [
+   [
+    "Advertising School",
+    "S.I. Newhouse School of Communication"
+   ],
+   [
+    "Art Director",
+    "Sage Smith"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Siete Foods: Nothing to Hide",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/nothing-to-hide-2ee93b6c-636a-4e8f-bc30-04f77a3f136e",
+  "leida": 3,
+  "id": "img:nothing-to-hide-2ee93b6c-636a-4e8f-bc30-04f77a3f136e",
+  "platform": "image",
+  "vid": "nothing-to-hide-2ee93b6c-636a-4e8f-bc30-04f77a3f136e",
+  "url": "https://www.adsoftheworld.com/campaigns/nothing-to-hide-2ee93b6c-636a-4e8f-bc30-04f77a3f136e",
+  "thumb": "https://image.adsoftheworld.com/qu841xjp208aqu62cx8vnllb3175",
+  "img": "https://image.adsoftheworld.com/qu841xjp208aqu62cx8vnllb3175",
+  "imgs": [
+   "https://image.adsoftheworld.com/qu841xjp208aqu62cx8vnllb3175",
+   "https://image.adsoftheworld.com/moozu6jwa5cggud3kf1o0m70iiwp",
+   "https://image.adsoftheworld.com/dksx2g9m5l3cxgsxi0a2kjzbg24o"
+  ],
+  "desc": "Siete chips has nothing to hide about its ingredients.",
+  "credits": [
+   [
+    "Advertising School",
+    "S.I. Newhouse School of Public Communication"
+   ],
+   [
+    "Art Director",
+    "Sage Smith"
+   ],
+   [
+    "Instructor",
+    "Mel White"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Hinge: No Longer Seeking a Groom",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/no-longer-seeking-a-groom",
+  "leida": 3,
+  "id": "img:no-longer-seeking-a-groom",
+  "platform": "image",
+  "vid": "no-longer-seeking-a-groom",
+  "url": "https://www.adsoftheworld.com/campaigns/no-longer-seeking-a-groom",
+  "thumb": "https://image.adsoftheworld.com/zdnm8w97lrg788juytqppvanr73z",
+  "img": "https://image.adsoftheworld.com/zdnm8w97lrg788juytqppvanr73z",
+  "imgs": [
+   "https://image.adsoftheworld.com/zdnm8w97lrg788juytqppvanr73z"
+  ],
+  "desc": "The matrimonial ads are where families have long gone to find a match. On Sunday, one family used them to announce one that was already made. The parents of Chandigarh-based Prachi Joshi announced that they are no longer seeking a groom for their daughter. She found her match, Rishabh Bhatnagar, on Hinge, the app designed to be deleted.\n\nConceptualised by Toaster INSEA and Hinge, the Hingemonial stood out on a matrimonial page full of searches. It was the only ad where the search was already over, because the daughter had found her match herself. The idea was simple: take the most traditional, family-led space for finding a partner, and let parents use it to celebrate a choice their child made on her own.\n\nIra G, Chief Creative Officer, Toaster INSEA, said: \"Marriages in India are increasingly moving towards being self-led. People are choosing their partners on their own terms, and families remain very much a part of the story, cheering them on rather than leading the search. With Hingemonials, we wanted to honour both. The matrimonial page has long been where families went looking for a match, so it felt like the right place for one family to share that the search was over. For Hinge, there is no better story than that, and we are proud that Toaster got to tell it.\"\n\n“From the morning paper to the family WhatsApp group, the Hingemonial has found its way into the conversations where these choices are shared, and celebrated.\" Ira added.",
+  "credits": [],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Modern Surfaces: Defy Beauty By Doing Something Beautiful",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/defy-beauty-by-doing-something-beautiful",
+  "leida": 3,
+  "id": "img:defy-beauty-by-doing-something-beautiful",
+  "platform": "image",
+  "vid": "defy-beauty-by-doing-something-beautiful",
+  "url": "https://www.adsoftheworld.com/campaigns/defy-beauty-by-doing-something-beautiful",
+  "thumb": "https://image.adsoftheworld.com/mv7t85zne9bfb2y00dc6emasjvls",
+  "img": "https://image.adsoftheworld.com/mv7t85zne9bfb2y00dc6emasjvls",
+  "imgs": [
+   "https://image.adsoftheworld.com/mv7t85zne9bfb2y00dc6emasjvls",
+   "https://image.adsoftheworld.com/xemtdqcsh3ew7v94yf3wbcyqlpde",
+   "https://image.adsoftheworld.com/p3q6he26spnfjh22x99k402vbz6g",
+   "https://image.adsoftheworld.com/2lw0a5l9kklmc5pmz8dy6g3r6qso",
+   "https://image.adsoftheworld.com/uv908pgyhe2s0b4z406o6t2lxo3j"
+  ],
+  "desc": "Designers and architects very often view “green” materials as a compromise to their design aesthetic. So rather then lead with the “recycled” label and limit potential acceptance, we embraced the need to inspire. The message? Modern Surfaces has uniquely beautiful brands to satisfy the looks designers seek. While getting rid of waste in the process. A better idea for us all.",
+  "credits": [
+   [
+    "Advertising Agency (School)",
+    "The Republik"
+   ],
+   [
+    "Chief Creative Officer",
+    "Robert Shaw West"
+   ],
+   [
+    "Copywriters",
+    "Brad Magner, Matt Shapiro"
+   ],
+   [
+    "Chief Strategist",
+    "Dwayne Fry"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Mynd for Good: All I want for Christmas is a safe place.",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/all-i-want-for-christmas-is-a-safe-place",
+  "leida": 3,
+  "id": "img:all-i-want-for-christmas-is-a-safe-place",
+  "platform": "image",
+  "vid": "all-i-want-for-christmas-is-a-safe-place",
+  "url": "https://www.adsoftheworld.com/campaigns/all-i-want-for-christmas-is-a-safe-place",
+  "thumb": "https://image.adsoftheworld.com/js0ulmsfnl1npxj2pw7wnp31tjes",
+  "img": "https://image.adsoftheworld.com/js0ulmsfnl1npxj2pw7wnp31tjes",
+  "imgs": [
+   "https://image.adsoftheworld.com/js0ulmsfnl1npxj2pw7wnp31tjes"
+  ],
+  "desc": "At Christmas, we all make wishes. But there are wishes that should be rights.\n\nTo mark World Human Rights Day, a message to remind us that no one should have to risk their life to reach a safe place.",
+  "credits": [
+   [
+    "Creative Director",
+    "Roberto Ferrario"
+   ],
+   [
+    "Senior Art Director",
+    "Leonardo Luzzi"
+   ],
+   [
+    "Senior Copywriter",
+    "Silvia Maria Sardi"
+   ],
+   [
+    "Account Executive",
+    "Lara Parisi"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "John Richmond: RICH",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/rich-f2a2a536-bd67-42ac-8d5a-8f1145088a91",
+  "leida": 3,
+  "id": "mp4:rich-f2a2a536-bd67-42ac-8d5a-8f1145088a91",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/nrffhcas4t9xplwvdts6dicycsth.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/rich-f2a2a536-bd67-42ac-8d5a-8f1145088a91",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBeEVRRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--5efec7dc94c8096a1fba32a053379babd5aedbc1/rich_john_richmond_adv_01.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Coasmedas: SquadMedas",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/squadmedas",
+  "leida": 3,
+  "id": "mp4:squadmedas",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/qlj8d3oqm2n9gh01ffmeoi8zlghe.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/squadmedas",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBMzBMRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--ce7a44e8b7462e9f5ace2d74570ee8653976d699/Poratda%20copia.png",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Movistar: Christmas Ghosting",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/christmas-ghosting-86c93f9f-3428-4567-8097-45d3b26dd0e4",
+  "leida": 3,
+  "id": "img:christmas-ghosting-86c93f9f-3428-4567-8097-45d3b26dd0e4",
+  "platform": "image",
+  "vid": "christmas-ghosting-86c93f9f-3428-4567-8097-45d3b26dd0e4",
+  "url": "https://www.adsoftheworld.com/campaigns/christmas-ghosting-86c93f9f-3428-4567-8097-45d3b26dd0e4",
+  "thumb": "https://image.adsoftheworld.com/1t1rgodhj2m0n227qrt5bi18urom",
+  "img": "https://image.adsoftheworld.com/1t1rgodhj2m0n227qrt5bi18urom",
+  "imgs": [
+   "https://image.adsoftheworld.com/1t1rgodhj2m0n227qrt5bi18urom",
+   "https://image.adsoftheworld.com/uqx1zy6amu8w18a6nu0pw3whyzj1",
+   "https://image.adsoftheworld.com/3hrgqyirila68spaybp4yb0lmsk7",
+   "https://image.adsoftheworld.com/08dgjwgji6c7tyg6qcgsk989auh3"
+  ],
+  "desc": "",
+  "credits": [
+   [
+    "Agency",
+    "Bright"
+   ],
+   [
+    "Brand",
+    "Movistar"
+   ],
+   [
+    "CEO",
+    "Diego Reves"
+   ],
+   [
+    "ECD",
+    "Daniel Saavedra"
+   ],
+   [
+    "CD",
+    "Jefferson Porras"
+   ],
+   [
+    "AD",
+    "Gary Saavedra"
+   ],
+   [
+    "PD",
+    "Toribio Ezcurra"
+   ],
+   [
+    "AM",
+    "Teresa Hirashima"
+   ],
+   [
+    "AM",
+    "Andrea Padilla"
+   ],
+   [
+    "AM",
+    "Sheyla Olivry"
+   ],
+   [
+    "Photography",
+    "Alex Freundt"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Prefeitura de Goiânia: Don´t drive with a lead foot.",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/don-t-drive-with-a-lead-foot",
+  "leida": 3,
+  "id": "mp4:don-t-drive-with-a-lead-foot",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/xbk9a6mg0fwbqrofuafh4ok5vrxc.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/don-t-drive-with-a-lead-foot",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNXdLRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--20912a0c9f4dec610af02bd945ceab6794c56e1e/LEAD-FOOT.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Issue Color: Five Minutes",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/five-minutes",
+  "leida": 3,
+  "id": "img:five-minutes",
+  "platform": "image",
+  "vid": "five-minutes",
+  "url": "https://www.adsoftheworld.com/campaigns/five-minutes",
+  "thumb": "https://image.adsoftheworld.com/oadgf9i6h65t2172zp5ne8uf5yx7",
+  "img": "https://image.adsoftheworld.com/oadgf9i6h65t2172zp5ne8uf5yx7",
+  "imgs": [
+   "https://image.adsoftheworld.com/oadgf9i6h65t2172zp5ne8uf5yx7",
+   "https://image.adsoftheworld.com/tnecxf26b62jbqnoehe31i4xkdtz"
+  ],
+  "desc": "",
+  "credits": [
+   [
+    "Client",
+    "Brandisco & Issue Color"
+   ],
+   [
+    "Brandisco CEO",
+    "Marco Antonio Rivera"
+   ],
+   [
+    "Marketing Manager",
+    "Fabiola Salazar"
+   ],
+   [
+    "Advertising Agency",
+    "Fiasco, Lima, Peru"
+   ],
+   [
+    "Chief Creative Officer",
+    "Gabriel Bergelund"
+   ],
+   [
+    "Creative Supervisor",
+    "Theo Carlín"
+   ],
+   [
+    "Art Director",
+    "Josué Alejo"
+   ],
+   [
+    "Copywriter",
+    "Theo Carlín"
+   ],
+   [
+    "Account Director",
+    "Romina Salas"
+   ],
+   [
+    "Account Executive",
+    "Claudia Notario"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Tagmelle: A Beauty Experience That Feels Like a Love Letter to Yourself",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/turning-everyday-beauty-into-a-celebration-of-individuality",
+  "leida": 3,
+  "id": "mp4:turning-everyday-beauty-into-a-celebration-of-individuality",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/bmvr22m6y7byn8hgyjsmdcakyu1q.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/turning-everyday-beauty-into-a-celebration-of-individuality",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBL2dJRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--24f5bdfccea82d4427f4b8ad2ba78238ddfb583b/presentation%20behance-12.png",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Talent Pharma: From Airborne Allergens to the Freedom of Breathing",
+  "views": null,
+  "date": "2026-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/from-airborne-allergens-to-the-freedom-of-breathing",
+  "leida": 3,
+  "id": "img:from-airborne-allergens-to-the-freedom-of-breathing",
+  "platform": "image",
+  "vid": "from-airborne-allergens-to-the-freedom-of-breathing",
+  "url": "https://www.adsoftheworld.com/campaigns/from-airborne-allergens-to-the-freedom-of-breathing",
+  "thumb": "https://image.adsoftheworld.com/4z5orihoe51a4yeknugrt74wg3v6",
+  "img": "https://image.adsoftheworld.com/4z5orihoe51a4yeknugrt74wg3v6",
+  "imgs": [
+   "https://image.adsoftheworld.com/4z5orihoe51a4yeknugrt74wg3v6",
+   "https://image.adsoftheworld.com/6mk8bf7udsgxc5qcdndy09yyffju",
+   "https://image.adsoftheworld.com/lyo1wnmgzmyxux9oe0y2o6tb9xq2",
+   "https://image.adsoftheworld.com/0eo3r107vgk66fh9glkmeamhxoa5",
+   "https://image.adsoftheworld.com/ysu2ddz9z5dqh2ptkz7nkhr658fh",
+   "https://image.adsoftheworld.com/zmhmtc6nf5lbypfr98r8wk29x0w6",
+   "https://image.adsoftheworld.com/djc8vuvq2sqbbdk9gwg1e7icft4g",
+   "https://image.adsoftheworld.com/ivb56fulm5s3s0xd9r84m5dy4rcf",
+   "https://image.adsoftheworld.com/g8sbbe9luzqdrm15926chkbwhlld",
+   "https://image.adsoftheworld.com/01gyur15ui2j17j2h5f9kkxnircu",
+   "https://image.adsoftheworld.com/y4k76zi2a5i3ga1o76bbu6u53bzs"
+  ],
+  "desc": "At Marklinica, we transformed the science of nasal allergy relief into a visual expression of the freedom to breathe.\n\nDeveloped for Talent Pharma Group, Ventabetamy is a nasal spray whose packaging identity draws inspiration from dandelions and their airborne seeds, symbolizing environmental allergens while evoking lightness, airflow, and breathing comfort.\n\nMarklinica’s art direction combines refreshing sky blues, vibrant yellow accents, clean typography, and delicate botanical imagery, balancing pharmaceutical credibility with contemporary aesthetics.\n\nBeyond packaging, the visual identity extends into a cinematic advertising campaign featuring personified active ingredients, illuminated airflow pathways, and immersive natural environments.\n\nThe result is a distinctive pharmaceutical packaging identity that transforms the invisible science of nasal relief into a tangible visual experience.",
+  "credits": [
+   [
+    "Marketing House",
+    "Marklinica"
+   ],
+   [
+    "Art Director",
+    "Rana Mohsen"
+   ],
+   [
+    "Presentation Designer",
+    "Ibrahim Embaby"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
   "id": "yt:lLSxDqGdjlY",
   "platform": "youtube",
   "vid": "lLSxDqGdjlY",
   "title": "Fine Tuning | Comedy Short Film about Relationships",
   "url": "https://www.youtube.com/watch?v=lLSxDqGdjlY",
   "thumb": "https://i1.ytimg.com/vi/lLSxDqGdjlY/hqdefault.jpg",
-  "views": 25892,
+  "views": 25932,
   "date": "2026-11-30",
   "source": "Short of the Week",
   "tipo": "Short film",
@@ -902,7 +2444,7 @@
   "title": "Exploring Chinese Calligraphy Through Ink, Theatre & Technology",
   "url": "https://www.youtube.com/watch?v=e6CLAFWOWhE",
   "thumb": "https://i2.ytimg.com/vi/e6CLAFWOWhE/hqdefault.jpg",
-  "views": 2387,
+  "views": 2388,
   "date": "2026-11-29",
   "source": "NOWNESS",
   "tipo": "Fashion film",
@@ -916,7 +2458,7 @@
   "title": "Souvenir | SXSW 2026 Award-Winner",
   "url": "https://www.youtube.com/watch?v=8XnzEckl4U0",
   "thumb": "https://i1.ytimg.com/vi/8XnzEckl4U0/hqdefault.jpg",
-  "views": 274591,
+  "views": 276601,
   "date": "2026-11-28",
   "source": "Short of the Week",
   "tipo": "Short film",
@@ -1206,7 +2748,7 @@
   "title": "Kelsey Lu & Solange Knowles lead NYC artist Jacolby Satterwhite’s video game trip into queer joy",
   "url": "https://www.youtube.com/watch?v=GucTD5Lc_EA",
   "thumb": "https://i4.ytimg.com/vi/GucTD5Lc_EA/hqdefault.jpg",
-  "views": 7298,
+  "views": 7299,
   "date": "2026-11-18",
   "source": "NOWNESS",
   "tipo": "Fashion film",
@@ -1278,7 +2820,7 @@
   "title": "Beast Of The Seine | Award-Winning Animated Short Film",
   "url": "https://www.youtube.com/watch?v=TIqWlo8OUrw",
   "thumb": "https://i1.ytimg.com/vi/TIqWlo8OUrw/hqdefault.jpg",
-  "views": 15663,
+  "views": 15668,
   "date": "2026-11-16",
   "source": "Short of the Week",
   "tipo": "Short film",
@@ -1377,7 +2919,7 @@
   "title": "A rich mosaic of everyday life in Los Angeles | Passersby",
   "url": "https://www.youtube.com/watch?v=fGoR4BptKOM",
   "thumb": "https://i3.ytimg.com/vi/fGoR4BptKOM/hqdefault.jpg",
-  "views": 1571,
+  "views": 1570,
   "date": "2026-11-11",
   "source": "Aeon Video",
   "tipo": "Documentary",
@@ -1405,7 +2947,7 @@
   "title": "Dodger | Short Film about a Future War in Australia",
   "url": "https://www.youtube.com/watch?v=F7z050qlT7w",
   "thumb": "https://i3.ytimg.com/vi/F7z050qlT7w/hqdefault.jpg",
-  "views": 101046,
+  "views": 101123,
   "date": "2026-11-09",
   "source": "Short of the Week",
   "tipo": "Short film",
@@ -1491,7 +3033,7 @@
   "title": "A 16mm study of stillness and solitude in rural Germany, observing 70-year-old Lambert’s philosophy",
   "url": "https://www.youtube.com/watch?v=MwLgDqDOZ4o",
   "thumb": "https://i2.ytimg.com/vi/MwLgDqDOZ4o/hqdefault.jpg",
-  "views": 20233,
+  "views": 20236,
   "date": "2026-11-04",
   "source": "NOWNESS",
   "tipo": "Fashion film",
@@ -1519,7 +3061,7 @@
   "title": "Penny, Here | Documentary Short Film",
   "url": "https://www.youtube.com/watch?v=Fi15jnvJY4E",
   "thumb": "https://i3.ytimg.com/vi/Fi15jnvJY4E/hqdefault.jpg",
-  "views": 10284,
+  "views": 10285,
   "date": "2026-11-02",
   "source": "Short of the Week",
   "tipo": "Short film",
@@ -1735,6 +3277,105 @@
   "added": "2026-12-15"
  },
  {
+  "title": "Brighter Bee: Brighter Bee Jagaddhatri Puja Campaign 2026",
+  "views": null,
+  "date": "2026-11-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/brighter-bee-jagaddhatri-puja-campaign-2026",
+  "leida": 3,
+  "id": "img:brighter-bee-jagaddhatri-puja-campaign-2026",
+  "platform": "image",
+  "vid": "brighter-bee-jagaddhatri-puja-campaign-2026",
+  "url": "https://www.adsoftheworld.com/campaigns/brighter-bee-jagaddhatri-puja-campaign-2026",
+  "thumb": "https://image.adsoftheworld.com/mjtci85qri94hqe892tsnqvc7mdo",
+  "img": "https://image.adsoftheworld.com/mjtci85qri94hqe892tsnqvc7mdo",
+  "imgs": [
+   "https://image.adsoftheworld.com/mjtci85qri94hqe892tsnqvc7mdo",
+   "https://image.adsoftheworld.com/ws0uacjqw9p4m1kue5d00wmsrpvv"
+  ],
+  "desc": "During Jagaddhatri Puja- one of the the largest cultural and religious festivals in West Bengal, India; every brand competes for attention with conventional festive greetings. Brighter Bee, a real estate and construction brand based in Chandannagar, wanted to extend festive wishes while seamlessly reinforcing its core promise of building quality homes.\n\nThe Idea:\n\nInstead of relying on stereotypical festive imagery, we fused iconic symbols of Durga Puja directly with the raw materials and tools of home construction. By treating architectural elements as sacred festive motifs, the campaign turns the act of building a home into an act of devotion and celebration.\n\nExecution:\n\n• Visual 1 (The Concrete Dhak): The traditional dhak (ceremonial drum) and its rhythmic soundwaves are sculpted entirely out of raw concrete, accented by real marigolds and lotus buds. The headline reads: \"To the rhythm of the dhak, may your home shine bright.\"\n\nA minimalist, culturally rooted festive campaign that stands out in a cluttered holiday landscape by turning construction craft into festive art.",
+  "credits": [
+   [
+    "Agency",
+    "Prasun Creations"
+   ],
+   [
+    "Brands",
+    "Brighter Bee"
+   ],
+   [
+    "Art Director",
+    "Prasun Adhikary"
+   ],
+   [
+    "Copywriter",
+    "Purbasha Sana"
+   ],
+   [
+    "Studio Manager",
+    "Soumen Das"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Exmark: Still By Your Side",
+  "views": null,
+  "date": "2026-11-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/still-by-your-side",
+  "leida": 3,
+  "id": "mp4:still-by-your-side",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/m9g4utu1tcsragspggdgac3odcoh.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/still-by-your-side",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBenNMRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--4dbab58025996b9672588bd67324be3dc3665d83/Exmark_StillByYourSide_A01.png",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Herbale: Super-Fast Reply for Incoming Pain",
+  "views": null,
+  "date": "2026-11-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/super-fast-reply-for-incoming-pain",
+  "leida": 3,
+  "id": "img:super-fast-reply-for-incoming-pain",
+  "platform": "image",
+  "vid": "super-fast-reply-for-incoming-pain",
+  "url": "https://www.adsoftheworld.com/campaigns/super-fast-reply-for-incoming-pain",
+  "thumb": "https://image.adsoftheworld.com/tmu6v73yy8n7vxefm9v8pxobt3m4",
+  "img": "https://image.adsoftheworld.com/tmu6v73yy8n7vxefm9v8pxobt3m4",
+  "imgs": [
+   "https://image.adsoftheworld.com/tmu6v73yy8n7vxefm9v8pxobt3m4",
+   "https://image.adsoftheworld.com/grizefidkrxej1eeqgj16a0zamux",
+   "https://image.adsoftheworld.com/5oaozrf404nhynoabu9akvoc767c"
+  ],
+  "desc": "When pain comes charging at you, you want relief that responds just as quickly.\n\nFor Herbale Body Pain Liquid + Massager, we brought this insight to life through an exaggerated, humorous visual metaphor. A charging bull personifies incoming pain, while a man desperately reaching for Herbale dramatizes the urgency of seeking relief.\n\nSet against a distinctly South Indian backdrop, the creative combines cinematic action, regional humour and catchy Tanglish wordplay to communicate the product's core proposition: deep-penetrating, quick pain relief.\n\nThe campaign line, “Deeeeeep-ah. Quick-ah!”, transforms a functional product benefit into a memorable brand expression, while highlighting the Ayurvedic formulation and innovative in-built massage nozzle.\n\nMoving away from conventional pain-relief advertising that focuses on grimacing faces and highlighted pain points, the campaign makes pain the antagonist and turns the pursuit of relief into an entertaining visual spectacle.\n\nBecause when pain comes charging, relief shouldn't keep you waiting.",
+  "credits": [
+   [
+    "Advertising Agency",
+    "Ayatiworks"
+   ],
+   [
+    "Art Director",
+    "R Gopi"
+   ],
+   [
+    "Creative Director",
+    "CN Selva Kumar"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
   "id": "art:artlist-vs-soundraw-vs-beatoven-ai-music",
   "platform": "article",
   "vid": "articles/artlist-vs-soundraw-vs-beatoven-ai-music.json",
@@ -1771,7 +3412,7 @@
   "title": "Brazilian actress Valentina Herszage is forced to read U.S. villain monologues as life imitates art",
   "url": "https://www.youtube.com/watch?v=G2NIU5L7e2Y",
   "thumb": "https://i4.ytimg.com/vi/G2NIU5L7e2Y/hqdefault.jpg",
-  "views": 17461,
+  "views": 17465,
   "date": "2026-10-30",
   "source": "NOWNESS",
   "tipo": "Fashion film",
@@ -1785,7 +3426,7 @@
   "title": "Zar | Award-Winning Horror Short Film",
   "url": "https://www.youtube.com/watch?v=uPscy_xdqIA",
   "thumb": "https://i2.ytimg.com/vi/uPscy_xdqIA/hqdefault.jpg",
-  "views": 452246,
+  "views": 452378,
   "date": "2026-10-30",
   "source": "Short of the Week",
   "tipo": "Short film",
@@ -2077,7 +3718,7 @@
   "title": "An Iranian couple searches for the stranger carrying their son’s heart | I Won't Remain Alone",
   "url": "https://www.youtube.com/watch?v=BXGo3WLK5-E",
   "thumb": "https://i3.ytimg.com/vi/BXGo3WLK5-E/hqdefault.jpg",
-  "views": 2420,
+  "views": 2421,
   "date": "2026-10-07",
   "source": "Aeon Video",
   "tipo": "Documentary",
@@ -2310,7 +3951,7 @@
   "title": "When tech titans tell us to adapt or die, we needn’t listen | The End of Humanity",
   "url": "https://www.youtube.com/watch?v=imWG6imIWbE",
   "thumb": "https://i2.ytimg.com/vi/imWG6imIWbE/hqdefault.jpg",
-  "views": 29233,
+  "views": 29235,
   "date": "2026-09-30",
   "source": "Aeon Video",
   "tipo": "Documentary",
@@ -2471,7 +4112,7 @@
   "title": "Are we ever really done seeing a movie? On ‘Platoon’ and memory | Video Essay",
   "url": "https://www.youtube.com/watch?v=2lS2AZC6g4k",
   "thumb": "https://i3.ytimg.com/vi/2lS2AZC6g4k/hqdefault.jpg",
-  "views": 1470,
+  "views": 1471,
   "date": "2026-09-16",
   "source": "Aeon Video",
   "tipo": "Documentary",
@@ -4959,6 +6600,22 @@
   "added": "2026-12-15"
  },
  {
+  "title": "zaza: Reinterpreting Arab Geometry Through Street Food",
+  "views": null,
+  "date": "2026-03-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/reinterpreting-arab-geometry-through-street-food",
+  "leida": 3,
+  "id": "vm:1251250005",
+  "platform": "vimeo",
+  "vid": "1251250005",
+  "url": "https://vimeo.com/1251250005",
+  "thumb": "",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
   "id": "art:baby-monkey-punch",
   "platform": "article",
   "vid": "articles/baby-monkey-punch.json",
@@ -5503,6 +7160,76 @@
   "added": "2026-12-15"
  },
  {
+  "title": "Miqyal Al Jabal: A Visual Language Rooted in Aseer",
+  "views": null,
+  "date": "2026-01-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/a-visual-language-rooted-in-aseer",
+  "leida": 3,
+  "id": "img:a-visual-language-rooted-in-aseer",
+  "platform": "image",
+  "vid": "a-visual-language-rooted-in-aseer",
+  "url": "https://www.adsoftheworld.com/campaigns/a-visual-language-rooted-in-aseer",
+  "thumb": "https://image.adsoftheworld.com/naa39u2dskscjd7ubjrt2k4123jw",
+  "img": "https://image.adsoftheworld.com/naa39u2dskscjd7ubjrt2k4123jw",
+  "imgs": [
+   "https://image.adsoftheworld.com/naa39u2dskscjd7ubjrt2k4123jw",
+   "https://image.adsoftheworld.com/d5z0sras1edxte999a26g4a4dpk3",
+   "https://image.adsoftheworld.com/gtyjdth0kdx6a6iachtddnsko7pd",
+   "https://image.adsoftheworld.com/0fuiftr0kcl28azoysyug4zs600d",
+   "https://image.adsoftheworld.com/e67sxie9h3q2rsyxgiatddjlwp3y",
+   "https://image.adsoftheworld.com/11exm23de7wxjx5rfx7cj5abmxxs",
+   "https://image.adsoftheworld.com/ne13ftk5l9zqx7kd1oh2apn4h82w",
+   "https://image.adsoftheworld.com/5bsky7l458fxukvqku3gb56fvlhk",
+   "https://image.adsoftheworld.com/mvkck3tzcrymmbgdm50nw73x5wjk",
+   "https://image.adsoftheworld.com/6kdp7ieikhg7r8ytebzceo0an19e",
+   "https://image.adsoftheworld.com/maamp9crxjzoh2159reg4xzzi3ua"
+  ],
+  "desc": "Miqyal Al Jabal is a Saudi restaurant brand rooted in the cultural heritage, culinary traditions and natural landscape of the Aseer region.\n\nThe creative concept draws upon two significant regional references: Al-Qatt Al-Asiri, the traditional decorative art of Aseer, and the juniper tree, an integral part of the region's mountainous landscape.\n\nAt the heart of the identity lies an original illustration featuring a young juniper tree surrounded by intricate geometric compositions inspired by traditional Aseeri art. The composition brings together the region's natural environment and artistic heritage within a distinctive visual narrative.\n\nThese cultural references are developed into a cohesive visual system encompassing Arabic typography, illustrations, ornamental patterns, packaging and branded applications.\n\nThe project also includes a dedicated Aseer Pattern Book, documenting the decorative elements and establishing a structured reference for their application throughout the identity.\n\nMiqyal Al Jabal presents a contemporary interpretation of regional heritage, connecting Saudi culinary culture with the artistic traditions and natural identity of Aseer through a culturally grounded brand experience.",
+  "credits": [
+   [
+    "Independent Designer",
+    "Majd Kamal, Jordan"
+   ],
+   [
+    "Brand Strategy",
+    "Majd Kamal"
+   ],
+   [
+    "Creative Direction",
+    "Majd Kamal"
+   ],
+   [
+    "Art Direction",
+    "Majd Kamal"
+   ],
+   [
+    "Visual Identity Design",
+    "Majd Kamal"
+   ],
+   [
+    "Arabic Lettering",
+    "Majd Kamal"
+   ],
+   [
+    "Illustration",
+    "Majd Kamal"
+   ],
+   [
+    "Pattern Design",
+    "Majd Kamal"
+   ],
+   [
+    "Packaging Design",
+    "Majd Kamal"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
   "id": "vm:1147325999",
   "platform": "vimeo",
   "vid": "1147325999",
@@ -5657,6 +7384,22 @@
   "tipo": "Ad",
   "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
   "added": "2026-12-15"
+ },
+ {
+  "title": "Que Choisir Ensemble: La Goutte de Trop: The Last Drop for Water Polluters",
+  "views": null,
+  "date": "2025-12-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/la-goutte-de-trop-the-last-drop-for-water-polluters",
+  "leida": 3,
+  "id": "mp4:la-goutte-de-trop-the-last-drop-for-water-polluters",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/qv1lkrx00nfl9tjcs9bbocz7unw1.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/la-goutte-de-trop-the-last-drop-for-water-polluters",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBMmtJRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--78449a08a7591b55d9710c3d629a3e963d1f4638/qce-la-goutte-de-trop-preview.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
  },
  {
   "title": "Prière de ne Pas Skipper (Please Don’t Skip)",
@@ -7387,6 +9130,22 @@
   "added": "2026-12-16"
  },
  {
+  "title": "Schweppes: Martian Encounter",
+  "views": null,
+  "date": "2025-05-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/martian-encounter",
+  "leida": 3,
+  "id": "yt:yEEKHaQefMw",
+  "platform": "youtube",
+  "vid": "yEEKHaQefMw",
+  "url": "https://www.youtube.com/watch?v=yEEKHaQefMw",
+  "thumb": "https://i.ytimg.com/vi/yEEKHaQefMw/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-15"
+ },
+ {
   "title": "IRN-BRU: Unicorn Tears and Nessie Nectar",
   "views": null,
   "date": "2025-04-01",
@@ -7707,22 +9466,6 @@
   "added": "2026-12-16"
  },
  {
-  "title": "Schweppes: FIRST STEP ON MARS",
-  "views": null,
-  "date": "2025-03-01",
-  "source": "Ads of the World — Admin's Choice",
-  "page": "https://www.adsoftheworld.com/campaigns/first-step-on-mars",
-  "leida": 3,
-  "id": "yt:yEEKHaQefMw",
-  "platform": "youtube",
-  "vid": "yEEKHaQefMw",
-  "url": "https://www.youtube.com/watch?v=yEEKHaQefMw",
-  "thumb": "https://i.ytimg.com/vi/yEEKHaQefMw/hqdefault.jpg",
-  "tipo": "Ad",
-  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
-  "added": "2026-12-15"
- },
- {
   "title": "Lay's: Every Story Starts With a Bite",
   "views": null,
   "date": "2025-03-01",
@@ -7749,9 +9492,57 @@
   "platform": "image",
   "vid": "ad-attack",
   "url": "https://www.adsoftheworld.com/campaigns/ad-attack",
-  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBeWI0RVE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--90929c5b9c4dbe6cf96d3e9630fe45920740b701/Ad%20Attack%20cat%201.jpg",
-  "img": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBeWI0RVE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--90929c5b9c4dbe6cf96d3e9630fe45920740b701/Ad%20Attack%20cat%201.jpg",
-  "tipo": "Print",
+  "thumb": "https://image.adsoftheworld.com/8ts8z5yt06r0673sh5f0mjydlnwp",
+  "img": "https://image.adsoftheworld.com/8ts8z5yt06r0673sh5f0mjydlnwp",
+  "imgs": [
+   "https://image.adsoftheworld.com/8ts8z5yt06r0673sh5f0mjydlnwp",
+   "https://image.adsoftheworld.com/tgpf8g3mnr0rbda5er90s918rwzw",
+   "https://image.adsoftheworld.com/72txppdsecjj6b1hc2cxp3ottt4y",
+   "https://image.adsoftheworld.com/o7byvhoz9zuemze3cjdx1vealdvg",
+   "https://image.adsoftheworld.com/8i0mltayz1me61uhivn806zss525",
+   "https://image.adsoftheworld.com/c2wfl0v0ghwcyttzyj18whu3k7f0"
+  ],
+  "desc": "No pack of DREAMIES™ treats are safe as hundreds of cats claw across billboards as part of a new out of home (OOH) and social campaign, showing the lengths cats will go to get their paws on the irresistible treats.\n\nLondon streets, including Kingsland Road and Shoreditch's Quaker Street, are under attack by gangs of hungry cats, scaling buildings in a bid to reach the giant DREAMIES™ pack on the posters.\n\nThe special build ‘Ad Attack’ sites feature unmissable 3D models of moggies taking over the locations by climbing drainpipes, stalking rooftops and hanging off billboards. The hand-painted fibreglass felines were created using 3D renders based on poses of real cats looking for DREAMIES™ treats.\n\nThis campaign is created by adam&eveDDB London, with media partners Essence Mediacom, Jack Agency/Build Hollywood, Blow Up Outdoor/PKS Media Solutions and Group M OOH. Consumer PR is handled by Cirkle.\n\nThe OOH activity is supported by a social and influencer campaign, featuring key MARS brand ambassadors including Chris Hall and Benedict Townsend.\n\nThe new campaign cements DREAMIES™ treats, which 95% of cats find irresistible, as the ultimate reward for cats in people’s minds.\n\nHala Sinno, DREAMIES™ European Brand Director, MARS said: \"We're thrilled to introduce this exciting new campaign for DREAMIES™ Treats, inspired by the simple truth that cats will do anything for our irresistibly tasty treats! Our goal is to celebrate what makes cats so special—highlighting their intelligence, persistence, agility, and cunning—traits that remind us of just how much more fun life is with them around.\"\n\nAnt Nelson and Mike Sutherland, Chief Creative Officers at adam&eveDDB London, said: “Cats can be cool, calm and collected, but place a pack of DREAMIES™ treats near them and it’s a completely different story. These special builds show the cunning and creative lengths our feline friends will go to in a bid to get their paws on the product.”",
+  "credits": [
+   [
+    "Client",
+    "MARS"
+   ],
+   [
+    "Brand",
+    "DREAMIESTM"
+   ],
+   [
+    "Project/Campaign Name",
+    "Ad Attack"
+   ],
+   [
+    "Agency",
+    "adam&eveDDB"
+   ],
+   [
+    "Design",
+    "Carl Warren"
+   ],
+   [
+    "Consumer PR",
+    "Cirkle"
+   ],
+   [
+    "Trade PR",
+    "Persuasion"
+   ],
+   [
+    "Social & Influencer Agency",
+    "Brainlabs"
+   ],
+   [
+    "Organic TikTok agency",
+    "Passionfruit"
+   ]
+  ],
+  "medium": "OOH Outdoor",
+  "tipo": "Ad",
   "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
   "added": "2026-12-16"
  },
@@ -7929,6 +9720,64 @@
   "thumb": "https://i.ytimg.com/vi/4tzM4HyTZMA/hqdefault.jpg",
   "tipo": "Ad",
   "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Qasder: From Foil to a Visual Language",
+  "views": null,
+  "date": "2025-03-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/from-foil-to-a-visual-language",
+  "leida": 3,
+  "id": "img:from-foil-to-a-visual-language",
+  "platform": "image",
+  "vid": "from-foil-to-a-visual-language",
+  "url": "https://www.adsoftheworld.com/campaigns/from-foil-to-a-visual-language",
+  "thumb": "https://image.adsoftheworld.com/bft5ronoler2h5k8iboi217z1xz9",
+  "img": "https://image.adsoftheworld.com/bft5ronoler2h5k8iboi217z1xz9",
+  "imgs": [
+   "https://image.adsoftheworld.com/bft5ronoler2h5k8iboi217z1xz9",
+   "https://image.adsoftheworld.com/k1n18kutuu91jk6krusw8wcgiyrt",
+   "https://image.adsoftheworld.com/7by2wmifhl9kt5ba16nj6wbldh9j",
+   "https://image.adsoftheworld.com/417706ohl5snzof7hh0twxlyv7ua",
+   "https://image.adsoftheworld.com/6ss9c31tdsfz5x4h8vukn1zyrvwz",
+   "https://image.adsoftheworld.com/5c0bfovytldwas5l3af0kad80ea6",
+   "https://image.adsoftheworld.com/fvulo327qvy98dtkww9hhk58mt4k",
+   "https://image.adsoftheworld.com/a554fmu1izg3yc6xh037awq0e04b",
+   "https://image.adsoftheworld.com/w9aqdzzpdd6ah536l54dh8cqntor",
+   "https://image.adsoftheworld.com/gjoepitxk4qz1ly0pbxgwy9kk5kp",
+   "https://image.adsoftheworld.com/0jfv17iml4rtv0ze5pv7tqgbpscv"
+  ],
+  "desc": "QASDER is a fast-casual food brand based in Dubai, named after the Arabic word قصدير, commonly used to describe aluminum foil.\n\nThe creative concept transforms an everyday food packaging material into the foundation of an entire brand identity. The sharp folds, angular edges, reflective surfaces and distinctive textures of aluminum foil inform the construction of the bilingual wordmark, typography, graphic elements and packaging system.\n\nA predominantly metallic and monochromatic color palette reflects the material itself, while red introduces a visual reference to heat, energy and the cooking process.\n\nPackaging becomes the central expression of the identity, extending the concept across food containers, takeaway bags, wrapping materials and other customer touchpoints.\n\nRather than treating packaging as a secondary application, QASDER builds its visual identity around the material that defines the everyday experience of street food, transforming its functional properties into a distinctive and recognizable brand language.",
+  "credits": [
+   [
+    "Independent Designer",
+    "Majd Kamal, Jordan"
+   ],
+   [
+    "Creative Direction",
+    "Majd Kamal"
+   ],
+   [
+    "Art Direction",
+    "Majd Kamal"
+   ],
+   [
+    "Visual Identity Design",
+    "Majd Kamal"
+   ],
+   [
+    "Arabic Lettering",
+    "Majd Kamal"
+   ],
+   [
+    "Packaging Design",
+    "Majd Kamal"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
   "added": "2026-12-16"
  },
  {
@@ -8370,9 +10219,77 @@
   "platform": "image",
   "vid": "if-you-know-you-know",
   "url": "https://www.adsoftheworld.com/campaigns/if-you-know-you-know",
-  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBd1lGRVE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--8562b8efaf1b77e03d73575528e5ce622b71c267/P&N.jpg",
-  "img": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBd1lGRVE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--8562b8efaf1b77e03d73575528e5ce622b71c267/P&N.jpg",
-  "tipo": "Print",
+  "thumb": "https://image.adsoftheworld.com/qu74kjntzfdp4pw4wxnp294g5hks",
+  "img": "https://image.adsoftheworld.com/qu74kjntzfdp4pw4wxnp294g5hks",
+  "imgs": [
+   "https://image.adsoftheworld.com/qu74kjntzfdp4pw4wxnp294g5hks",
+   "https://image.adsoftheworld.com/jhueqhxw34tfiu19r2gewso028au",
+   "https://image.adsoftheworld.com/4r7w7qo60a7d7r76d7z1w5q78cns",
+   "https://image.adsoftheworld.com/dj6d62hfl6oo6m7cnj8nt7lhsy9p",
+   "https://image.adsoftheworld.com/3kb41q41mz1ixrsq5t54r4rtg310",
+   "https://image.adsoftheworld.com/5sd8ji8heyr4bxmcnx4jwtw884pq"
+  ],
+  "desc": "Independent creative company Who Wot Why launches new work for Pip & Nut, the UK’s No.2 nut butter brand*.\n\nThe agency’s challenge was to create an impactful OOH campaign to command attention and drive awareness of Pip & Nut’s superior product, and to develop an idea that expresses that not all nut butters are made equal. Transforming advocacy into infatuation, the idea centres around dramatizing what Pip & Nut fans love most about the product; its great taste.\n\nResearch from Pip & Nut and Who Wot Why shows that people are totally wild about the nut butters. In fact, the desire is off the chain. “I have a handbag jar that I take everywhere with me”, says one superfan. “I drink it straight from the jar”, says another.\n\nAn emblem of the brand since its inception, the red squirrel is a core part of Pip & Nut’s identity, first brought to life in communications back in 2019. Now, Who Wot Why is bringing the squirrel energy back, larger and more goggle-eyed than ever. The idea is to deliver the beyond passionate feeling that the targeted superfans have on social media, in their abbreviated tone of voice, on a larger-than-life scale.\n\nThe new OOH work is designed to deliver the out of control feeling of fixation; emotionally engaging the audience who eulogise about the nut butters. A series of executions featuring punchy, social media-defined headlines aims to evoke the feeling of fixation and drive the message that “If You Know You Know” and if you don’t, you’ll want to join in the fun. The campaign marks Pip & Nut’s largest investment in OOH to date. Launching nationwide for the first time, the work will be live across 500+ sites in London and Leeds for three weeks, including high-impact 96s, London Underground, buses and tactical 6s outside of grocers. The media was planned and executed by Build Media Limited.\n\nWho Wot Why has been Pip & Nut’s partner of note for over 5 years and was instrumental in launching its brand platform and first communications back in 2019. Since then, Who Wot Why has delivered multiple campaigns for the brand.\n\nJacq Ellis-Jones, Marketing Director at Pip & Nut says: “Our new campaign is an exciting new chapter in the brand’s development and a genuine reflection of how our audience relates to the product experience and where it fits into their lives. We’ve pulled that off with the same cheeky and punchy tone that has built the brand to date”.\n\nSean Thompson, joint CCO and Co-Founder at Who Wot Why, says: “I love posters that hit peopl",
+  "credits": [
+   [
+    "Advertiser/Brand",
+    "Pip & Nut"
+   ],
+   [
+    "Founder",
+    "Pip Murray"
+   ],
+   [
+    "Marketing Director",
+    "Jacq Ellis-Jones"
+   ],
+   [
+    "Head of Brand",
+    "Jessie Kenneth, Amy Bellchambers"
+   ],
+   [
+    "Creative Agency",
+    "Who Wot Why"
+   ],
+   [
+    "Chief Creative Officers",
+    "Sean Thompson, Matt Gooden"
+   ],
+   [
+    "Strategy Partner",
+    "Joanna Dann"
+   ],
+   [
+    "Joint MDs",
+    "Charles Faircloth, Marissa Jennings"
+   ],
+   [
+    "Writers",
+    "Shishir Patel, Sean Thompson"
+   ],
+   [
+    "Design",
+    "Drew Mogford"
+   ],
+   [
+    "Business Director",
+    "Tash Thomas"
+   ],
+   [
+    "Senior Account Manager",
+    "Tom Donnelly"
+   ],
+   [
+    "Senior Integrated Producer",
+    "Nicola Spence"
+   ],
+   [
+    "Retouching",
+    "Curious Productions"
+   ]
+  ],
+  "medium": "OOH Outdoor",
+  "tipo": "Ad",
   "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
   "added": "2026-12-16"
  },
@@ -8390,6 +10307,58 @@
   "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNW4xRUE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--219303957f4cfe63aabd141405e9e0f2db21e07f/Impero_Sue%20thumb.jpg",
   "tipo": "Ad",
   "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Andy: Wishes That Give You the Potato",
+  "views": null,
+  "date": "2025-01-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/wishes-that-give-you-the-potato",
+  "leida": 3,
+  "id": "img:wishes-that-give-you-the-potato",
+  "platform": "image",
+  "vid": "wishes-that-give-you-the-potato",
+  "url": "https://www.adsoftheworld.com/campaigns/wishes-that-give-you-the-potato",
+  "thumb": "https://image.adsoftheworld.com/4eesm9x3lxh9b4p41g5if6allfeo",
+  "img": "https://image.adsoftheworld.com/4eesm9x3lxh9b4p41g5if6allfeo",
+  "imgs": [
+   "https://image.adsoftheworld.com/4eesm9x3lxh9b4p41g5if6allfeo",
+   "https://image.adsoftheworld.com/ps7sjfvff6u65a4bogk49hkg6024",
+   "https://image.adsoftheworld.com/v9i2zlau0be3pwjo27beuxzoaxgw",
+   "https://image.adsoftheworld.com/7k0as091nagzol9y5j4e880m4rgw",
+   "https://image.adsoftheworld.com/4gbqvm0ydxx21o3fqch2kvwoa85f"
+  ],
+  "desc": "2025 didn't look like a cheerful year: shrinking budgets, political turmoil, and fears of AI replacing everyone. And after last year's banana, we had raised the bar.\n\nIn French, \"avoir la patate\" means to be full of energy, literally \"to have the potato\". So instead of a card, we sent our clients and partners a net of potatoes.\n\nExcept they weren't potatoes. Potato-shaped candies in a real mesh bag, with a real greengrocer's label: \"Andy, the agency that gives you the potato! 2025 edition, 150 g.\" The trompe-l'œil was so convincing that some recipients thought they'd received real vegetables until the very end.\n\nBonus: shortly after the mailing, our illustrator Anouk Ricard won the Grand Prix at the Angoulême International Comics Festival. The wishes instantly became a collector's item.\n\nAward: Bronze, Illustration / Packaging, Club des Directeurs Artistiques",
+  "credits": [
+   [
+    "Advertising Agency",
+    "Andy, Montreuil, France"
+   ],
+   [
+    "Creative Director",
+    "Stéphane Bidel"
+   ],
+   [
+    "Copywriter",
+    "Amélie Libessart"
+   ],
+   [
+    "Illustrator",
+    "Anouk Ricard"
+   ],
+   [
+    "Confectionery",
+    "Confiserie Laviel"
+   ],
+   [
+    "Printing",
+    "ICB Imprimerie"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
   "added": "2026-12-16"
  },
  {
@@ -9759,9 +11728,81 @@
   "platform": "image",
   "vid": "lost-and-found-yokai",
   "url": "https://www.adsoftheworld.com/campaigns/lost-and-found-yokai",
-  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNnQ3RGc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--1dba5aa32224afcc10759a73ed4a7a0179a813b4/Umb.JPG",
-  "img": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNnQ3RGc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--1dba5aa32224afcc10759a73ed4a7a0179a813b4/Umb.JPG",
-  "tipo": "Print",
+  "thumb": "https://image.adsoftheworld.com/djerg1tun4zxmeygnzz8tfnjauhn",
+  "img": "https://image.adsoftheworld.com/djerg1tun4zxmeygnzz8tfnjauhn",
+  "imgs": [
+   "https://image.adsoftheworld.com/djerg1tun4zxmeygnzz8tfnjauhn",
+   "https://image.adsoftheworld.com/vw7bvcxpq5rhxu15sjdntekkg23z",
+   "https://image.adsoftheworld.com/ciglcckh7y3metmi4ogw5yu0v93o",
+   "https://image.adsoftheworld.com/24zzk0oz5g88iwv62du4rhi6y7un",
+   "https://image.adsoftheworld.com/nmrj0220tl0ipsok32t8s35m5eeh",
+   "https://image.adsoftheworld.com/arrgc9rdkq0ltb4d7jz84kb80leg",
+   "https://image.adsoftheworld.com/3ia4rzs56vgrxeyf0p8cket3mzbr",
+   "https://image.adsoftheworld.com/iotz1etetaovv74hx875i3schktb",
+   "https://image.adsoftheworld.com/uy3keb53775zeoyee2tvv4tcoowv",
+   "https://image.adsoftheworld.com/blykd58a8imjfhcx8dli20l3zgoz"
+  ],
+  "desc": "Young V&A and AMV BBDO collaborate to unveil major creative installation, Lost and Found Yōkai. The creative collaboration aims to drive visitors to the museum by inviting artists and designers to breathe new life into the forgotten umbrellas of London. As part of the installation, the museum and agency also partnered with sound artist and designer Yuri Suzuki and design and research studio Very Very Far Away, to present Yōkai Onomatopoeic Machine, a new sound and sculpture work\n\nInspired by Young V&A’s current exhibition, Japan: Myths to Manga, which runs until September, Young V&A has teamed up with AMV BBDO to bring to life its first major creative installation Lost and Found Yōkai.\n\nThe collaboration has brought together artists and designers from a host of disciplines to joyously transform umbrellas previously forgotten on London’s transport networks, and donated via Transport for London’s Lost Property department, into yōkai. These are a class of supernatural beings and entities that abound in Japanese folklore, literature, art and popular culture, in particular, the kasa-obake or umbrella monster. These playful spooks are a type of tsukumogami, everyday objects that receive a spirit and find new life as yōkai on their 100th birthday.\n\nThe free indoor installation takes visitors on a journey through Kasa-obake Alley, where umbrellas once lost around the bustling streets of London, now dance with life at Young V&A. Using the umbrellas as their canvas, a host of artists and designers have been invited to breathe a new life and soul into each of the once forgotten objects, gifting them individually with a new spirit, and transforming them into yōkai, bursting with individual creativity and colour.\n\nParticipating artists and designers include Andrew Kenny & John Booth, Anna Burns, Clara Chu, Nicole Chui, Damselfrau, Jessica Dance, Lilah Fowler, IKUKO Iwamoto, Rio Kobayashi, Hannah Lim, Anzhela Hayrabedyan & Luca Grosso, Kristi Minchin, Murugiah, Annie Frost Nicholson, Yuko Kondo, Dame Zandra Rhodes, Lydia Kasumi Shirreff, Sam Wilde & Naing Lin Oo and Bethan Laura Wood.\n\nWilliam Newton, Curator, Young V&A says: “At Young V&A, we’re all about imagination, having fun and making things. It has been inspiring to see these artists give life to lost things – to bring out the umbrellas’ inner yōkai – and transform them into a fabulous parade. Umbrellas are the most commonly misplaced item on London’s transport networks, and it’s great that we can give them a new",
+  "credits": [
+   [
+    "Client",
+    "Victoria & Albert Museum"
+   ],
+   [
+    "Brand",
+    "Young V&A"
+   ],
+   [
+    "Campaign title",
+    "Lost and Found Yōkai Installation"
+   ],
+   [
+    "Client name",
+    "Olivia Miller, Emma Zeitlyn (Marketing Team)"
+   ],
+   [
+    "Client name",
+    "William Newton (Young V&A Curator)"
+   ],
+   [
+    "Creative Agency",
+    "AMV BBDO"
+   ],
+   [
+    "CCO",
+    "Nicholas Hulley and Nadja Lossgott"
+   ],
+   [
+    "Creative Director",
+    "Nicholas Hulley and Nadja Lossgott"
+   ],
+   [
+    "Creative Team",
+    "Anzhela Hayrabedyan and Luca Grosso"
+   ],
+   [
+    "Agency Planning Team",
+    "Margaux Revol"
+   ],
+   [
+    "Agency Account Team",
+    "Suad Abdinasir and Nick Andrew"
+   ],
+   [
+    "Agency Producers",
+    "Alexis Sun and Kirstie Johnstone"
+   ],
+   [
+    "Media Agency",
+    "Anything is Possible"
+   ],
+   [
+    "Production Company (for sound installation)",
+    "Very Very Far Away Ltd"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Ad",
   "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
   "added": "2026-12-16"
  },
@@ -10150,6 +12191,38 @@
   "added": "2026-12-16"
  },
  {
+  "title": "Supercell: Haaland for the Win!",
+  "views": null,
+  "date": "2024-05-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/haaland-for-the-win",
+  "leida": 3,
+  "id": "mp4:haaland-for-the-win",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/euayahv8734wd9j8k4qiwl5yg9yf.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/haaland-for-the-win",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBMDNzRFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--8fc42a93565b0b0b353c24f2c16f3ec0f777aec7/HaalandForTheWin_Thumb_02.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Virgin Plus: Nothing More Convincing",
+  "views": null,
+  "date": "2024-05-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/nothing-more-convincing",
+  "leida": 3,
+  "id": "yt:99qU7ESKUPM",
+  "platform": "youtube",
+  "vid": "99qU7ESKUPM",
+  "url": "https://www.youtube.com/watch?v=99qU7ESKUPM",
+  "thumb": "https://i.ytimg.com/vi/99qU7ESKUPM/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
   "title": "Frankenspalter: Always a good opportunity.",
   "views": null,
   "date": "2024-04-01",
@@ -10163,6 +12236,567 @@
   "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBMktkRGc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--368f90758910ec77088b0ce4764a13744a124f0b/661d13a9d3e96336ca8ab387_FS-Mockup7.jpg",
   "tipo": "Ad",
   "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "BoursoBank: The bank you want to recommend to yourself",
+  "views": null,
+  "date": "2024-04-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/the-bank-you-want-to-recommend-to-yourself",
+  "leida": 3,
+  "id": "yt:bknybmsICq4",
+  "platform": "youtube",
+  "vid": "bknybmsICq4",
+  "url": "https://www.youtube.com/watch?v=bknybmsICq4",
+  "thumb": "https://i.ytimg.com/vi/bknybmsICq4/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Lindex: Underwear for Life",
+  "views": null,
+  "date": "2024-04-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/underwear-for-life",
+  "leida": 3,
+  "id": "yt:29D-D50trnU",
+  "platform": "youtube",
+  "vid": "29D-D50trnU",
+  "url": "https://www.youtube.com/watch?v=29D-D50trnU",
+  "thumb": "https://i.ytimg.com/vi/29D-D50trnU/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Café Le Lion: The Heartbeat of Diversity",
+  "views": null,
+  "date": "2024-04-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/cafe-le-lion-the-heartbeat-of-diversity",
+  "leida": 3,
+  "id": "mp4:cafe-le-lion-the-heartbeat-of-diversity",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/77h6jfytw27hjqoc15tsm4t988j0.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/cafe-le-lion-the-heartbeat-of-diversity",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBd3ZSRFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--93b4dc10406a80d697ab44ab904f44cfcd2b2be7/Capture%20d%E2%80%99e%CC%81cran%202024-04-19%20a%CC%80%2016.35.14.png",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Norwegian: Beach Alone",
+  "views": null,
+  "date": "2024-04-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/beach-alone",
+  "leida": 3,
+  "id": "vm:935800232",
+  "platform": "vimeo",
+  "vid": "935800232",
+  "url": "https://vimeo.com/935800232",
+  "thumb": "",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Chicken Licken: Dave “Legs of Thunder” Mgijimi",
+  "views": null,
+  "date": "2024-04-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/chicken-licken-dave-legs-of-thunder-mgijimi",
+  "leida": 3,
+  "id": "mp4:chicken-licken-dave-legs-of-thunder-mgijimi",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/yu4gezodieowofgx9g9idq9buw3c.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/chicken-licken-dave-legs-of-thunder-mgijimi",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBK1RJRFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--fbbd17ecd50f20c0fca743621ed188366bfc25b8/Family_full_house_press_release_image_.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "DREAMIES™: Humans Called Cat",
+  "views": null,
+  "date": "2024-04-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/humans-called-cat",
+  "leida": 3,
+  "id": "mp4:humans-called-cat",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/vwd1y56jal6mcmlec8vynddofvpy.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/humans-called-cat",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBMmJCRFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--5c18d533fa4b0e94c35711da96565273cec5ec22/Dream%20thumb.JPG",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Porto Editora: Thank you",
+  "views": null,
+  "date": "2024-04-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/thank-you-298c1416-ff71-47a0-bbed-9cd893eaf31f",
+  "leida": 3,
+  "id": "mp4:thank-you-298c1416-ff71-47a0-bbed-9cd893eaf31f",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/wv87a70c7xg65i5ry709gqqvjjfg.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/thank-you-298c1416-ff71-47a0-bbed-9cd893eaf31f",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBeVRCRFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--0dd85fe167cc9a17544894152cbe8875457a84a6/OBRIGADO,%20DONA%20RUTE.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "BARK: 100% Real Airline for Dogs",
+  "views": null,
+  "date": "2024-04-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/100-real-airline-for-dogs",
+  "leida": 3,
+  "id": "mp4:100-real-airline-for-dogs",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/gz3nt3hm7cx3gdjh1j5agt8wnq9m.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/100-real-airline-for-dogs",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBMzIrRFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--31a65ebbeb9836a3d41329d69e10a4358ab0f43b/Bark%20thumb.JPG",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "CANAL+: SUPER",
+  "views": null,
+  "date": "2024-04-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/super-0a4f4985-0182-4f7e-a155-66f232f9e828",
+  "leida": 3,
+  "id": "yt:jl5RHYY6yP0",
+  "platform": "youtube",
+  "vid": "jl5RHYY6yP0",
+  "url": "https://www.youtube.com/watch?v=jl5RHYY6yP0",
+  "thumb": "https://i.ytimg.com/vi/jl5RHYY6yP0/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Unilever: Marmite Smugglers",
+  "views": null,
+  "date": "2024-04-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/marmite-smugglers",
+  "leida": 3,
+  "id": "mp4:marmite-smugglers",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/ztkpm85euv31gas1cxh97dulbifj.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/marmite-smugglers",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBN083RFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--91b833dba2d1dd0c19de02440ce943a2556d21dc/Marmite%20Smugglers%20Still_06.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Telstra: Is this a pointless ad?",
+  "views": null,
+  "date": "2024-04-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/is-this-a-pointless-ad",
+  "leida": 3,
+  "id": "yt:r7HUkPmLR6M",
+  "platform": "youtube",
+  "vid": "r7HUkPmLR6M",
+  "url": "https://www.youtube.com/watch?v=r7HUkPmLR6M",
+  "thumb": "https://i.ytimg.com/vi/r7HUkPmLR6M/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Mercedes-Benz Thailand: Sorry if we spoil you too much",
+  "views": null,
+  "date": "2024-03-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/in-the-name-of-benz",
+  "leida": 3,
+  "id": "yt:eHY-okzsPU4",
+  "platform": "youtube",
+  "vid": "eHY-okzsPU4",
+  "url": "https://www.youtube.com/watch?v=eHY-okzsPU4",
+  "thumb": "https://i.ytimg.com/vi/eHY-okzsPU4/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Andrex: Get Comfortable",
+  "views": null,
+  "date": "2024-03-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/get-comfortable",
+  "leida": 3,
+  "id": "mp4:get-comfortable",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/3hmrziplqgzdat42s97p6le9c6i1.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/get-comfortable",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBeWFWRFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--c59459734fa91cf2f1ac88c028154277bac9ac62/PaidToPoo%20thumb.JPG",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Globant: Taste ID",
+  "views": null,
+  "date": "2024-03-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/taste-id",
+  "leida": 3,
+  "id": "yt:f_IS1dBLYS4",
+  "platform": "youtube",
+  "vid": "f_IS1dBLYS4",
+  "url": "https://www.youtube.com/watch?v=f_IS1dBLYS4",
+  "thumb": "https://i.ytimg.com/vi/f_IS1dBLYS4/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Every Man Jack: Still Smell Good",
+  "views": null,
+  "date": "2024-03-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/still-smell-good",
+  "leida": 3,
+  "id": "yt:KIEFZd0Ih0E",
+  "platform": "youtube",
+  "vid": "KIEFZd0Ih0E",
+  "url": "https://www.youtube.com/watch?v=KIEFZd0Ih0E",
+  "thumb": "https://i.ytimg.com/vi/KIEFZd0Ih0E/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Men’s Wearhouse: Love the Way You Look",
+  "views": null,
+  "date": "2024-03-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/love-the-way-you-look",
+  "leida": 3,
+  "id": "yt:MKg4uJWHrz4",
+  "platform": "youtube",
+  "vid": "MKg4uJWHrz4",
+  "url": "https://www.youtube.com/watch?v=MKg4uJWHrz4",
+  "thumb": "https://i.ytimg.com/vi/MKg4uJWHrz4/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "DPS Skis: Live For It - The DPS Will and Testament",
+  "views": null,
+  "date": "2024-03-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/live-for-it-the-dps-will-and-testament",
+  "leida": 3,
+  "id": "yt:lfbBDw2nHVY",
+  "platform": "youtube",
+  "vid": "lfbBDw2nHVY",
+  "url": "https://www.youtube.com/watch?v=lfbBDw2nHVY",
+  "thumb": "https://i.ytimg.com/vi/lfbBDw2nHVY/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "The Norwegian Directorate for Children, Youth and Family Affairs: The Unthinkable Transfer",
+  "views": null,
+  "date": "2024-02-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/the-unthinkable-transfer",
+  "leida": 3,
+  "id": "mp4:the-unthinkable-transfer",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/q27d528wyrb8gfbkan3mr6jgyg2c.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/the-unthinkable-transfer",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNFZIRFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--a6c543243197852bd5ae4e12def97bf2202bd685/Buf%20thumb.JPG",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Battersea Dogs & Cats Home: We’re All In, For Them",
+  "views": null,
+  "date": "2024-02-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/we-re-all-in-for-them",
+  "leida": 3,
+  "id": "yt:he8pi3nbUDk",
+  "platform": "youtube",
+  "vid": "he8pi3nbUDk",
+  "url": "https://www.youtube.com/watch?v=he8pi3nbUDk",
+  "thumb": "https://i.ytimg.com/vi/he8pi3nbUDk/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "United Airlines: Chief Trash Officer - Fresh",
+  "views": null,
+  "date": "2024-02-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/chief-trash-officer-fresh",
+  "leida": 3,
+  "id": "yt:glBm9Y8-ync",
+  "platform": "youtube",
+  "vid": "glBm9Y8-ync",
+  "url": "https://www.youtube.com/watch?v=glBm9Y8-ync",
+  "thumb": "https://i.ytimg.com/vi/glBm9Y8-ync/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Universal Orlando Resorts: Mardi Gras: International Flavors of Carnaval",
+  "views": null,
+  "date": "2024-02-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/mardi-gras-international-flavors-of-carnaval",
+  "leida": 3,
+  "id": "yt:rDn3evrhEtE",
+  "platform": "youtube",
+  "vid": "rDn3evrhEtE",
+  "url": "https://www.youtube.com/watch?v=rDn3evrhEtE",
+  "thumb": "https://i.ytimg.com/vi/rDn3evrhEtE/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Uber Eats: Jennifer Aniston Forgets",
+  "views": null,
+  "date": "2024-02-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/jennifer-aniston-forgets",
+  "leida": 3,
+  "id": "yt:yvebxwFhftM",
+  "platform": "youtube",
+  "vid": "yvebxwFhftM",
+  "url": "https://www.youtube.com/watch?v=yvebxwFhftM",
+  "thumb": "https://i.ytimg.com/vi/yvebxwFhftM/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Liquid Death: Electrolyte Death Dust",
+  "views": null,
+  "date": "2024-02-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/electrolyte-death-dust",
+  "leida": 3,
+  "id": "yt:k72Mqs8hz-w",
+  "platform": "youtube",
+  "vid": "k72Mqs8hz-w",
+  "url": "https://www.youtube.com/watch?v=k72Mqs8hz-w",
+  "thumb": "https://i.ytimg.com/vi/k72Mqs8hz-w/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "M&S: Saving All Over The Store",
+  "views": null,
+  "date": "2024-02-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/saving-all-over-the-store",
+  "leida": 3,
+  "id": "yt:kbyMOpbQ_MQ",
+  "platform": "youtube",
+  "vid": "kbyMOpbQ_MQ",
+  "url": "https://www.youtube.com/watch?v=kbyMOpbQ_MQ",
+  "thumb": "https://i.ytimg.com/vi/kbyMOpbQ_MQ/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "AXA GROUP: Even goodwill needs a little help",
+  "views": null,
+  "date": "2024-02-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/even-goodwill-needs-a-little-help",
+  "leida": 3,
+  "id": "yt:_hctrEjujLM",
+  "platform": "youtube",
+  "vid": "_hctrEjujLM",
+  "url": "https://www.youtube.com/watch?v=_hctrEjujLM",
+  "thumb": "https://i.ytimg.com/vi/_hctrEjujLM/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Kawasaki: Mullets",
+  "views": null,
+  "date": "2024-01-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/mullets-334adf4f-e096-4b30-8b35-4b74a1e23b1d",
+  "leida": 3,
+  "id": "mp4:mullets-334adf4f-e096-4b30-8b35-4b74a1e23b1d",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/z2vwfl34m8t2g9zaqy0ebjrz09eu.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/mullets-334adf4f-e096-4b30-8b35-4b74a1e23b1d",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBeVFLRFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--1f7db313d14b715ea6503055dab4243a7aa6bd70/Kawasaki.JPG",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Australian Lamb: The Generation Gap",
+  "views": null,
+  "date": "2024-01-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/the-generation-gap",
+  "leida": 3,
+  "id": "yt:V1e0apyGASc",
+  "platform": "youtube",
+  "vid": "V1e0apyGASc",
+  "url": "https://www.youtube.com/watch?v=V1e0apyGASc",
+  "thumb": "https://i.ytimg.com/vi/V1e0apyGASc/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "NetEase Games: Naraka: Bladepoint - Asian Games",
+  "views": null,
+  "date": "2024-01-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/naraka-bladepoint-asian-games",
+  "leida": 3,
+  "id": "mp4:naraka-bladepoint-asian-games",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/s92vcl07el2yu0vd716m2w19j4t4.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/naraka-bladepoint-asian-games",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBd0xRREE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--eb21a64b4fe36cbbb5115c8d2c6a8e3464aa49a4/Naraka.JPG",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Andy: Wishes That Give You the Banana",
+  "views": null,
+  "date": "2024-01-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/wishes-that-give-you-the-banana",
+  "leida": 3,
+  "id": "img:wishes-that-give-you-the-banana",
+  "platform": "image",
+  "vid": "wishes-that-give-you-the-banana",
+  "url": "https://www.adsoftheworld.com/campaigns/wishes-that-give-you-the-banana",
+  "thumb": "https://image.adsoftheworld.com/ah2o6kn7rn5lvf80gsc5oacrg7e5",
+  "img": "https://image.adsoftheworld.com/ah2o6kn7rn5lvf80gsc5oacrg7e5",
+  "imgs": [
+   "https://image.adsoftheworld.com/ah2o6kn7rn5lvf80gsc5oacrg7e5",
+   "https://image.adsoftheworld.com/vn3os5vtvt8w0klthbzasoqo5ouc",
+   "https://image.adsoftheworld.com/7kc7ja1x2zrh38ophuxz1aaotnph",
+   "https://image.adsoftheworld.com/yzcwutk4dhv2cdodqayw9e1iwn3v",
+   "https://image.adsoftheworld.com/muddzszcww5keiln1pro9ens3k44"
+  ],
+  "desc": "Every January, inboxes fill up with the same agency greetings: automated messages and generic visuals that nobody remembers. We wanted wishes that made people smile before they even read them.\n\nIn French, \"donner la banane\" means to put a big smile on someone's face, a banana-shaped grin. So we took the expression literally.\n\nOur 2024 greeting card came with banana candies inside, packed like an old-fashioned sweet bag: \"The agency that gives you the banana!\" Illustrator Valentin Pujadas drew a panoramic city populated by bananas, and a \"Feel good agency\" sticker completed the set.\n\nWishes to be opened, shared and eaten, not just read.",
+  "credits": [
+   [
+    "Advertising Agency",
+    "Andy, Montreuil, France"
+   ],
+   [
+    "Creative Director",
+    "Stéphane Bidel"
+   ],
+   [
+    "Copywriter",
+    "Amélie Libessart"
+   ],
+   [
+    "Illustrator",
+    "Valentin Pujadas"
+   ],
+   [
+    "Packaging Printing",
+    "Packstyle"
+   ],
+   [
+    "Printing",
+    "ICB Imprimerie"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Marc Jacobs: Perfect",
+  "views": null,
+  "date": "2024-01-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/perfect-d2ad83aa-b7e1-418b-b3de-cfdee58e170e",
+  "leida": 3,
+  "id": "img:perfect-d2ad83aa-b7e1-418b-b3de-cfdee58e170e",
+  "platform": "image",
+  "vid": "perfect-d2ad83aa-b7e1-418b-b3de-cfdee58e170e",
+  "url": "https://www.adsoftheworld.com/campaigns/perfect-d2ad83aa-b7e1-418b-b3de-cfdee58e170e",
+  "thumb": "https://image.adsoftheworld.com/v8m4b24a79vqcbrn3xl7r4bworke",
+  "img": "https://image.adsoftheworld.com/v8m4b24a79vqcbrn3xl7r4bworke",
+  "imgs": [
+   "https://image.adsoftheworld.com/v8m4b24a79vqcbrn3xl7r4bworke",
+   "https://image.adsoftheworld.com/bl15xl4x1u68cgf4ep0aigx4iel1",
+   "https://image.adsoftheworld.com/nc0yn9t0wt3l9uyrtx4ki23b5r8o",
+   "https://image.adsoftheworld.com/9dn30xebni8fji93uaovhoxd1xpr",
+   "https://image.adsoftheworld.com/w4520u45m0378bb22gfwbn9hmb6w",
+   "https://image.adsoftheworld.com/bqstafutu4mjj3g7y9rj9sads5eh"
+  ],
+  "desc": "Juergen Teller's portrait campaign for the Marc Jacobs Perfect fragrance. A diverse cast holds the bottle up to the camera, styled by Katie Grand.",
+  "credits": [
+   [
+    "Photographer",
+    "Juergen Teller"
+   ],
+   [
+    "Creative Director",
+    "Katie Grand"
+   ],
+   [
+    "Hair",
+    "Anthony Turner"
+   ],
+   [
+    "Makeup",
+    "Diane Kendal"
+   ],
+   [
+    "Casting Director",
+    "Anita Bitton"
+   ],
+   [
+    "Production Company",
+    "Modern Monster (formerly X2 Production), New York, USA"
+   ],
+   [
+    "Producer",
+    "Stevie Williams"
+   ],
+   [
+    "Talent",
+    "Alek Wek, Lila Moss, Precious Lee, Charlie Reynolds, Georgia Palmer, Ryu Aguilar, Storm Frederick, Tehya Elam, Theresa Hayes"
+   ]
+  ],
+  "medium": "Print",
+  "tipo": "Print / OOH",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
   "added": "2026-12-16"
  },
  {
@@ -10192,6 +12826,22 @@
   "tipo": "Documentary",
   "channel": "vimeo:fieldofvision",
   "added": "2026-12-14"
+ },
+ {
+  "title": "Income Insurance: The World's Safest Athlete",
+  "views": null,
+  "date": "2023-12-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/the-world-s-safest-athlete",
+  "leida": 3,
+  "id": "yt:Vdj6-HIRUwQ",
+  "platform": "youtube",
+  "vid": "Vdj6-HIRUwQ",
+  "url": "https://www.youtube.com/watch?v=Vdj6-HIRUwQ",
+  "thumb": "https://i.ytimg.com/vi/Vdj6-HIRUwQ/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
  },
  {
   "id": "yt:X_zhKFy0jws",
@@ -10234,6 +12884,70 @@
   "tipo": "Ad",
   "channel": "vimeo:riffrafffilms",
   "added": "2026-12-14"
+ },
+ {
+  "title": "McDonald's: Simple Happiness",
+  "views": null,
+  "date": "2023-11-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/simple-happiness",
+  "leida": 3,
+  "id": "yt:AaEdmuspe4c",
+  "platform": "youtube",
+  "vid": "AaEdmuspe4c",
+  "url": "https://www.youtube.com/watch?v=AaEdmuspe4c",
+  "thumb": "https://i.ytimg.com/vi/AaEdmuspe4c/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Amazing Thailand: I Have a Relationship in Thailand",
+  "views": null,
+  "date": "2023-11-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/i-have-a-relationship-in-thailand",
+  "leida": 3,
+  "id": "yt:zbcv9hRov1U",
+  "platform": "youtube",
+  "vid": "zbcv9hRov1U",
+  "url": "https://www.youtube.com/watch?v=zbcv9hRov1U",
+  "thumb": "https://i.ytimg.com/vi/zbcv9hRov1U/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Opera GX: Bury Boring",
+  "views": null,
+  "date": "2023-11-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/bury-boring",
+  "leida": 3,
+  "id": "yt:uOdPx7nUVpY",
+  "platform": "youtube",
+  "vid": "uOdPx7nUVpY",
+  "url": "https://www.youtube.com/watch?v=uOdPx7nUVpY",
+  "thumb": "https://i.ytimg.com/vi/uOdPx7nUVpY/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Riot Games: Teamfight Tactics",
+  "views": null,
+  "date": "2023-11-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/riot-games",
+  "leida": 3,
+  "id": "mp4:riot-games",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/q3wk4w182abhhtw2p5a6g4gqyqig.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/riot-games",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBd3RvREE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--60bd7588a239f58ba88185deaced79f29b491ed9/1.Riot%20Games.png",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
  },
  {
   "id": "vm:860685013",
@@ -10304,6 +13018,22 @@
   "tipo": "Music video",
   "channel": "vimeo:channels/videoclipit",
   "added": "2026-12-14"
+ },
+ {
+  "title": "Andiamo: The Divine Order",
+  "views": null,
+  "date": "2023-08-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/the-divine-order",
+  "leida": 3,
+  "id": "vm:909269075",
+  "platform": "vimeo",
+  "vid": "909269075",
+  "url": "https://vimeo.com/909269075",
+  "thumb": "",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
  },
  {
   "id": "vm:836902788",
@@ -10504,6 +13234,22 @@
   "tipo": "Documentary",
   "channel": "vimeo:fieldofvision",
   "added": "2026-12-14"
+ },
+ {
+  "title": "Budweiser: The FIFA World Cup Is Yours to Take",
+  "views": null,
+  "date": "2022-11-01",
+  "source": "Ads of the World — Print (professional)",
+  "page": "https://www.adsoftheworld.com/campaigns/the-fifa-world-cup-is-yours-to-take",
+  "leida": 3,
+  "id": "mp4:the-fifa-world-cup-is-yours-to-take",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/6czzdzeen4wgmh72qz75sppfvpn8.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/the-fifa-world-cup-is-yours-to-take",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBL01IRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--9e95c0b6295fc03cc0c5671ee3caa93f0c60299f/bud_thumb_4x3.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/medium_types/print",
+  "added": "2026-12-16"
  },
  {
   "id": "vm:757066576",
@@ -13664,11 +16410,11 @@
   "added": "2026-12-16"
  },
  {
-  "title": "What are the most common launch video hooks?",
+  "title": "What makes a good product launch video?",
   "views": null,
   "date": "",
   "source": "Lowkey",
-  "page": "https://lowkey.so/guides/launch-video-hooks",
+  "page": "https://lowkey.so/guides/what-makes-a-good-launch-video",
   "leida": 2,
   "brand": "guides",
   "thumb": "https://image.mux.com/F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE/thumbnail.webp?time=5&width=1280",
@@ -13677,7 +16423,7 @@
   "id": "mux:F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE",
   "platform": "mux",
   "vid": "F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE",
-  "url": "https://lowkey.so/guides/launch-video-hooks",
+  "url": "https://lowkey.so/guides/what-makes-a-good-launch-video",
   "channel": "lowkey:https://lowkey.so/",
   "added": "2026-12-16"
  },
@@ -13801,6 +16547,22 @@
   "vid": "5Ryxd6cjruI",
   "url": "https://www.youtube.com/watch?v=5Ryxd6cjruI",
   "thumb": "https://i.ytimg.com/vi/5Ryxd6cjruI/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-16"
+ },
+ {
+  "title": "Mercado Libre: Little Boxes",
+  "views": null,
+  "date": "",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/little-boxes",
+  "leida": 3,
+  "id": "mp4:little-boxes",
+  "platform": "mp4",
+  "vid": "https://video.adsoftheworld.com/5u1417ueqq1xb53b2gulpxqgqzik.mp4",
+  "url": "https://www.adsoftheworld.com/campaigns/little-boxes",
+  "thumb": "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBM3l4RFE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--fe36b491dc316390325de9ed0643b8df777beeec/mercado.JPG",
   "tipo": "Ad",
   "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
   "added": "2026-12-16"

@@ -1,13 +1,21 @@
 {
- "actualizado": "2026-12-16T13:40+00:00",
- "total_videos": 879,
- "retirados_no_reproducibles": 2,
+ "actualizado": "2026-12-16T14:50+00:00",
+ "total_videos": 968,
+ "retirados_no_reproducibles": 9,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
-  "paginas": 11,
-  "campanas_en_lista": 647,
-  "abiertas": 90,
-  "fallos_al_abrir": {}
+  "paginas": 6,
+  "campanas_en_lista": 1351,
+  "abiertas": 140,
+  "fallos_al_abrir": {},
+  "muestra_grafica": {
+   "campana": "ad-attack",
+   "imagenes": 6,
+   "relacionadas_descartadas": 24,
+   "descripcion_caracteres": 1954,
+   "creditos": 9,
+   "medio": "OOH Outdoor"
+  }
  },
  "ultima_revision_completa": "2026-12-15",
  "vimeo_que_no_abren": 0,
@@ -17,8 +25,8 @@
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
-   "nuevos": 0,
-   "total": 9,
+   "nuevos": 1,
+   "total": 10,
    "canales": [
     "vimeo: channels/staffpicks"
    ],
@@ -210,8 +218,8 @@
   },
   {
    "fuente": "Aeon Video",
-   "nuevos": 0,
-   "total": 24,
+   "nuevos": 1,
+   "total": 25,
    "canales": [
     "vimeo: channels/893369",
     "youtube: @aeonvideo"
@@ -266,8 +274,8 @@
   },
   {
    "fuente": "Ads of the World — Admin's Choice",
-   "nuevos": 51,
-   "total": 435,
+   "nuevos": 46,
+   "total": 472,
    "canales": [
     "aotw: https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection"
    ],
@@ -284,7 +292,7 @@
   },
   {
    "fuente": "Campaigns of the World — Film & Video",
-   "nuevos": 30,
+   "nuevos": 0,
    "total": 30,
    "canales": [
     "articulos: https://campaignsoftheworld.com/film-and-video/"
@@ -293,7 +301,7 @@
   },
   {
    "fuente": "Campaigns of the World — OOH",
-   "nuevos": 18,
+   "nuevos": 0,
    "total": 18,
    "canales": [
     "articulos: https://campaignsoftheworld.com/ooh-campaigns/"
@@ -302,7 +310,7 @@
   },
   {
    "fuente": "Campaigns of the World — Digital",
-   "nuevos": 11,
+   "nuevos": 0,
    "total": 11,
    "canales": [
     "articulos: https://campaignsoftheworld.com/digital-campaigns/"
@@ -311,7 +319,7 @@
   },
   {
    "fuente": "Campaigns of the World — Tech",
-   "nuevos": 6,
+   "nuevos": 0,
    "total": 6,
    "canales": [
     "articulos: https://campaignsoftheworld.com/tech-innovations/"
@@ -320,10 +328,28 @@
   },
   {
    "fuente": "Campaigns of the World — News",
-   "nuevos": 30,
+   "nuevos": 0,
    "total": 30,
    "canales": [
     "articulos: https://campaignsoftheworld.com/news/"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Ads of the World — Print (professional)",
+   "nuevos": 50,
+   "total": 50,
+   "canales": [
+    "aotw: https://www.adsoftheworld.com/medium_types/print"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Ads of the World — Print (student)",
+   "nuevos": 0,
+   "total": 0,
+   "canales": [
+    "aotw: https://www.adsoftheworld.com/medium_types/print"
    ],
    "errores": []
   }
