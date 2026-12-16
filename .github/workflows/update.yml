@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 4 * * *"   # cada día a las 04:17 UTC
   workflow_dispatch:        # botón para lanzarlo a mano
+    inputs:
+      completa:
+        description: "Carga completa (sin límites por noche; tarda más)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -11,6 +16,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,6 +24,8 @@ jobs:
           python-version: "3.12"
       - name: Leer feeds y actualizar videos.json
         run: python update.py
+        env:
+          CARGA_COMPLETA: ${{ inputs.completa && '1' || '0' }}
       - name: Guardar cambios
         run: |
           git config user.name "dado-bot"
