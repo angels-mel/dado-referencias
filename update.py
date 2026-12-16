@@ -303,7 +303,7 @@ def read_aotw(url, src, words, check=False):
              and not (v.get("platform") == "image" and "desc" not in v)}
     cap, opened, out, counted = src.get("max_por_noche", AOTW_MAX_POR_NOCHE), 0, [], 0
     # Fuentes que separan trabajo profesional y de estudiantes: cada una recuerda lo que no es suyo
-    kind = "pro" if src.get("solo_profesional") else "stu" if src.get("solo_estudiante") else ""
+    kind = "pro2" if src.get("solo_profesional") else "stu2" if src.get("solo_estudiante") else ""
     skipkey = (lambda sl: f"skip:{kind}:{sl}") if kind else (lambda sl: "skip:" + sl)
     for slug in links:
         page_url = "https://www.adsoftheworld.com/campaigns/" + slug
@@ -336,7 +336,7 @@ def read_aotw(url, src, words, check=False):
                 continue
             finally:
                 time.sleep(4)
-        is_student = bool(re.search(r"This student campaign", html))
+        is_student = bool(re.search(r"This\s+student\s+campaign", re.sub(r"<[^>]+>", " ", html)))   # el texto lleva etiquetas entre medias
         if (kind == "pro" and is_student) or (kind == "stu" and not is_student):
             AOTW_STATE["skip"].add(skipkey(slug))   # no es de esta fuente: no se vuelve a abrir para ella
             continue
@@ -355,6 +355,8 @@ def read_aotw(url, src, words, check=False):
                 date = ""
         m = VID_RE.search(html)
         common = {"title": title, "views": None, "date": date, "source": src["name"], "page": page_url, "leida": 3}
+        if kind:
+            common["clase"] = kind
         mp4 = re.search(r"https://video\.adsoftheworld\.com/[\w\-/]+\.mp4", html)
         if m:
             counted += 1
@@ -755,7 +757,14 @@ def main():
         dead = set(json.load(open("descartados.json", encoding="utf-8")))
     except Exception:
         dead = set()
-    AOTW_STATE["skip"] = {d for d in dead if d.startswith("skip:")}
+    # Las marcas antiguas de "esto no es de esta fuente" (pro/stu) se hicieron con un fallo y se descartan
+    AOTW_STATE["skip"] = {d for d in dead if d.startswith("skip:") and not d.startswith(("skip:pro:", "skip:stu:"))}
+    dead = {d for d in dead if not d.startswith(("skip:pro:", "skip:stu:"))}
+    # Print volvió a ser una sola fuente: lo guardado con los nombres "(professional)" / "(student)" pasa a ella
+    for v in catalog.values():
+        if v.get("source", "").startswith("Ads of the World — Print ("):
+            v["source"] = "Ads of the World — Print"
+            v.pop("clase", None)
     # Vídeos sueltos descartados a mano en sources.json ("vm:123456", "yt:abcDEF")
     dead |= set(cfg.get("bloquear_videos", []))
     report = []

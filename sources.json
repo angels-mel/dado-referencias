@@ -181,24 +181,6 @@
    "tipo": "News"
   },
   {
-   "name": "Ads of the World — Print (professional)",
-   "aotw": "https://www.adsoftheworld.com/medium_types/print",
-   "tipo": "Print / OOH",
-   "max": 50,
-   "max_paginas": 6,
-   "max_por_noche": 60,
-   "solo_profesional": true
-  },
-  {
-   "name": "Ads of the World — Print (student)",
-   "aotw": "https://www.adsoftheworld.com/medium_types/print",
-   "tipo": "Print / OOH",
-   "max": 50,
-   "max_paginas": 6,
-   "max_por_noche": 60,
-   "solo_estudiante": true
-  },
-  {
    "name": "Campaigns of the World — Print",
    "articulos": "https://campaignsoftheworld.com/creative-print-ads/",
    "tipo": "Print / OOH",
@@ -293,6 +275,14 @@
    "max_paginas": 4,
    "max_por_noche": 40,
    "tipo": "Ad"
+  },
+  {
+   "name": "Ads of the World — Print",
+   "aotw": "https://www.adsoftheworld.com/medium_types/print",
+   "tipo": "Print / OOH",
+   "max": 50,
+   "max_paginas": 2,
+   "max_por_noche": 60
   }
  ],
  "excluir_palabras": [
