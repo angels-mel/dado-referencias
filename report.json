@@ -1,20 +1,20 @@
 {
- "actualizado": "2026-12-16T14:50+00:00",
- "total_videos": 968,
- "retirados_no_reproducibles": 9,
+ "actualizado": "2026-12-16T16:28+00:00",
+ "total_videos": 1138,
+ "retirados_no_reproducibles": 5,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
-  "paginas": 6,
-  "campanas_en_lista": 1351,
-  "abiertas": 140,
+  "paginas": 2,
+  "campanas_en_lista": 766,
+  "abiertas": 90,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "ad-attack",
-   "imagenes": 6,
+   "campana": "too-beautiful-to-be-opened",
+   "imagenes": 4,
    "relacionadas_descartadas": 24,
-   "descripcion_caracteres": 1954,
-   "creditos": 9,
-   "medio": "OOH Outdoor"
+   "descripcion_caracteres": 867,
+   "creditos": 14,
+   "medio": ""
   }
  },
  "ultima_revision_completa": "2026-12-15",
@@ -25,7 +25,7 @@
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 10,
    "canales": [
     "vimeo: channels/staffpicks"
@@ -218,7 +218,7 @@
   },
   {
    "fuente": "Aeon Video",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 25,
    "canales": [
     "vimeo: channels/893369",
@@ -274,8 +274,8 @@
   },
   {
    "fuente": "Ads of the World — Admin's Choice",
-   "nuevos": 46,
-   "total": 472,
+   "nuevos": 40,
+   "total": 507,
    "canales": [
     "aotw: https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection"
    ],
@@ -336,18 +336,134 @@
    "errores": []
   },
   {
-   "fuente": "Ads of the World — Print (professional)",
-   "nuevos": 50,
-   "total": 50,
+   "fuente": "Campaigns of the World — Print",
+   "nuevos": 19,
+   "total": 19,
    "canales": [
-    "aotw: https://www.adsoftheworld.com/medium_types/print"
+    "articulos: https://campaignsoftheworld.com/creative-print-ads/"
    ],
    "errores": []
   },
   {
-   "fuente": "Ads of the World — Print (student)",
+   "fuente": "Creative Bloq — AI",
+   "nuevos": 24,
+   "total": 0,
+   "canales": [
+    "articulos: https://www.creativebloq.com/ai"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Creative Bloq — Advertising",
+   "nuevos": 0,
+   "total": 24,
+   "canales": [
+    "articulos: https://www.creativebloq.com/design/graphic-design/branding/advertising"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Famous Campaigns — 60 best of 2026",
+   "nuevos": 1,
+   "total": 1,
+   "canales": [
+    "web: https://www.famouscampaigns.com/2026/12/the-60-best-brand-campaigns-of-2026/"
+   ],
+   "errores": [],
+   "diagnostico": {
+    "en_lista": 1,
+    "abiertas": 1,
+    "fallos": {},
+    "sin_texto": 0,
+    "con_video": 0,
+    "sin_video_descartadas": 0
+   }
+  },
+  {
+   "fuente": "Famous Campaigns — Behind-The-Campaign",
+   "nuevos": 7,
+   "total": 7,
+   "canales": [
+    "articulos: https://www.famouscampaigns.com/category/behind-the-campaign/"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Famous Campaigns — Design",
+   "nuevos": 14,
+   "total": 13,
+   "canales": [
+    "articulos: https://www.famouscampaigns.com/category/design/"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Famous Campaigns — OOH",
+   "nuevos": 20,
+   "total": 17,
+   "canales": [
+    "articulos: https://www.famouscampaigns.com/category/ooh/"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Famous Campaigns — Tech",
+   "nuevos": 16,
+   "total": 19,
+   "canales": [
+    "articulos: https://www.famouscampaigns.com/category/tech/"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Famous Campaigns — Products",
+   "nuevos": 9,
+   "total": 10,
+   "canales": [
+    "articulos: https://www.famouscampaigns.com/category/products/"
+   ],
+   "errores": []
+  },
+  {
+   "fuente": "Lemonado — Weekly campaigns",
+   "nuevos": 35,
+   "total": 35,
+   "canales": [
+    "web: https://lemonado.io/campaigns/weekly"
+   ],
+   "errores": [],
+   "diagnostico": {
+    "en_lista": 50,
+    "abiertas": 50,
+    "fallos": {},
+    "sin_texto": 0,
+    "con_video": 43,
+    "sin_video_descartadas": 0,
+    "sublistas": 8
+   }
+  },
+  {
+   "fuente": "The Drum — Ad of the day",
    "nuevos": 0,
    "total": 0,
+   "canales": [],
+   "errores": [
+    "web https://www.thedrum.com/topics/ad-of-the-day: la lista no muestra enlaces de artículos (¿bloqueo o cambio de la web?)",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ],
+   "diagnostico": {
+    "en_lista": 0,
+    "abiertas": 0,
+    "fallos": {},
+    "sin_texto": 0,
+    "con_video": 0,
+    "sin_video_descartadas": 0
+   }
+  },
+  {
+   "fuente": "Ads of the World — Print",
+   "nuevos": 0,
+   "total": 50,
    "canales": [
     "aotw: https://www.adsoftheworld.com/medium_types/print"
    ],
