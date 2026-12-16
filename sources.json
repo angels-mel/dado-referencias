@@ -179,6 +179,24 @@
       "name": "Campaigns of the World — News",
       "articulos": "https://campaignsoftheworld.com/news/",
       "tipo": "News"
+    },
+    {
+      "name": "Ads of the World — Print (professional)",
+      "aotw": "https://www.adsoftheworld.com/medium_types/print",
+      "tipo": "Print / OOH",
+      "max": 50,
+      "max_paginas": 6,
+      "max_por_noche": 60,
+      "solo_profesional": true
+    },
+    {
+      "name": "Ads of the World — Print (student)",
+      "aotw": "https://www.adsoftheworld.com/medium_types/print",
+      "tipo": "Print / OOH",
+      "max": 50,
+      "max_paginas": 6,
+      "max_por_noche": 60,
+      "solo_estudiante": true
     }
   ],
   "excluir_palabras": [

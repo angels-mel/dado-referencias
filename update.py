@@ -212,7 +212,7 @@ def read_rss(url, src, words, check=False):
 
 # ---------- Ads of the World (colecciones) ----------
 AOTW_MAX_POR_NOCHE = 90      # campañas nuevas que se abren como máximo en cada ejecución
-AOTW_STATE = {"abiertas": 0, "catalogo": {}, "fallos": {}, "campanas_en_lista": 0}
+AOTW_STATE = {"abiertas": 0, "catalogo": {}, "fallos": {}, "campanas_en_lista": 0, "skip": set()}
 BROWSER = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9"}
 
@@ -236,6 +236,44 @@ def unescape(t):
     import html as _h
     return _h.unescape(t)
 
+def aotw_details(html, slug):
+    """Saca de una campaña de Ads of the World: sus imágenes (no las de campañas relacionadas),
+    la descripción, los créditos y el medio."""
+    imgs, related = [], 0
+    for m in re.finditer(r"https://image\.adsoftheworld\.com/[a-z0-9]{20,}", html):
+        u = m.group(0)
+        before = html[:m.start()]
+        a_open, a_close = before.rfind("<a "), before.rfind("</a>")
+        if a_open > a_close:   # la imagen está dentro de un enlace: ¿a otra campaña?
+            tag = html[a_open: html.find(">", a_open) + 1]
+            if f"/campaigns/{slug}" not in tag:
+                related += 1
+                continue
+        if u not in imgs:
+            imgs.append(u)
+    body = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", html)
+    body = re.sub(r"(?i)<br\s*/?>|</(p|li|div|h\d|dt|dd|tr|section)>", "\n", body)
+    lines = [re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", l))).strip() for l in body.split("\n")]
+    lines = [l for l in lines if l]
+    stops = ("Credits", "Categories", "Related", "More from", "Sign up for our newsletter")
+    def section(name):
+        if name not in lines:
+            return []
+        out = []
+        for l in lines[lines.index(name) + 1:]:
+            if l in stops or l == "Description" or re.match(r"This (professional|student) campaign", l):
+                break
+            out.append(l)
+        return out
+    desc = "\n\n".join(section("Description"))[:2500]
+    credits = []
+    for l in section("Credits"):
+        if ": " in l and len(l) < 200:
+            k, v = l.split(": ", 1)
+            credits.append([k.strip(), v.strip()])
+    mm = re.search(r"This ([A-Za-z &/]+?) medium campaign", re.sub(r"<[^>]+>", " ", html))
+    return {"imgs": imgs[:12], "desc": desc, "credits": credits[:14], "medium": mm.group(1).strip() if mm else "", "_related": related}
+
 def read_aotw(url, src, words, check=False):
     """Lee una colección de adsoftheworld.com: recorre sus páginas, abre cada campaña
     y se queda con su vídeo de YouTube/Vimeo o, si no tiene, con su imagen."""
@@ -243,6 +281,7 @@ def read_aotw(url, src, words, check=False):
     first = get_html(base)
     pages = [int(n) for n in re.findall(r"[?&]page=(\d+)", first)]
     last = max(pages) if pages else 1
+    last = min(last, src.get("max_paginas", last))   # en listas enormes solo se leen las primeras páginas (lo más nuevo)
     links = []
     for p in range(1, last + 1):
         html = first if p == 1 else get_html(f"{base}?page={p}")
@@ -260,28 +299,47 @@ def read_aotw(url, src, words, check=False):
     # Las ya leídas con la versión actual no se vuelven a abrir (las antiguas se releen una vez para corregir título y fecha)
     # Ya leídas: las de la versión 3, y las de la 2 que no son imagen (las imágenes se releen por si tienen MP4 propio)
     known = {v.get("page") for v in AOTW_STATE["catalogo"].values() if v.get("page") and
-             (v.get("leida") == 3 or (v.get("leida") == 2 and v.get("platform") != "image"))}
-    out = []
+             (v.get("leida") == 3 or (v.get("leida") == 2 and v.get("platform") != "image"))
+             and not (v.get("platform") == "image" and "desc" not in v)}
+    cap, opened, out, counted = src.get("max_por_noche", AOTW_MAX_POR_NOCHE), 0, [], 0
+    # Fuentes que separan trabajo profesional y de estudiantes: cada una recuerda lo que no es suyo
+    kind = "pro" if src.get("solo_profesional") else "stu" if src.get("solo_estudiante") else ""
+    skipkey = (lambda sl: f"skip:{kind}:{sl}") if kind else (lambda sl: "skip:" + sl)
     for slug in links:
         page_url = "https://www.adsoftheworld.com/campaigns/" + slug
-        if page_url in known:
+        if src.get("max") and counted >= src["max"]:
+            break   # ya tenemos las N más recientes de la lista
+        if skipkey(slug) in AOTW_STATE["skip"]:
             continue
-        if AOTW_STATE["abiertas"] >= AOTW_MAX_POR_NOCHE:
+        if page_url in known:
+            counted += 1
+            continue
+        if opened >= cap:
             break
-        AOTW_STATE["abiertas"] += 1
         if AOTW_STATE.get("bloqueos_seguidos", 0) >= 5:
             break   # la web nos está frenando: lo que falte se intenta la noche siguiente
-        try:
-            html = get_html(page_url)
-            AOTW_STATE["bloqueos_seguidos"] = 0
-        except Exception as ex:
-            k = str(getattr(ex, "code", type(ex).__name__))
-            AOTW_STATE["fallos"][k] = AOTW_STATE["fallos"].get(k, 0) + 1
-            if k in ("403", "429"):
-                AOTW_STATE["bloqueos_seguidos"] = AOTW_STATE.get("bloqueos_seguidos", 0) + 1
+        cache = AOTW_STATE.setdefault("html", {})
+        if page_url in cache:          # ya abierta hoy por otra fuente: no se vuelve a pedir
+            html = cache[page_url]
+        else:
+            opened += 1
+            AOTW_STATE["abiertas"] += 1
+            try:
+                html = get_html(page_url)
+                AOTW_STATE["bloqueos_seguidos"] = 0
+                cache[page_url] = html
+            except Exception as ex:
+                k = str(getattr(ex, "code", type(ex).__name__))
+                AOTW_STATE["fallos"][k] = AOTW_STATE["fallos"].get(k, 0) + 1
+                if k in ("403", "429"):
+                    AOTW_STATE["bloqueos_seguidos"] = AOTW_STATE.get("bloqueos_seguidos", 0) + 1
+                continue
+            finally:
+                time.sleep(4)
+        is_student = bool(re.search(r"This student campaign", html))
+        if (kind == "pro" and is_student) or (kind == "stu" and not is_student):
+            AOTW_STATE["skip"].add(skipkey(slug))   # no es de esta fuente: no se vuelve a abrir para ella
             continue
-        finally:
-            time.sleep(4)
         raw_title = meta(html, "og:title") or (re.search(r"<title>(.*?)</title>", html, re.S) or [None, ""])[1]
         title = re.split(r"\s*[•|]\s*Ads of the World", unescape(raw_title))[0].strip() or slug.replace("-", " ")
         if title.lower().startswith(("login", "sign in", "register")):
@@ -299,6 +357,7 @@ def read_aotw(url, src, words, check=False):
         common = {"title": title, "views": None, "date": date, "source": src["name"], "page": page_url, "leida": 3}
         mp4 = re.search(r"https://video\.adsoftheworld\.com/[\w\-/]+\.mp4", html)
         if m:
+            counted += 1
             yt, vm1, vm2 = m.groups()
             if yt:
                 out.append({**common, "id": "yt:" + yt, "platform": "youtube", "vid": yt,
@@ -309,16 +368,26 @@ def read_aotw(url, src, words, check=False):
                 out.append({**common, "id": "vm:" + vid, "platform": "vimeo", "vid": vid,
                             "url": "https://vimeo.com/" + vid, "thumb": "", "tipo": guess_tipo(title, "Ad")})
         elif mp4:
+            counted += 1
             # Vídeo alojado en la propia web de Ads of the World
             AOTW_STATE["catalogo"].pop("img:" + slug, None)
             img = meta(html, "og:image")
             out.append({**common, "id": "mp4:" + slug, "platform": "mp4", "vid": mp4.group(0),
                         "url": page_url, "thumb": img, "tipo": guess_tipo(title, "Ad")})
         elif src.get("imagenes", True):
-            img = meta(html, "og:image")
+            det = aotw_details(html, slug)
+            if not AOTW_STATE.get("muestra"):
+                AOTW_STATE["muestra"] = {"campana": slug, "imagenes": len(det["imgs"]), "relacionadas_descartadas": det["_related"],
+                                         "descripcion_caracteres": len(det["desc"]), "creditos": len(det["credits"]), "medio": det["medium"]}
+            img = det["imgs"][0] if det["imgs"] else meta(html, "og:image")
             if img:
+                counted += 1
                 out.append({**common, "id": "img:" + slug, "platform": "image", "vid": slug,
-                            "url": page_url, "thumb": img, "img": img, "tipo": "Print"})
+                            "url": page_url, "thumb": img, "img": img, "imgs": det["imgs"] or [img],
+                            "desc": det["desc"], "credits": det["credits"], "medium": det["medium"] or "Print",
+                            "tipo": src.get("tipo", "Print / OOH")})
+            else:
+                AOTW_STATE["skip"].add(skipkey(slug))
     return out
 
 # ---------- Lowkey (vídeos de producto) ----------
@@ -490,6 +559,7 @@ def main():
         dead = set(json.load(open("descartados.json", encoding="utf-8")))
     except Exception:
         dead = set()
+    AOTW_STATE["skip"] = {d for d in dead if d.startswith("skip:")}
     # Vídeos sueltos descartados a mano en sources.json ("vm:123456", "yt:abcDEF")
     dead |= set(cfg.get("bloquear_videos", []))
     report = []
@@ -601,6 +671,13 @@ def main():
         entry["total"] = sum(1 for v in catalog.values() if v.get("source") == entry["fuente"])
     names = {x["name"] for x in cfg["sources"]}
     catalog = {k: v for k, v in catalog.items() if v.get("source") in names}
+    # Fuentes con límite ("max"): solo las N más recientes
+    for src in cfg["sources"]:
+        if src.get("max"):
+            keys = sorted([k for k, v in catalog.items() if v.get("source") == src["name"]],
+                          key=lambda k: catalog[k].get("date") or "", reverse=True)
+            for k in keys[src["max"]:]:
+                del catalog[k]
     # Artículos: solo los más recientes de cada fuente, y se borran los ficheros que ya no se usan
     import os
     by_src = {}
@@ -621,12 +698,14 @@ def main():
                 os.remove(os.path.join("articles", f))
     videos = sorted(catalog.values(), key=lambda v: v.get("date") or "", reverse=True)
     json.dump(videos, open("videos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    dead |= AOTW_STATE["skip"]
     json.dump(sorted(dead), open("descartados.json", "w", encoding="utf-8"), indent=0)
     json.dump({"actualizado": datetime.now(timezone.utc).isoformat(timespec="minutes"),
                "total_videos": len(videos), "retirados_no_reproducibles": removed,
                "revision_completa_hoy": full_check,
                "aotw_diagnostico": {"paginas": AOTW_STATE.get("paginas"), "campanas_en_lista": AOTW_STATE["campanas_en_lista"],
-                                    "abiertas": AOTW_STATE["abiertas"], "fallos_al_abrir": AOTW_STATE["fallos"]},
+                                    "abiertas": AOTW_STATE["abiertas"], "fallos_al_abrir": AOTW_STATE["fallos"],
+                                    "muestra_grafica": AOTW_STATE.get("muestra")},
                "ultima_revision_completa": today.isoformat() if full_check else last_full,
                "vimeo_que_no_abren": len(player_fails), "freno_de_seguridad": brake, "muestras_vimeo": DIAG, "codigos_reproductor_vimeo": {str(k): n for k, n in CODES.items()}, "fuentes": report},
               open("report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
