@@ -1,20 +1,20 @@
 {
- "actualizado": "2026-12-17T05:13+00:00",
+ "actualizado": "2026-12-17T15:24+00:00",
  "carga_completa": false,
- "total_videos": 1264,
+ "total_videos": 1274,
  "retirados_no_reproducibles": 0,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 2,
   "campanas_en_lista": 767,
-  "abiertas": 63,
+  "abiertas": 61,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "a-visual-language-rooted-in-aseer",
-   "imagenes": 11,
+   "campana": "super-fast-reply-for-incoming-pain",
+   "imagenes": 3,
    "relacionadas_descartadas": 24,
-   "descripcion_caracteres": 1222,
-   "creditos": 9,
+   "descripcion_caracteres": 1053,
+   "creditos": 3,
    "medio": ""
   }
  },
@@ -26,8 +26,8 @@
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
-   "nuevos": 0,
-   "total": 10,
+   "nuevos": 1,
+   "total": 11,
    "canales": [
     "vimeo: channels/staffpicks"
    ],
@@ -66,16 +66,15 @@
    "fuente": "Landia",
    "nuevos": 0,
    "total": 15,
-   "canales": [],
-   "errores": [
-    "youtube @landiatv: HTTP Error 503: Service Unavailable",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "youtube: @landiatv"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaign Brief",
-   "nuevos": 4,
-   "total": 22,
+   "nuevos": 3,
+   "total": 25,
    "canales": [
     "vimeo: campaignbrief"
    ],
@@ -129,8 +128,8 @@
   },
   {
    "fuente": "Short of the Week",
-   "nuevos": 0,
-   "total": 23,
+   "nuevos": 1,
+   "total": 24,
    "canales": [
     "vimeo: shortoftheweek",
     "youtube: @shortoftheweek"
@@ -178,7 +177,7 @@
   {
    "fuente": "Sundance Film Festival Shorts",
    "nuevos": 0,
-   "total": 10,
+   "total": 11,
    "canales": [
     "vimeo: channels/sundanceshorts"
    ],
@@ -187,7 +186,7 @@
   {
    "fuente": "Short of the Week (web)",
    "nuevos": 0,
-   "total": 4,
+   "total": 3,
    "canales": [
     "rss: https://www.shortoftheweek.com/feed/"
    ],
@@ -204,8 +203,8 @@
   },
   {
    "fuente": "Lowkey",
-   "nuevos": 0,
-   "total": 133,
+   "nuevos": 2,
+   "total": 135,
    "canales": [
     "lowkey: https://lowkey.so/"
    ],
@@ -222,8 +221,8 @@
   },
   {
    "fuente": "Campaigns of the World — OOH",
-   "nuevos": 0,
-   "total": 18,
+   "nuevos": 1,
+   "total": 19,
    "canales": [
     "articulos: https://campaignsoftheworld.com/ooh-campaigns/"
    ],
@@ -258,8 +257,8 @@
   },
   {
    "fuente": "Campaigns of the World — Print",
-   "nuevos": 0,
-   "total": 19,
+   "nuevos": 1,
+   "total": 20,
    "canales": [
     "articulos: https://campaignsoftheworld.com/creative-print-ads/"
    ],
@@ -281,9 +280,9 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1541096,
+     "caracteres": 1540992,
      "titulo": "AI Coverage | Creative Bloq",
-     "enlaces_news": 28
+     "enlaces_news": 26
     }
    }
   },
@@ -303,9 +302,9 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1544431,
+     "caracteres": 1544520,
      "titulo": "Advertising Coverage | Creative Bloq",
-     "enlaces_news": 26
+     "enlaces_news": 22
     }
    }
   },
@@ -364,8 +363,8 @@
   },
   {
    "fuente": "Famous Campaigns — Products",
-   "nuevos": 0,
-   "total": 9,
+   "nuevos": 1,
+   "total": 10,
    "canales": [
     "articulos: https://www.famouscampaigns.com/category/products/"
    ],
@@ -387,7 +386,7 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 304358,
+     "caracteres": 304336,
      "titulo": "Recent marketing campaigns, updated weekly | Lemonado",
      "enlaces_news": 0
     }
@@ -395,8 +394,8 @@
   },
   {
    "fuente": "Ads of the World — Print",
-   "nuevos": 4,
-   "total": 54,
+   "nuevos": 2,
+   "total": 52,
    "canales": [
     "aotw: https://www.adsoftheworld.com/medium_types/print"
    ],
