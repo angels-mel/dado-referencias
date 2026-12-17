@@ -346,6 +346,7 @@ def read_aotw(url, src, words, check=False):
                 continue
             finally:
                 time.sleep(4)
+        AOTW_STATE.setdefault("leidas_ok", {})[page_url] = slug
         is_student = bool(re.search(r"This\s+student\s+campaign", re.sub(r"<[^>]+>", " ", html)))   # el texto lleva etiquetas entre medias
         if (kind == "pro" and is_student) or (kind == "stu" and not is_student):
             AOTW_STATE["skip"].add(skipkey(slug))   # no es de esta fuente: no se vuelve a abrir para ella
@@ -969,6 +970,12 @@ def main():
                 os.remove(os.path.join("articles", f))
     videos = sorted(catalog.values(), key=lambda v: v.get("date") or "", reverse=True)
     json.dump(videos, open("videos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # Campañas de Ads of the World abiertas hoy que no han acabado en el catálogo (vídeo borrado o privado,
+    # título excluido, vídeo repetido en otra campaña…): se recuerdan para no volver a abrirlas cada noche
+    en_catalogo = {v.get("page") for v in catalog.values()}
+    for page_url, slug in AOTW_STATE.get("leidas_ok", {}).items():
+        if page_url not in en_catalogo:
+            AOTW_STATE["skip"].add("skip:" + slug)
     dead |= AOTW_STATE["skip"]
     json.dump(sorted(dead), open("descartados.json", "w", encoding="utf-8"), indent=0)
     json.dump({"actualizado": datetime.now(timezone.utc).isoformat(timespec="minutes"), "carga_completa": CARGA_COMPLETA,
