@@ -1,20 +1,20 @@
 {
- "actualizado": "2026-12-16T19:20+00:00",
+ "actualizado": "2026-12-17T05:13+00:00",
  "carga_completa": false,
- "total_videos": 1260,
+ "total_videos": 1264,
  "retirados_no_reproducibles": 0,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 2,
   "campanas_en_lista": 767,
-  "abiertas": 68,
+  "abiertas": 63,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "precise-powerful-dangerous",
-   "imagenes": 3,
+   "campana": "a-visual-language-rooted-in-aseer",
+   "imagenes": 11,
    "relacionadas_descartadas": 24,
-   "descripcion_caracteres": 119,
-   "creditos": 3,
+   "descripcion_caracteres": 1222,
+   "creditos": 9,
    "medio": ""
   }
  },
@@ -66,15 +66,16 @@
    "fuente": "Landia",
    "nuevos": 0,
    "total": 15,
-   "canales": [
-    "youtube: @landiatv"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "youtube @landiatv: HTTP Error 503: Service Unavailable",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Campaign Brief",
-   "nuevos": 0,
-   "total": 18,
+   "nuevos": 4,
+   "total": 22,
    "canales": [
     "vimeo: campaignbrief"
    ],
@@ -214,61 +215,55 @@
    "fuente": "Campaigns of the World — Film & Video",
    "nuevos": 0,
    "total": 30,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/film-and-video/: ningún feed con artículos: https://campaignsoftheworld.com/category/film-and-video/feed/ → URLError | https://campaignsoftheworld.com/film-and-video/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=film-and-video → URLError",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/film-and-video/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — OOH",
    "nuevos": 0,
    "total": 18,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/ooh-campaigns/: ningún feed con artículos: https://campaignsoftheworld.com/category/ooh-campaigns/feed/ → URLError | https://campaignsoftheworld.com/ooh-campaigns/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=ooh-campaigns → URLError",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/ooh-campaigns/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — Digital",
    "nuevos": 0,
    "total": 11,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/digital-campaigns/: <urlopen error timed out>",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/digital-campaigns/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — Tech",
    "nuevos": 0,
    "total": 6,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/tech-innovations/: ningún feed con artículos: https://campaignsoftheworld.com/category/tech-innovations/feed/ → URLError | https://campaignsoftheworld.com/tech-innovations/feed/ → sin artículos (<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmln) | https://campaignsoftheworld.com/feed/?category_name=tech-innovations → URLError",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/tech-innovations/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — News",
    "nuevos": 0,
    "total": 30,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/news/: ningún feed con artículos: https://campaignsoftheworld.com/category/news/feed/ → URLError | https://campaignsoftheworld.com/news/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=news → URLError",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/news/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — Print",
    "nuevos": 0,
    "total": 19,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/creative-print-ads/: <urlopen error timed out>",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/creative-print-ads/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Creative Bloq — AI",
@@ -308,9 +303,9 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1544427,
+     "caracteres": 1544431,
      "titulo": "Advertising Coverage | Creative Bloq",
-     "enlaces_news": 30
+     "enlaces_news": 26
     }
    }
   },
@@ -392,7 +387,7 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 304336,
+     "caracteres": 304358,
      "titulo": "Recent marketing campaigns, updated weekly | Lemonado",
      "enlaces_news": 0
     }
@@ -400,8 +395,8 @@
   },
   {
    "fuente": "Ads of the World — Print",
-   "nuevos": 9,
-   "total": 59,
+   "nuevos": 4,
+   "total": 54,
    "canales": [
     "aotw: https://www.adsoftheworld.com/medium_types/print"
    ],
