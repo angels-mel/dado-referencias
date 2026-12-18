@@ -1,21 +1,21 @@
 {
- "actualizado": "2026-12-17T15:24+00:00",
+ "actualizado": "2026-12-18T05:05+00:00",
  "carga_completa": false,
- "total_videos": 1274,
+ "total_videos": 1280,
  "retirados_no_reproducibles": 0,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 2,
-  "campanas_en_lista": 767,
-  "abiertas": 61,
+  "campanas_en_lista": 766,
+  "abiertas": 9,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "super-fast-reply-for-incoming-pain",
-   "imagenes": 3,
-   "relacionadas_descartadas": 24,
-   "descripcion_caracteres": 1053,
+   "campana": "happy-x-mas-holidays",
+   "imagenes": 1,
+   "relacionadas_descartadas": 21,
+   "descripcion_caracteres": 665,
    "creditos": 3,
-   "medio": ""
+   "medio": "Print"
   }
  },
  "ultima_revision_completa": "2026-12-15",
@@ -26,7 +26,7 @@
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 11,
    "canales": [
     "vimeo: channels/staffpicks"
@@ -74,7 +74,7 @@
   {
    "fuente": "Campaign Brief",
    "nuevos": 3,
-   "total": 25,
+   "total": 28,
    "canales": [
     "vimeo: campaignbrief"
    ],
@@ -128,7 +128,7 @@
   },
   {
    "fuente": "Short of the Week",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 24,
    "canales": [
     "vimeo: shortoftheweek",
@@ -194,8 +194,8 @@
   },
   {
    "fuente": "Ads of the World — Admin's Choice",
-   "nuevos": 0,
-   "total": 588,
+   "nuevos": 1,
+   "total": 589,
    "canales": [
     "aotw: https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection"
    ],
@@ -203,8 +203,8 @@
   },
   {
    "fuente": "Lowkey",
-   "nuevos": 2,
-   "total": 135,
+   "nuevos": 1,
+   "total": 136,
    "canales": [
     "lowkey: https://lowkey.so/"
    ],
@@ -221,7 +221,7 @@
   },
   {
    "fuente": "Campaigns of the World — OOH",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 19,
    "canales": [
     "articulos: https://campaignsoftheworld.com/ooh-campaigns/"
@@ -258,7 +258,7 @@
   {
    "fuente": "Campaigns of the World — Print",
    "nuevos": 1,
-   "total": 20,
+   "total": 21,
    "canales": [
     "articulos: https://campaignsoftheworld.com/creative-print-ads/"
    ],
@@ -280,9 +280,9 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1540992,
+     "caracteres": 1541159,
      "titulo": "AI Coverage | Creative Bloq",
-     "enlaces_news": 26
+     "enlaces_news": 28
     }
    }
   },
@@ -302,9 +302,9 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1544520,
+     "caracteres": 1544494,
      "titulo": "Advertising Coverage | Creative Bloq",
-     "enlaces_news": 22
+     "enlaces_news": 26
     }
    }
   },
@@ -363,7 +363,7 @@
   },
   {
    "fuente": "Famous Campaigns — Products",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 10,
    "canales": [
     "articulos: https://www.famouscampaigns.com/category/products/"
@@ -386,7 +386,7 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 304336,
+     "caracteres": 304358,
      "titulo": "Recent marketing campaigns, updated weekly | Lemonado",
      "enlaces_news": 0
     }
@@ -394,8 +394,8 @@
   },
   {
    "fuente": "Ads of the World — Print",
-   "nuevos": 2,
-   "total": 52,
+   "nuevos": 7,
+   "total": 57,
    "canales": [
     "aotw: https://www.adsoftheworld.com/medium_types/print"
    ],
