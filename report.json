@@ -1,20 +1,20 @@
 {
- "actualizado": "2026-12-18T05:05+00:00",
+ "actualizado": "2026-12-19T05:04+00:00",
  "carga_completa": false,
- "total_videos": 1280,
- "retirados_no_reproducibles": 0,
+ "total_videos": 1283,
+ "retirados_no_reproducibles": 1,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 2,
-  "campanas_en_lista": 766,
-  "abiertas": 9,
+  "campanas_en_lista": 768,
+  "abiertas": 4,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "happy-x-mas-holidays",
-   "imagenes": 1,
-   "relacionadas_descartadas": 21,
-   "descripcion_caracteres": 665,
-   "creditos": 3,
+   "campana": "ugly-sweater",
+   "imagenes": 3,
+   "relacionadas_descartadas": 24,
+   "descripcion_caracteres": 504,
+   "creditos": 6,
    "medio": "Print"
   }
  },
@@ -26,7 +26,7 @@
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
-   "nuevos": 0,
+   "nuevos": 1,
    "total": 11,
    "canales": [
     "vimeo: channels/staffpicks"
@@ -73,7 +73,7 @@
   },
   {
    "fuente": "Campaign Brief",
-   "nuevos": 3,
+   "nuevos": 0,
    "total": 28,
    "canales": [
     "vimeo: campaignbrief"
@@ -118,8 +118,8 @@
   },
   {
    "fuente": "NOWNESS",
-   "nuevos": 0,
-   "total": 26,
+   "nuevos": 1,
+   "total": 27,
    "canales": [
     "vimeo: nowness",
     "youtube: @NOWNESS"
@@ -194,7 +194,7 @@
   },
   {
    "fuente": "Ads of the World — Admin's Choice",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 589,
    "canales": [
     "aotw: https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection"
@@ -204,7 +204,7 @@
   {
    "fuente": "Lowkey",
    "nuevos": 1,
-   "total": 136,
+   "total": 137,
    "canales": [
     "lowkey: https://lowkey.so/"
    ],
@@ -214,75 +214,81 @@
    "fuente": "Campaigns of the World — Film & Video",
    "nuevos": 0,
    "total": 30,
-   "canales": [
-    "articulos: https://campaignsoftheworld.com/film-and-video/"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "articulos https://campaignsoftheworld.com/film-and-video/: ningún feed con artículos: https://campaignsoftheworld.com/category/film-and-video/feed/ → URLError | https://campaignsoftheworld.com/film-and-video/feed/ → sin artículos (<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmln) | https://campaignsoftheworld.com/feed/?category_name=film-and-video → URLError",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Campaigns of the World — OOH",
    "nuevos": 0,
    "total": 19,
-   "canales": [
-    "articulos: https://campaignsoftheworld.com/ooh-campaigns/"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "articulos https://campaignsoftheworld.com/ooh-campaigns/: <urlopen error timed out>",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Campaigns of the World — Digital",
    "nuevos": 0,
    "total": 11,
-   "canales": [
-    "articulos: https://campaignsoftheworld.com/digital-campaigns/"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "articulos https://campaignsoftheworld.com/digital-campaigns/: <urlopen error timed out>",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Campaigns of the World — Tech",
    "nuevos": 0,
    "total": 6,
-   "canales": [
-    "articulos: https://campaignsoftheworld.com/tech-innovations/"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "articulos https://campaignsoftheworld.com/tech-innovations/: ningún feed con artículos: https://campaignsoftheworld.com/category/tech-innovations/feed/ → URLError | https://campaignsoftheworld.com/tech-innovations/feed/ → sin artículos (<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmln) | https://campaignsoftheworld.com/feed/?category_name=tech-innovations → URLError",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Campaigns of the World — News",
    "nuevos": 0,
    "total": 30,
-   "canales": [
-    "articulos: https://campaignsoftheworld.com/news/"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "articulos https://campaignsoftheworld.com/news/: ningún feed con artículos: https://campaignsoftheworld.com/category/news/feed/ → URLError | https://campaignsoftheworld.com/news/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=news → URLError",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Campaigns of the World — Print",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 21,
-   "canales": [
-    "articulos: https://campaignsoftheworld.com/creative-print-ads/"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "articulos https://campaignsoftheworld.com/creative-print-ads/: <urlopen error timed out>",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Creative Bloq — AI",
-   "nuevos": 0,
-   "total": 22,
+   "nuevos": 1,
+   "total": 23,
    "canales": [
     "web: https://www.creativebloq.com/ai"
    ],
    "errores": [],
    "diagnostico": {
-    "en_lista": 22,
-    "abiertas": 0,
+    "en_lista": 23,
+    "abiertas": 1,
     "fallos": {},
     "sin_texto": 0,
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1541159,
+     "caracteres": 1540726,
      "titulo": "AI Coverage | Creative Bloq",
-     "enlaces_news": 28
+     "enlaces_news": 24
     }
    }
   },
@@ -302,9 +308,9 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1544494,
+     "caracteres": 1544279,
      "titulo": "Advertising Coverage | Creative Bloq",
-     "enlaces_news": 26
+     "enlaces_news": 22
     }
    }
   },
@@ -386,7 +392,7 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 304358,
+     "caracteres": 303902,
      "titulo": "Recent marketing campaigns, updated weekly | Lemonado",
      "enlaces_news": 0
     }
@@ -394,8 +400,8 @@
   },
   {
    "fuente": "Ads of the World — Print",
-   "nuevos": 7,
-   "total": 57,
+   "nuevos": 3,
+   "total": 53,
    "canales": [
     "aotw: https://www.adsoftheworld.com/medium_types/print"
    ],
