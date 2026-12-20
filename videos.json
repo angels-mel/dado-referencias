@@ -30,6 +30,21 @@
   "added": "2026-12-19"
  },
  {
+  "id": "art:revenue-forecasting-for-uk-startups",
+  "platform": "article",
+  "vid": "articles/revenue-forecasting-for-uk-startups.json",
+  "title": "From First Sales to Future Revenue: The Forecasting Challenge for UK Startups",
+  "url": "https://campaignsoftheworld.com/news/revenue-forecasting-for-uk-startups/",
+  "page": "https://campaignsoftheworld.com/news/revenue-forecasting-for-uk-startups/",
+  "thumb": "https://campaignsoftheworld.com/wp-content/uploads/2026/12/uk-startup-revenue-forecasting.jpg",
+  "views": null,
+  "date": "2026-12-18",
+  "source": "Campaigns of the World — News",
+  "tipo": "News",
+  "channel": "articulos:https://campaignsoftheworld.com/news/",
+  "added": "2026-12-20"
+ },
+ {
   "id": "vm:1231490967",
   "platform": "vimeo",
   "vid": "1231490967",
@@ -1246,7 +1261,7 @@
   "vid": "1251159804",
   "title": "Callback",
   "url": "https://vimeo.com/1251159804",
-  "thumb": "https://i.vimeocdn.com/video/2231957309-3927170661109190f5871293585e25056a85db9b0b03920d7387d500c1030c47-d_960?region=us",
+  "thumb": "https://i.vimeocdn.com/video/2239795951-de71ad052bf70637fdbd872967846bc9748d8a9ddef6e023a02478bfba74835f-d_960?region=us",
   "views": null,
   "date": "2026-12-04",
   "source": "Sundance Film Festival Shorts",
@@ -6578,21 +6593,6 @@
   "url": "https://campaignsoftheworld.com/news/why-consumer-brands-are-quietly-reinventing-themselves-right-now/",
   "page": "https://campaignsoftheworld.com/news/why-consumer-brands-are-quietly-reinventing-themselves-right-now/",
   "thumb": "https://campaignsoftheworld.com/wp-content/uploads/2026/09/Why-Consumer-Brands-Are-Quietly-Reinventing-Themselves-1.webp",
-  "views": null,
-  "date": "2026-09-04",
-  "source": "Campaigns of the World — News",
-  "tipo": "News",
-  "channel": "articulos:https://campaignsoftheworld.com/news/",
-  "added": "2026-12-16"
- },
- {
-  "id": "art:how-global-brands-are-localizing-campaigns-across-markets",
-  "platform": "article",
-  "vid": "articles/how-global-brands-are-localizing-campaigns-across-markets.json",
-  "title": "AI Image Generator: How Global Brands Are Localizing Campaigns Across Markets",
-  "url": "https://campaignsoftheworld.com/news/how-global-brands-are-localizing-campaigns-across-markets/",
-  "page": "https://campaignsoftheworld.com/news/how-global-brands-are-localizing-campaigns-across-markets/",
-  "thumb": "https://campaignsoftheworld.com/wp-content/uploads/2026/09/pollo_AI.webp",
   "views": null,
   "date": "2026-09-04",
   "source": "Campaigns of the World — News",
@@ -12251,22 +12251,6 @@
   "added": "2026-12-16"
  },
  {
-  "title": "Schweppes: Martian Encounter",
-  "views": null,
-  "date": "2025-05-01",
-  "source": "Ads of the World — Admin's Choice",
-  "page": "https://www.adsoftheworld.com/campaigns/martian-encounter",
-  "leida": 3,
-  "id": "yt:yEEKHaQefMw",
-  "platform": "youtube",
-  "vid": "yEEKHaQefMw",
-  "url": "https://www.youtube.com/watch?v=yEEKHaQefMw",
-  "thumb": "https://i.ytimg.com/vi/yEEKHaQefMw/hqdefault.jpg",
-  "tipo": "Ad",
-  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
-  "added": "2026-12-15"
- },
- {
   "id": "art:how-netflix-hacked-reality-to-launch-black-mirror",
   "platform": "article",
   "vid": "articles/how-netflix-hacked-reality-to-launch-black-mirror.json",
@@ -12600,6 +12584,22 @@
   "tipo": "Ad",
   "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
   "added": "2026-12-16"
+ },
+ {
+  "title": "Schweppes: FIRST STEP ON MARS",
+  "views": null,
+  "date": "2025-03-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/first-step-on-mars",
+  "leida": 3,
+  "id": "yt:yEEKHaQefMw",
+  "platform": "youtube",
+  "vid": "yEEKHaQefMw",
+  "url": "https://www.youtube.com/watch?v=yEEKHaQefMw",
+  "thumb": "https://i.ytimg.com/vi/yEEKHaQefMw/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-15"
  },
  {
   "title": "Lay's: Every Story Starts With a Bite",
@@ -18678,7 +18678,7 @@
   "title": "Ford - Enfrentemos el Cambio - Andy Fogwill",
   "url": "https://www.youtube.com/watch?v=j7z8jOgC_3M",
   "thumb": "https://i3.ytimg.com/vi/j7z8jOgC_3M/hqdefault.jpg",
-  "views": 808,
+  "views": 809,
   "date": "2020-09-10",
   "source": "Landia",
   "tipo": "Ad",
@@ -22155,11 +22155,11 @@
   "added": "2026-12-16"
  },
  {
-  "title": "What makes a good product launch video?",
+  "title": "What are the most common launch video hooks?",
   "views": null,
   "date": "",
   "source": "Lowkey",
-  "page": "https://lowkey.so/guides/what-makes-a-good-launch-video",
+  "page": "https://lowkey.so/guides/launch-video-hooks",
   "leida": 2,
   "brand": "guides",
   "thumb": "https://image.mux.com/F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE/thumbnail.webp?time=5&width=1280",
@@ -22168,7 +22168,7 @@
   "id": "mux:F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE",
   "platform": "mux",
   "vid": "F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE",
-  "url": "https://lowkey.so/guides/what-makes-a-good-launch-video",
+  "url": "https://lowkey.so/guides/launch-video-hooks",
   "channel": "lowkey:https://lowkey.so/",
   "added": "2026-12-16"
  },
@@ -22462,5 +22462,23 @@
   "url": "https://x.com/squarespace/status/2132824304643367116",
   "channel": "lowkey:https://lowkey.so/",
   "added": "2026-12-19"
+ },
+ {
+  "title": "Introducing Sterling launch video by Sterling Labs",
+  "views": null,
+  "date": "",
+  "source": "Lowkey",
+  "page": "https://lowkey.so/sterlinglabs/sterling",
+  "leida": 2,
+  "brand": "sterlinglabs",
+  "thumb": "https://image.mux.com/OimoIprTvNApmPHczMRWod3MF86lwEfkLkcOa6022OzM/thumbnail.webp?time=5&width=1280",
+  "mux": "OimoIprTvNApmPHczMRWod3MF86lwEfkLkcOa6022OzM",
+  "tipo": "Product video",
+  "id": "x:2134022267466285522",
+  "platform": "x",
+  "vid": "2134022267466285522",
+  "url": "https://x.com/sterlinglabs/status/2134022267466285522",
+  "channel": "lowkey:https://lowkey.so/",
+  "added": "2026-12-20"
  }
 ]
