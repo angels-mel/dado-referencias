@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-20T05:06+00:00",
+ "actualizado": "2026-12-21T05:21+00:00",
  "carga_completa": false,
- "total_videos": 1284,
+ "total_videos": 1285,
  "retirados_no_reproducibles": 0,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
@@ -10,11 +10,11 @@
   "abiertas": 4,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "wounded-warriors-operation-neptune",
-   "imagenes": 3,
-   "relacionadas_descartadas": 21,
-   "descripcion_caracteres": 461,
-   "creditos": 5,
+   "campana": "perfect-d2ad83aa-b7e1-418b-b3de-cfdee58e170e",
+   "imagenes": 6,
+   "relacionadas_descartadas": 24,
+   "descripcion_caracteres": 146,
+   "creditos": 8,
    "medio": ""
   }
  },
@@ -73,8 +73,8 @@
   },
   {
    "fuente": "Campaign Brief",
-   "nuevos": 0,
-   "total": 28,
+   "nuevos": 1,
+   "total": 29,
    "canales": [
     "vimeo: campaignbrief"
    ],
@@ -121,54 +121,49 @@
    "nuevos": 0,
    "total": 27,
    "canales": [
-    "vimeo: nowness"
+    "vimeo: nowness",
+    "youtube: @NOWNESS"
    ],
-   "errores": [
-    "youtube @NOWNESS: HTTP Error 503: Service Unavailable"
-   ]
+   "errores": []
   },
   {
    "fuente": "Short of the Week",
    "nuevos": 0,
    "total": 24,
    "canales": [
-    "vimeo: shortoftheweek"
+    "vimeo: shortoftheweek",
+    "youtube: @shortoftheweek"
    ],
-   "errores": [
-    "youtube @shortoftheweek: HTTP Error 503: Service Unavailable"
-   ]
+   "errores": []
   },
   {
    "fuente": "Aeon Video",
    "nuevos": 0,
    "total": 25,
    "canales": [
-    "vimeo: channels/893369"
+    "vimeo: channels/893369",
+    "youtube: @aeonvideo"
    ],
-   "errores": [
-    "youtube @aeonvideo: HTTP Error 503: Service Unavailable"
-   ]
+   "errores": []
   },
   {
    "fuente": "The New Yorker Documentary",
    "nuevos": 0,
    "total": 15,
-   "canales": [],
-   "errores": [
-    "youtube PLo1TdazaYsoqgl-fZazjP3p0rumQlX5mL: HTTP Error 503: Service Unavailable",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "youtube: PLo1TdazaYsoqgl-fZazjP3p0rumQlX5mL"
+   ],
+   "errores": []
   },
   {
    "fuente": "Field of Vision",
    "nuevos": 0,
    "total": 24,
    "canales": [
-    "vimeo: fieldofvision"
+    "vimeo: fieldofvision",
+    "youtube: @fieldofvisionfilms"
    ],
-   "errores": [
-    "youtube @fieldofvisionfilms: HTTP Error 503: Service Unavailable"
-   ]
+   "errores": []
   },
   {
    "fuente": "Vimeo Documentary Film channel",
@@ -208,7 +203,7 @@
   },
   {
    "fuente": "Lowkey",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 138,
    "canales": [
     "lowkey: https://lowkey.so/"
@@ -217,8 +212,8 @@
   },
   {
    "fuente": "Campaigns of the World — Film & Video",
-   "nuevos": 0,
-   "total": 30,
+   "nuevos": 1,
+   "total": 31,
    "canales": [
     "articulos: https://campaignsoftheworld.com/film-and-video/"
    ],
@@ -253,8 +248,8 @@
   },
   {
    "fuente": "Campaigns of the World — News",
-   "nuevos": 1,
-   "total": 31,
+   "nuevos": 0,
+   "total": 30,
    "canales": [
     "articulos: https://campaignsoftheworld.com/news/"
    ],
@@ -285,9 +280,9 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1540875,
+     "caracteres": 1540970,
      "titulo": "AI Coverage | Creative Bloq",
-     "enlaces_news": 26
+     "enlaces_news": 22
     }
    }
   },
@@ -307,9 +302,9 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1544297,
+     "caracteres": 1544392,
      "titulo": "Advertising Coverage | Creative Bloq",
-     "enlaces_news": 26
+     "enlaces_news": 22
     }
    }
   },
@@ -391,7 +386,7 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 303595,
+     "caracteres": 303584,
      "titulo": "Recent marketing campaigns, updated weekly | Lemonado",
      "enlaces_news": 0
     }
