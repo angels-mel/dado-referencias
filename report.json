@@ -1,20 +1,20 @@
 {
- "actualizado": "2026-12-22T05:24+00:00",
+ "actualizado": "2026-12-23T05:14+00:00",
  "carga_completa": false,
- "total_videos": 1291,
+ "total_videos": 1298,
  "retirados_no_reproducibles": 0,
- "revision_completa_hoy": true,
+ "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 2,
-  "campanas_en_lista": 768,
-  "abiertas": 4,
+  "campanas_en_lista": 769,
+  "abiertas": 5,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "manuka-honey-dressed-in-red-and-dripping-with-gold",
+   "campana": "merry-christmas-and-a-happy-new-home",
    "imagenes": 0,
    "relacionadas_descartadas": 18,
-   "descripcion_caracteres": 408,
-   "creditos": 3,
+   "descripcion_caracteres": 933,
+   "creditos": 8,
    "medio": ""
   }
  },
@@ -27,7 +27,7 @@
   {
    "fuente": "Vimeo Staff Picks",
    "nuevos": 1,
-   "total": 12,
+   "total": 13,
    "canales": [
     "vimeo: channels/staffpicks"
    ],
@@ -73,8 +73,8 @@
   },
   {
    "fuente": "Campaign Brief",
-   "nuevos": 0,
-   "total": 29,
+   "nuevos": 4,
+   "total": 33,
    "canales": [
     "vimeo: campaignbrief"
    ],
@@ -121,15 +121,14 @@
    "nuevos": 0,
    "total": 27,
    "canales": [
-    "vimeo: nowness"
+    "vimeo: nowness",
+    "youtube: @NOWNESS"
    ],
-   "errores": [
-    "youtube @NOWNESS: HTTP Error 503: Service Unavailable"
-   ]
+   "errores": []
   },
   {
    "fuente": "Short of the Week",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 25,
    "canales": [
     "vimeo: shortoftheweek",
@@ -142,11 +141,10 @@
    "nuevos": 0,
    "total": 25,
    "canales": [
-    "vimeo: channels/893369"
+    "vimeo: channels/893369",
+    "youtube: @aeonvideo"
    ],
-   "errores": [
-    "youtube @aeonvideo: HTTP Error 503: Service Unavailable"
-   ]
+   "errores": []
   },
   {
    "fuente": "The New Yorker Documentary",
@@ -163,11 +161,10 @@
    "nuevos": 0,
    "total": 24,
    "canales": [
-    "vimeo: fieldofvision"
+    "vimeo: fieldofvision",
+    "youtube: @fieldofvisionfilms"
    ],
-   "errores": [
-    "youtube @fieldofvisionfilms: HTTP Error 503: Service Unavailable"
-   ]
+   "errores": []
   },
   {
    "fuente": "Vimeo Documentary Film channel",
@@ -198,8 +195,8 @@
   },
   {
    "fuente": "Ads of the World — Admin's Choice",
-   "nuevos": 0,
-   "total": 589,
+   "nuevos": 1,
+   "total": 590,
    "canales": [
     "aotw: https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection"
    ],
@@ -207,7 +204,7 @@
   },
   {
    "fuente": "Lowkey",
-   "nuevos": 3,
+   "nuevos": 0,
    "total": 141,
    "canales": [
     "lowkey: https://lowkey.so/"
@@ -243,8 +240,8 @@
   },
   {
    "fuente": "Campaigns of the World — Tech",
-   "nuevos": 0,
-   "total": 6,
+   "nuevos": 1,
+   "total": 7,
    "canales": [
     "articulos: https://campaignsoftheworld.com/tech-innovations/"
    ],
@@ -252,8 +249,8 @@
   },
   {
    "fuente": "Campaigns of the World — News",
-   "nuevos": 1,
-   "total": 31,
+   "nuevos": 0,
+   "total": 30,
    "canales": [
     "articulos: https://campaignsoftheworld.com/news/"
    ],
@@ -270,7 +267,7 @@
   },
   {
    "fuente": "Creative Bloq — AI",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 24,
    "canales": [
     "web: https://www.creativebloq.com/ai"
@@ -278,37 +275,37 @@
    "errores": [],
    "diagnostico": {
     "en_lista": 24,
-    "abiertas": 1,
+    "abiertas": 0,
     "fallos": {},
     "sin_texto": 0,
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1540914,
+     "caracteres": 1540717,
      "titulo": "AI Coverage | Creative Bloq",
-     "enlaces_news": 26
+     "enlaces_news": 23
     }
    }
   },
   {
    "fuente": "Creative Bloq — Advertising",
-   "nuevos": 1,
-   "total": 21,
+   "nuevos": 0,
+   "total": 20,
    "canales": [
     "web: https://www.creativebloq.com/design/graphic-design/branding/advertising"
    ],
    "errores": [],
    "diagnostico": {
     "en_lista": 25,
-    "abiertas": 1,
+    "abiertas": 0,
     "fallos": {},
     "sin_texto": 0,
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1544330,
+     "caracteres": 1544133,
      "titulo": "Advertising Coverage | Creative Bloq",
-     "enlaces_news": 26
+     "enlaces_news": 23
     }
    }
   },
@@ -390,7 +387,7 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 290368,
+     "caracteres": 290093,
      "titulo": "Recent marketing campaigns, updated weekly | Lemonado",
      "enlaces_news": 0
     }
