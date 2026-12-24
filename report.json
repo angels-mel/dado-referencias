@@ -1,21 +1,21 @@
 {
- "actualizado": "2026-12-23T05:14+00:00",
+ "actualizado": "2026-12-24T05:15+00:00",
  "carga_completa": false,
- "total_videos": 1298,
+ "total_videos": 1301,
  "retirados_no_reproducibles": 0,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 2,
   "campanas_en_lista": 769,
-  "abiertas": 5,
+  "abiertas": 4,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "merry-christmas-and-a-happy-new-home",
-   "imagenes": 0,
+   "campana": "the-anatomy-of-comfort",
+   "imagenes": 3,
    "relacionadas_descartadas": 18,
-   "descripcion_caracteres": 933,
-   "creditos": 8,
-   "medio": ""
+   "descripcion_caracteres": 266,
+   "creditos": 6,
+   "medio": "Print"
   }
  },
  "ultima_revision_completa": "2026-12-22",
@@ -27,7 +27,7 @@
   {
    "fuente": "Vimeo Staff Picks",
    "nuevos": 1,
-   "total": 13,
+   "total": 14,
    "canales": [
     "vimeo: channels/staffpicks"
    ],
@@ -73,7 +73,7 @@
   },
   {
    "fuente": "Campaign Brief",
-   "nuevos": 4,
+   "nuevos": 0,
    "total": 33,
    "canales": [
     "vimeo: campaignbrief"
@@ -91,8 +91,8 @@
   },
   {
    "fuente": "Musicollector",
-   "nuevos": 0,
-   "total": 10,
+   "nuevos": 1,
+   "total": 11,
    "canales": [
     "vimeo: channels/musicollector"
    ],
@@ -121,10 +121,11 @@
    "nuevos": 0,
    "total": 27,
    "canales": [
-    "vimeo: nowness",
-    "youtube: @NOWNESS"
+    "vimeo: nowness"
    ],
-   "errores": []
+   "errores": [
+    "youtube @NOWNESS: HTTP Error 503: Service Unavailable"
+   ]
   },
   {
    "fuente": "Short of the Week",
@@ -148,13 +149,12 @@
   },
   {
    "fuente": "The New Yorker Documentary",
-   "nuevos": 0,
-   "total": 15,
-   "canales": [],
-   "errores": [
-    "youtube PLo1TdazaYsoqgl-fZazjP3p0rumQlX5mL: HTTP Error 503: Service Unavailable",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "nuevos": 1,
+   "total": 16,
+   "canales": [
+    "youtube: PLo1TdazaYsoqgl-fZazjP3p0rumQlX5mL"
+   ],
+   "errores": []
   },
   {
    "fuente": "Field of Vision",
@@ -195,7 +195,7 @@
   },
   {
    "fuente": "Ads of the World — Admin's Choice",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 590,
    "canales": [
     "aotw: https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection"
@@ -231,8 +231,8 @@
   },
   {
    "fuente": "Campaigns of the World — Digital",
-   "nuevos": 0,
-   "total": 11,
+   "nuevos": 1,
+   "total": 12,
    "canales": [
     "articulos: https://campaignsoftheworld.com/digital-campaigns/"
    ],
@@ -240,7 +240,7 @@
   },
   {
    "fuente": "Campaigns of the World — Tech",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 7,
    "canales": [
     "articulos: https://campaignsoftheworld.com/tech-innovations/"
@@ -281,9 +281,9 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1540717,
+     "caracteres": 1540663,
      "titulo": "AI Coverage | Creative Bloq",
-     "enlaces_news": 23
+     "enlaces_news": 26
     }
    }
   },
@@ -303,9 +303,9 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1544133,
+     "caracteres": 1544079,
      "titulo": "Advertising Coverage | Creative Bloq",
-     "enlaces_news": 23
+     "enlaces_news": 26
     }
    }
   },
