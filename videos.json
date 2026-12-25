@@ -1,5 +1,36 @@
 [
  {
+  "id": "art:hyundai-bayon-interactive-print-ad",
+  "platform": "article",
+  "vid": "articles/hyundai-bayon-interactive-print-ad.json",
+  "title": "Hyundai BAYON’s AI Voice-Embedded Print Ad Makes a Newspaper Speak",
+  "url": "https://campaignsoftheworld.com/creative-print-ads/hyundai-bayon-interactive-print-ad/",
+  "page": "https://campaignsoftheworld.com/creative-print-ads/hyundai-bayon-interactive-print-ad/",
+  "thumb": "",
+  "views": null,
+  "date": "2026-12-24",
+  "source": "Campaigns of the World — Print",
+  "tipo": "Print / OOH",
+  "channel": "articulos:https://campaignsoftheworld.com/creative-print-ads/",
+  "added": "2026-12-25"
+ },
+ {
+  "title": "The worst AI slop of 2026, from Colgate to Samsung",
+  "views": null,
+  "date": "2026-12-24",
+  "source": "Creative Bloq — AI",
+  "page": "https://www.creativebloq.com/news/the-worst-ai-slop-of-2026-from-colgate-to-samsung",
+  "url": "https://www.creativebloq.com/news/the-worst-ai-slop-of-2026-from-colgate-to-samsung",
+  "via_lista": true,
+  "id": "art:the-worst-ai-slop-of-2026-from-colgate-to-samsung",
+  "platform": "article",
+  "vid": "articles/the-worst-ai-slop-of-2026-from-colgate-to-samsung.json",
+  "thumb": "https://cdn.mos.cms.futurecdn.net/JvaV7mgQtjV4UBGWvX3bec.jpg",
+  "tipo": "Article",
+  "channel": "web:https://www.creativebloq.com/ai",
+  "added": "2026-12-25"
+ },
+ {
   "id": "vm:1257643144",
   "platform": "vimeo",
   "vid": "1257643144",
@@ -12439,6 +12470,22 @@
   "added": "2026-12-16"
  },
  {
+  "title": "Schweppes: Martian Encounter",
+  "views": null,
+  "date": "2025-05-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/martian-encounter",
+  "leida": 3,
+  "id": "yt:yEEKHaQefMw",
+  "platform": "youtube",
+  "vid": "yEEKHaQefMw",
+  "url": "https://www.youtube.com/watch?v=yEEKHaQefMw",
+  "thumb": "https://i.ytimg.com/vi/yEEKHaQefMw/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-15"
+ },
+ {
   "id": "art:how-netflix-hacked-reality-to-launch-black-mirror",
   "platform": "article",
   "vid": "articles/how-netflix-hacked-reality-to-launch-black-mirror.json",
@@ -12772,22 +12819,6 @@
   "tipo": "Ad",
   "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
   "added": "2026-12-16"
- },
- {
-  "title": "Schweppes: FIRST STEP ON MARS",
-  "views": null,
-  "date": "2025-03-01",
-  "source": "Ads of the World — Admin's Choice",
-  "page": "https://www.adsoftheworld.com/campaigns/first-step-on-mars",
-  "leida": 3,
-  "id": "yt:yEEKHaQefMw",
-  "platform": "youtube",
-  "vid": "yEEKHaQefMw",
-  "url": "https://www.youtube.com/watch?v=yEEKHaQefMw",
-  "thumb": "https://i.ytimg.com/vi/yEEKHaQefMw/hqdefault.jpg",
-  "tipo": "Ad",
-  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
-  "added": "2026-12-15"
  },
  {
   "title": "Lay's: Every Story Starts With a Bite",
@@ -22357,11 +22388,11 @@
   "added": "2026-12-16"
  },
  {
-  "title": "What are the most common launch video hooks?",
+  "title": "What makes a good product launch video?",
   "views": null,
   "date": "",
   "source": "Lowkey",
-  "page": "https://lowkey.so/guides/launch-video-hooks",
+  "page": "https://lowkey.so/guides/what-makes-a-good-launch-video",
   "leida": 2,
   "brand": "guides",
   "thumb": "https://image.mux.com/F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE/thumbnail.webp?time=5&width=1280",
@@ -22370,7 +22401,7 @@
   "id": "mux:F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE",
   "platform": "mux",
   "vid": "F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE",
-  "url": "https://lowkey.so/guides/launch-video-hooks",
+  "url": "https://lowkey.so/guides/what-makes-a-good-launch-video",
   "channel": "lowkey:https://lowkey.so/",
   "added": "2026-12-16"
  },

@@ -1,8 +1,8 @@
 {
- "actualizado": "2026-12-24T05:15+00:00",
+ "actualizado": "2026-12-25T05:25+00:00",
  "carga_completa": false,
- "total_videos": 1301,
- "retirados_no_reproducibles": 0,
+ "total_videos": 1303,
+ "retirados_no_reproducibles": 1,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 2,
@@ -10,12 +10,12 @@
   "abiertas": 4,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "the-anatomy-of-comfort",
-   "imagenes": 3,
-   "relacionadas_descartadas": 18,
-   "descripcion_caracteres": 266,
-   "creditos": 6,
-   "medio": "Print"
+   "campana": "feminine-intimate-care-through-the-beauty-of-chamomile",
+   "imagenes": 9,
+   "relacionadas_descartadas": 24,
+   "descripcion_caracteres": 823,
+   "creditos": 4,
+   "medio": ""
   }
  },
  "ultima_revision_completa": "2026-12-22",
@@ -66,10 +66,11 @@
    "fuente": "Landia",
    "nuevos": 0,
    "total": 15,
-   "canales": [
-    "youtube: @landiatv"
-   ],
-   "errores": []
+   "canales": [],
+   "errores": [
+    "youtube @landiatv: HTTP Error 503: Service Unavailable",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Campaign Brief",
@@ -91,7 +92,7 @@
   },
   {
    "fuente": "Musicollector",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 11,
    "canales": [
     "vimeo: channels/musicollector"
@@ -132,39 +133,43 @@
    "nuevos": 0,
    "total": 25,
    "canales": [
-    "vimeo: shortoftheweek",
-    "youtube: @shortoftheweek"
+    "vimeo: shortoftheweek"
    ],
-   "errores": []
+   "errores": [
+    "youtube @shortoftheweek: HTTP Error 503: Service Unavailable"
+   ]
   },
   {
    "fuente": "Aeon Video",
    "nuevos": 0,
    "total": 25,
    "canales": [
-    "vimeo: channels/893369",
-    "youtube: @aeonvideo"
+    "vimeo: channels/893369"
    ],
-   "errores": []
+   "errores": [
+    "youtube @aeonvideo: HTTP Error 503: Service Unavailable"
+   ]
   },
   {
    "fuente": "The New Yorker Documentary",
-   "nuevos": 1,
-   "total": 16,
-   "canales": [
-    "youtube: PLo1TdazaYsoqgl-fZazjP3p0rumQlX5mL"
-   ],
-   "errores": []
+   "nuevos": 0,
+   "total": 15,
+   "canales": [],
+   "errores": [
+    "youtube PLo1TdazaYsoqgl-fZazjP3p0rumQlX5mL: HTTP Error 503: Service Unavailable",
+    "no se encontró canal de Vimeo ni de YouTube"
+   ]
   },
   {
    "fuente": "Field of Vision",
    "nuevos": 0,
    "total": 24,
    "canales": [
-    "vimeo: fieldofvision",
-    "youtube: @fieldofvisionfilms"
+    "vimeo: fieldofvision"
    ],
-   "errores": []
+   "errores": [
+    "youtube @fieldofvisionfilms: HTTP Error 503: Service Unavailable"
+   ]
   },
   {
    "fuente": "Vimeo Documentary Film channel",
@@ -231,7 +236,7 @@
   },
   {
    "fuente": "Campaigns of the World — Digital",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 12,
    "canales": [
     "articulos: https://campaignsoftheworld.com/digital-campaigns/"
@@ -258,8 +263,8 @@
   },
   {
    "fuente": "Campaigns of the World — Print",
-   "nuevos": 0,
-   "total": 21,
+   "nuevos": 1,
+   "total": 22,
    "canales": [
     "articulos: https://campaignsoftheworld.com/creative-print-ads/"
    ],
@@ -267,23 +272,23 @@
   },
   {
    "fuente": "Creative Bloq — AI",
-   "nuevos": 0,
-   "total": 24,
+   "nuevos": 1,
+   "total": 25,
    "canales": [
     "web: https://www.creativebloq.com/ai"
    ],
    "errores": [],
    "diagnostico": {
-    "en_lista": 24,
-    "abiertas": 0,
+    "en_lista": 25,
+    "abiertas": 1,
     "fallos": {},
     "sin_texto": 0,
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1540663,
+     "caracteres": 1540292,
      "titulo": "AI Coverage | Creative Bloq",
-     "enlaces_news": 26
+     "enlaces_news": 30
     }
    }
   },
@@ -303,9 +308,9 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1544079,
+     "caracteres": 1543964,
      "titulo": "Advertising Coverage | Creative Bloq",
-     "enlaces_news": 26
+     "enlaces_news": 30
     }
    }
   },
