@@ -1,21 +1,21 @@
 {
- "actualizado": "2026-12-26T05:17+00:00",
+ "actualizado": "2026-12-27T05:16+00:00",
  "carga_completa": false,
- "total_videos": 1304,
+ "total_videos": 1307,
  "retirados_no_reproducibles": 0,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 2,
   "campanas_en_lista": 769,
-  "abiertas": 4,
+  "abiertas": 6,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "the-toys-are-back-in-town",
-   "imagenes": 9,
-   "relacionadas_descartadas": 24,
-   "descripcion_caracteres": 409,
-   "creditos": 4,
-   "medio": ""
+   "campana": "ugly-fcb0ccd4-8e0f-4965-8ea6-25ecf4e87e9b",
+   "imagenes": 0,
+   "relacionadas_descartadas": 18,
+   "descripcion_caracteres": 140,
+   "creditos": 0,
+   "medio": "Print"
   }
  },
  "ultima_revision_completa": "2026-12-22",
@@ -26,7 +26,7 @@
  "fuentes": [
   {
    "fuente": "Vimeo Staff Picks",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 15,
    "canales": [
     "vimeo: channels/staffpicks"
@@ -144,10 +144,11 @@
    "nuevos": 0,
    "total": 25,
    "canales": [
-    "vimeo: channels/893369",
-    "youtube: @aeonvideo"
+    "vimeo: channels/893369"
    ],
-   "errores": []
+   "errores": [
+    "youtube @aeonvideo: HTTP Error 503: Service Unavailable"
+   ]
   },
   {
    "fuente": "The New Yorker Documentary",
@@ -164,10 +165,11 @@
    "nuevos": 0,
    "total": 24,
    "canales": [
-    "vimeo: fieldofvision",
-    "youtube: @fieldofvisionfilms"
+    "vimeo: fieldofvision"
    ],
-   "errores": []
+   "errores": [
+    "youtube @fieldofvisionfilms: HTTP Error 503: Service Unavailable"
+   ]
   },
   {
    "fuente": "Vimeo Documentary Film channel",
@@ -189,8 +191,8 @@
   },
   {
    "fuente": "Short of the Week (web)",
-   "nuevos": 0,
-   "total": 3,
+   "nuevos": 1,
+   "total": 4,
    "canales": [
     "rss: https://www.shortoftheweek.com/feed/"
    ],
@@ -207,8 +209,8 @@
   },
   {
    "fuente": "Lowkey",
-   "nuevos": 0,
-   "total": 141,
+   "nuevos": 1,
+   "total": 142,
    "canales": [
     "lowkey: https://lowkey.so/"
    ],
@@ -218,90 +220,62 @@
    "fuente": "Campaigns of the World — Film & Video",
    "nuevos": 0,
    "total": 30,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/film-and-video/: ningún feed con artículos: https://campaignsoftheworld.com/category/film-and-video/feed/ → URLError | https://campaignsoftheworld.com/film-and-video/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=film-and-video → URLError",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/film-and-video/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — OOH",
    "nuevos": 0,
    "total": 19,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/ooh-campaigns/: ningún feed con artículos: https://campaignsoftheworld.com/category/ooh-campaigns/feed/ → URLError | https://campaignsoftheworld.com/ooh-campaigns/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=ooh-campaigns → URLError",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/ooh-campaigns/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — Digital",
    "nuevos": 0,
    "total": 12,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/digital-campaigns/: ningún feed con artículos: https://campaignsoftheworld.com/category/digital-campaigns/feed/ → URLError | https://campaignsoftheworld.com/digital-campaigns/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=digital-campaigns → URLError",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/digital-campaigns/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — Tech",
    "nuevos": 0,
    "total": 7,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/tech-innovations/: ningún feed con artículos: https://campaignsoftheworld.com/category/tech-innovations/feed/ → URLError | https://campaignsoftheworld.com/tech-innovations/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=tech-innovations → URLError",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/tech-innovations/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — News",
    "nuevos": 0,
    "total": 30,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/news/: ningún feed con artículos: https://campaignsoftheworld.com/category/news/feed/ → URLError | https://campaignsoftheworld.com/news/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=news → URLError",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/news/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Campaigns of the World — Print",
    "nuevos": 0,
    "total": 22,
-   "canales": [],
-   "errores": [
-    "articulos https://campaignsoftheworld.com/creative-print-ads/: ningún feed con artículos: https://campaignsoftheworld.com/category/creative-print-ads/feed/ → URLError | https://campaignsoftheworld.com/creative-print-ads/feed/ → URLError | https://campaignsoftheworld.com/feed/?category_name=creative-print-ads → URLError",
-    "no se encontró canal de Vimeo ni de YouTube"
-   ]
+   "canales": [
+    "articulos: https://campaignsoftheworld.com/creative-print-ads/"
+   ],
+   "errores": []
   },
   {
    "fuente": "Creative Bloq — AI",
-   "nuevos": 0,
-   "total": 25,
+   "nuevos": 1,
+   "total": 26,
    "canales": [
     "web: https://www.creativebloq.com/ai"
-   ],
-   "errores": [],
-   "diagnostico": {
-    "en_lista": 25,
-    "abiertas": 0,
-    "fallos": {},
-    "sin_texto": 0,
-    "con_video": 0,
-    "sin_video_descartadas": 0,
-    "muestra_pagina": {
-     "caracteres": 1540632,
-     "titulo": "AI Coverage | Creative Bloq",
-     "enlaces_news": 30
-    }
-   }
-  },
-  {
-   "fuente": "Creative Bloq — Advertising",
-   "nuevos": 1,
-   "total": 21,
-   "canales": [
-    "web: https://www.creativebloq.com/design/graphic-design/branding/advertising"
    ],
    "errores": [],
    "diagnostico": {
@@ -312,9 +286,31 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1544419,
+     "caracteres": 1540231,
+     "titulo": "AI Coverage | Creative Bloq",
+     "enlaces_news": 26
+    }
+   }
+  },
+  {
+   "fuente": "Creative Bloq — Advertising",
+   "nuevos": 0,
+   "total": 20,
+   "canales": [
+    "web: https://www.creativebloq.com/design/graphic-design/branding/advertising"
+   ],
+   "errores": [],
+   "diagnostico": {
+    "en_lista": 26,
+    "abiertas": 0,
+    "fallos": {},
+    "sin_texto": 0,
+    "con_video": 0,
+    "sin_video_descartadas": 0,
+    "muestra_pagina": {
+     "caracteres": 1544166,
      "titulo": "Advertising Coverage | Creative Bloq",
-     "enlaces_news": 30
+     "enlaces_news": 28
     }
    }
   },
@@ -404,8 +400,8 @@
   },
   {
    "fuente": "Ads of the World — Print",
-   "nuevos": 3,
-   "total": 53,
+   "nuevos": 5,
+   "total": 55,
    "canales": [
     "aotw: https://www.adsoftheworld.com/medium_types/print"
    ],

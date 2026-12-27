@@ -1,5 +1,35 @@
 [
  {
+  "id": "yt:8JHip6pheFg",
+  "platform": "youtube",
+  "vid": "8JHip6pheFg",
+  "title": "The S/W Team selects their Favorite Short Films of 2026",
+  "url": "https://www.youtube.com/watch?v=8JHip6pheFg",
+  "thumb": "https://i.ytimg.com/vi/8JHip6pheFg/hqdefault.jpg",
+  "views": null,
+  "date": "2026-12-26",
+  "source": "Short of the Week (web)",
+  "tipo": "Short film",
+  "channel": "rss:https://www.shortoftheweek.com/feed/",
+  "added": "2026-12-27"
+ },
+ {
+  "title": "7 times human creativity beat AI in 2026",
+  "views": null,
+  "date": "2026-12-26",
+  "source": "Creative Bloq — AI",
+  "page": "https://www.creativebloq.com/news/7-times-human-creativity-beat-ai-in-2026",
+  "url": "https://www.creativebloq.com/news/7-times-human-creativity-beat-ai-in-2026",
+  "via_lista": true,
+  "id": "art:7-times-human-creativity-beat-ai-in-2026",
+  "platform": "article",
+  "vid": "articles/7-times-human-creativity-beat-ai-in-2026.json",
+  "thumb": "https://cdn.mos.cms.futurecdn.net/MsG6Q5TeTwQb8GmftvCAtU.jpg",
+  "tipo": "Article",
+  "channel": "web:https://www.creativebloq.com/ai",
+  "added": "2026-12-27"
+ },
+ {
   "id": "vm:1241551115",
   "platform": "vimeo",
   "vid": "1241551115",
@@ -12484,6 +12514,22 @@
   "added": "2026-12-16"
  },
  {
+  "title": "Schweppes: Martian Encounter",
+  "views": null,
+  "date": "2025-05-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/martian-encounter",
+  "leida": 3,
+  "id": "yt:yEEKHaQefMw",
+  "platform": "youtube",
+  "vid": "yEEKHaQefMw",
+  "url": "https://www.youtube.com/watch?v=yEEKHaQefMw",
+  "thumb": "https://i.ytimg.com/vi/yEEKHaQefMw/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-15"
+ },
+ {
   "id": "art:how-netflix-hacked-reality-to-launch-black-mirror",
   "platform": "article",
   "vid": "articles/how-netflix-hacked-reality-to-launch-black-mirror.json",
@@ -12817,22 +12863,6 @@
   "tipo": "Ad",
   "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
   "added": "2026-12-16"
- },
- {
-  "title": "Schweppes: FIRST STEP ON MARS",
-  "views": null,
-  "date": "2025-03-01",
-  "source": "Ads of the World — Admin's Choice",
-  "page": "https://www.adsoftheworld.com/campaigns/first-step-on-mars",
-  "leida": 3,
-  "id": "yt:yEEKHaQefMw",
-  "platform": "youtube",
-  "vid": "yEEKHaQefMw",
-  "url": "https://www.youtube.com/watch?v=yEEKHaQefMw",
-  "thumb": "https://i.ytimg.com/vi/yEEKHaQefMw/hqdefault.jpg",
-  "tipo": "Ad",
-  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
-  "added": "2026-12-15"
  },
  {
   "title": "Lay's: Every Story Starts With a Bite",
@@ -22402,11 +22432,11 @@
   "added": "2026-12-16"
  },
  {
-  "title": "What are the most common launch video hooks?",
+  "title": "What makes a good product launch video?",
   "views": null,
   "date": "",
   "source": "Lowkey",
-  "page": "https://lowkey.so/guides/launch-video-hooks",
+  "page": "https://lowkey.so/guides/what-makes-a-good-launch-video",
   "leida": 2,
   "brand": "guides",
   "thumb": "https://image.mux.com/F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE/thumbnail.webp?time=5&width=1280",
@@ -22415,7 +22445,7 @@
   "id": "mux:F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE",
   "platform": "mux",
   "vid": "F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE",
-  "url": "https://lowkey.so/guides/launch-video-hooks",
+  "url": "https://lowkey.so/guides/what-makes-a-good-launch-video",
   "channel": "lowkey:https://lowkey.so/",
   "added": "2026-12-16"
  },
@@ -22781,5 +22811,23 @@
   "url": "https://x.com/americagov/status/2134788081454838219",
   "channel": "lowkey:https://lowkey.so/",
   "added": "2026-12-22"
+ },
+ {
+  "title": "Meet FTLC launch video by Rysana",
+  "views": null,
+  "date": "",
+  "source": "Lowkey",
+  "page": "https://lowkey.so/rysana/ftlc",
+  "leida": 2,
+  "brand": "rysana",
+  "thumb": "https://image.mux.com/dtGj9JMb583hNMY9P22102F5onzmZTpEOtQGU02D28ZKo/thumbnail.webp?time=5&width=1280",
+  "mux": "dtGj9JMb583hNMY9P22102F5onzmZTpEOtQGU02D28ZKo",
+  "tipo": "Product video",
+  "id": "x:2136552385015349402",
+  "platform": "x",
+  "vid": "2136552385015349402",
+  "url": "https://x.com/Rysana/status/2136552385015349402",
+  "channel": "lowkey:https://lowkey.so/",
+  "added": "2026-12-27"
  }
 ]
