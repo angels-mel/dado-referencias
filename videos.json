@@ -1,5 +1,34 @@
 [
  {
+  "id": "vm:1257685567",
+  "platform": "vimeo",
+  "vid": "1257685567",
+  "title": "The Pitch",
+  "url": "https://vimeo.com/1257685567",
+  "thumb": "https://i.vimeocdn.com/video/2241654484-2372ebcd4047b2aaed025d4ec78677cf47218960540d3635174ea46e1f25751d-d_960?region=us",
+  "views": null,
+  "date": "2026-12-29",
+  "source": "Vimeo Staff Picks",
+  "tipo": "Mixed",
+  "channel": "vimeo:channels/staffpicks",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "art:vote-to-change-your-tomorrow",
+  "platform": "article",
+  "vid": "articles/vote-to-change-your-tomorrow.json",
+  "title": "Vote to change your tomorrow: Power of Print connects voting with the future we want",
+  "url": "https://campaignsoftheworld.com/creative-print-ads/vote-to-change-your-tomorrow/",
+  "page": "https://campaignsoftheworld.com/creative-print-ads/vote-to-change-your-tomorrow/",
+  "thumb": "https://campaignsoftheworld.com/wp-content/uploads/2026/12/vote-to-change-your-tomorrow-power-of-print-campaign-1.webp",
+  "views": null,
+  "date": "2026-12-29",
+  "source": "Campaigns of the World — Print",
+  "tipo": "Print / OOH",
+  "channel": "articulos:https://campaignsoftheworld.com/creative-print-ads/",
+  "added": "2026-12-30"
+ },
+ {
   "id": "vm:1258445465",
   "platform": "vimeo",
   "vid": "1258445465",
@@ -26,6 +55,21 @@
   "tipo": "Ad",
   "channel": "vimeo:campaignbrief",
   "added": "2026-12-29"
+ },
+ {
+  "id": "art:repeatable-marketing-processes",
+  "platform": "article",
+  "vid": "articles/repeatable-marketing-processes.json",
+  "title": "How to build repeatable marketing processes for better campaign execution",
+  "url": "https://campaignsoftheworld.com/news/repeatable-marketing-processes/",
+  "page": "https://campaignsoftheworld.com/news/repeatable-marketing-processes/",
+  "thumb": "https://campaignsoftheworld.com/wp-content/uploads/2026/12/repeatable-marketing-processes-marketing-workflow.webp",
+  "views": null,
+  "date": "2026-12-28",
+  "source": "Campaigns of the World — News",
+  "tipo": "News",
+  "channel": "articulos:https://campaignsoftheworld.com/news/",
+  "added": "2026-12-30"
  },
  {
   "title": "2026 was the year AI finally became a PR disaster for brands",
@@ -6870,21 +6914,6 @@
   "added": "2026-12-16"
  },
  {
-  "id": "art:creating-motion-from-static-travel-photos-with-ai",
-  "platform": "article",
-  "vid": "articles/creating-motion-from-static-travel-photos-with-ai.json",
-  "title": "Creating Motion from Static Travel Photos with AI",
-  "url": "https://campaignsoftheworld.com/news/creating-motion-from-static-travel-photos-with-ai/",
-  "page": "https://campaignsoftheworld.com/news/creating-motion-from-static-travel-photos-with-ai/",
-  "thumb": "https://campaignsoftheworld.com/wp-content/uploads/2026/09/dreamina_capcut_1-1.webp",
-  "views": null,
-  "date": "2026-09-07",
-  "source": "Campaigns of the World — News",
-  "tipo": "News",
-  "channel": "articulos:https://campaignsoftheworld.com/news/",
-  "added": "2026-12-16"
- },
- {
   "id": "art:chatgpt-teachers-day-campaign-2026",
   "platform": "article",
   "vid": "articles/chatgpt-teachers-day-campaign-2026.json",
@@ -12536,22 +12565,6 @@
   "added": "2026-12-16"
  },
  {
-  "title": "Schweppes: Martian Encounter",
-  "views": null,
-  "date": "2025-05-01",
-  "source": "Ads of the World — Admin's Choice",
-  "page": "https://www.adsoftheworld.com/campaigns/martian-encounter",
-  "leida": 3,
-  "id": "yt:yEEKHaQefMw",
-  "platform": "youtube",
-  "vid": "yEEKHaQefMw",
-  "url": "https://www.youtube.com/watch?v=yEEKHaQefMw",
-  "thumb": "https://i.ytimg.com/vi/yEEKHaQefMw/hqdefault.jpg",
-  "tipo": "Ad",
-  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
-  "added": "2026-12-15"
- },
- {
   "id": "art:how-netflix-hacked-reality-to-launch-black-mirror",
   "platform": "article",
   "vid": "articles/how-netflix-hacked-reality-to-launch-black-mirror.json",
@@ -12885,6 +12898,22 @@
   "tipo": "Ad",
   "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
   "added": "2026-12-16"
+ },
+ {
+  "title": "Schweppes: FIRST STEP ON MARS",
+  "views": null,
+  "date": "2025-03-01",
+  "source": "Ads of the World — Admin's Choice",
+  "page": "https://www.adsoftheworld.com/campaigns/first-step-on-mars",
+  "leida": 3,
+  "id": "yt:yEEKHaQefMw",
+  "platform": "youtube",
+  "vid": "yEEKHaQefMw",
+  "url": "https://www.youtube.com/watch?v=yEEKHaQefMw",
+  "thumb": "https://i.ytimg.com/vi/yEEKHaQefMw/hqdefault.jpg",
+  "tipo": "Ad",
+  "channel": "aotw:https://www.adsoftheworld.com/collections/ads-of-the-world-admins-choice-collection",
+  "added": "2026-12-15"
  },
  {
   "title": "Lay's: Every Story Starts With a Bite",
@@ -22454,11 +22483,11 @@
   "added": "2026-12-16"
  },
  {
-  "title": "What makes a good product launch video?",
+  "title": "What are the most common launch video hooks?",
   "views": null,
   "date": "",
   "source": "Lowkey",
-  "page": "https://lowkey.so/guides/what-makes-a-good-launch-video",
+  "page": "https://lowkey.so/guides/launch-video-hooks",
   "leida": 2,
   "brand": "guides",
   "thumb": "https://image.mux.com/F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE/thumbnail.webp?time=5&width=1280",
@@ -22467,7 +22496,7 @@
   "id": "mux:F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE",
   "platform": "mux",
   "vid": "F7Ng6VMdDNAk5xD7nXOGpsfPIufSudV8XKvI6CpQmlE",
-  "url": "https://lowkey.so/guides/what-makes-a-good-launch-video",
+  "url": "https://lowkey.so/guides/launch-video-hooks",
   "channel": "lowkey:https://lowkey.so/",
   "added": "2026-12-16"
  },
