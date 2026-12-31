@@ -1,20 +1,20 @@
 {
- "actualizado": "2026-12-30T05:26+00:00",
+ "actualizado": "2026-12-31T05:23+00:00",
  "carga_completa": false,
- "total_videos": 1312,
+ "total_videos": 1314,
  "retirados_no_reproducibles": 0,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 2,
   "campanas_en_lista": 769,
-  "abiertas": 5,
+  "abiertas": 8,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "unexpected-humans-byd",
+   "campana": "the-morning-after",
    "imagenes": 6,
    "relacionadas_descartadas": 23,
-   "descripcion_caracteres": 860,
-   "creditos": 9,
+   "descripcion_caracteres": 739,
+   "creditos": 14,
    "medio": ""
   }
  },
@@ -27,7 +27,7 @@
   {
    "fuente": "Vimeo Staff Picks",
    "nuevos": 1,
-   "total": 16,
+   "total": 17,
    "canales": [
     "vimeo: channels/staffpicks"
    ],
@@ -122,11 +122,10 @@
    "nuevos": 0,
    "total": 27,
    "canales": [
-    "vimeo: nowness"
+    "vimeo: nowness",
+    "youtube: @NOWNESS"
    ],
-   "errores": [
-    "youtube @NOWNESS: HTTP Error 503: Service Unavailable"
-   ]
+   "errores": []
   },
   {
    "fuente": "Short of the Week",
@@ -165,11 +164,10 @@
    "nuevos": 0,
    "total": 24,
    "canales": [
-    "vimeo: fieldofvision"
+    "vimeo: fieldofvision",
+    "youtube: @fieldofvisionfilms"
    ],
-   "errores": [
-    "youtube @fieldofvisionfilms: HTTP Error 503: Service Unavailable"
-   ]
+   "errores": []
   },
   {
    "fuente": "Vimeo Documentary Film channel",
@@ -254,8 +252,8 @@
   },
   {
    "fuente": "Campaigns of the World — News",
-   "nuevos": 1,
-   "total": 31,
+   "nuevos": 0,
+   "total": 30,
    "canales": [
     "articulos: https://campaignsoftheworld.com/news/"
    ],
@@ -263,7 +261,7 @@
   },
   {
    "fuente": "Campaigns of the World — Print",
-   "nuevos": 1,
+   "nuevos": 0,
    "total": 23,
    "canales": [
     "articulos: https://campaignsoftheworld.com/creative-print-ads/"
@@ -272,45 +270,45 @@
   },
   {
    "fuente": "Creative Bloq — AI",
-   "nuevos": 0,
-   "total": 26,
+   "nuevos": 1,
+   "total": 27,
    "canales": [
     "web: https://www.creativebloq.com/ai"
    ],
    "errores": [],
    "diagnostico": {
-    "en_lista": 26,
-    "abiertas": 0,
+    "en_lista": 27,
+    "abiertas": 1,
     "fallos": {},
     "sin_texto": 0,
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1540319,
+     "caracteres": 1540684,
      "titulo": "AI Coverage | Creative Bloq",
-     "enlaces_news": 30
+     "enlaces_news": 32
     }
    }
   },
   {
    "fuente": "Creative Bloq — Advertising",
-   "nuevos": 0,
-   "total": 20,
+   "nuevos": 1,
+   "total": 21,
    "canales": [
     "web: https://www.creativebloq.com/design/graphic-design/branding/advertising"
    ],
    "errores": [],
    "diagnostico": {
-    "en_lista": 27,
-    "abiertas": 0,
+    "en_lista": 28,
+    "abiertas": 1,
     "fallos": {},
     "sin_texto": 0,
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1544142,
+     "caracteres": 1544266,
      "titulo": "Advertising Coverage | Creative Bloq",
-     "enlaces_news": 30
+     "enlaces_news": 34
     }
    }
   },
@@ -385,14 +383,14 @@
    ],
    "errores": [],
    "diagnostico": {
-    "en_lista": 44,
+    "en_lista": 42,
     "abiertas": 0,
     "fallos": {},
     "sin_texto": 0,
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 270109,
+     "caracteres": 257240,
      "titulo": "Recent marketing campaigns, updated weekly | Lemonado",
      "enlaces_news": 0
     }
@@ -400,8 +398,8 @@
   },
   {
    "fuente": "Ads of the World — Print",
-   "nuevos": 4,
-   "total": 54,
+   "nuevos": 7,
+   "total": 57,
    "canales": [
     "aotw: https://www.adsoftheworld.com/medium_types/print"
    ],
