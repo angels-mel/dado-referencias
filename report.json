@@ -1,20 +1,20 @@
 {
- "actualizado": "2027-01-01T05:28+00:00",
+ "actualizado": "2027-01-02T05:13+00:00",
  "carga_completa": false,
- "total_videos": 1317,
+ "total_videos": 1319,
  "retirados_no_reproducibles": 0,
  "revision_completa_hoy": false,
  "aotw_diagnostico": {
   "paginas": 2,
   "campanas_en_lista": 769,
-  "abiertas": 4,
+  "abiertas": 3,
   "fallos_al_abrir": {},
   "muestra_grafica": {
-   "campana": "detras-del-vapor-behind-the-vapor",
-   "imagenes": 3,
+   "campana": "every-order-perfectly-delivered",
+   "imagenes": 4,
    "relacionadas_descartadas": 24,
-   "descripcion_caracteres": 1798,
-   "creditos": 7,
+   "descripcion_caracteres": 864,
+   "creditos": 1,
    "medio": ""
   }
  },
@@ -27,7 +27,7 @@
   {
    "fuente": "Vimeo Staff Picks",
    "nuevos": 1,
-   "total": 18,
+   "total": 19,
    "canales": [
     "vimeo: channels/staffpicks"
    ],
@@ -130,14 +130,13 @@
   },
   {
    "fuente": "Short of the Week",
-   "nuevos": 0,
-   "total": 26,
+   "nuevos": 1,
+   "total": 27,
    "canales": [
-    "vimeo: shortoftheweek"
+    "vimeo: shortoftheweek",
+    "youtube: @shortoftheweek"
    ],
-   "errores": [
-    "youtube @shortoftheweek: HTTP Error 503: Service Unavailable"
-   ]
+   "errores": []
   },
   {
    "fuente": "Aeon Video",
@@ -272,7 +271,7 @@
   },
   {
    "fuente": "Creative Bloq — AI",
-   "nuevos": 2,
+   "nuevos": 0,
    "total": 29,
    "canales": [
     "web: https://www.creativebloq.com/ai"
@@ -280,15 +279,15 @@
    "errores": [],
    "diagnostico": {
     "en_lista": 29,
-    "abiertas": 2,
+    "abiertas": 0,
     "fallos": {},
     "sin_texto": 0,
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1540401,
+     "caracteres": 1540790,
      "titulo": "AI Coverage | Creative Bloq",
-     "enlaces_news": 26
+     "enlaces_news": 28
     }
    }
   },
@@ -308,9 +307,9 @@
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 1543866,
+     "caracteres": 1544255,
      "titulo": "Advertising Coverage | Creative Bloq",
-     "enlaces_news": 28
+     "enlaces_news": 30
     }
    }
   },
@@ -385,14 +384,14 @@
    ],
    "errores": [],
    "diagnostico": {
-    "en_lista": 40,
+    "en_lista": 39,
     "abiertas": 0,
     "fallos": {},
     "sin_texto": 0,
     "con_video": 0,
     "sin_video_descartadas": 0,
     "muestra_pagina": {
-     "caracteres": 244162,
+     "caracteres": 237924,
      "titulo": "Recent marketing campaigns, updated weekly | Lemonado",
      "enlaces_news": 0
     }
@@ -400,8 +399,8 @@
   },
   {
    "fuente": "Ads of the World — Print",
-   "nuevos": 3,
-   "total": 53,
+   "nuevos": 2,
+   "total": 52,
    "canales": [
     "aotw: https://www.adsoftheworld.com/medium_types/print"
    ],
